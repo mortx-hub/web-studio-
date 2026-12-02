@@ -6,9 +6,12 @@
   <title>Mortx Web Studio — Portfolio Showcase</title>
   <meta name="description" content="Mortx Web Studio — minimalist read-only portfolio showcase with interactive cursor and scroll motion." />
   <meta name="theme-color" content="#0a0a0a" />
+  
+  <!-- Preconnect for faster font loading -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  
   <style>
     :root {
       --bg: #f6f5f2;
@@ -34,6 +37,7 @@
     html {
       scroll-behavior: smooth;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale; /* Added for better Firefox rendering */
     }
 
     body {
@@ -60,6 +64,7 @@
     img {
       display: block;
       max-width: 100%;
+      height: auto; /* Ensures images scale correctly without distortion */
     }
 
     .wrap {
@@ -89,6 +94,7 @@
       transform: translate3d(-50%, -50%, 0);
       opacity: 0;
       transition: opacity 0.25s ease;
+      will-change: transform, opacity; /* Performance hint for browser */
     }
 
     @media (hover: hover) and (pointer: fine) {
@@ -103,6 +109,7 @@
       top: 0;
       z-index: 40;
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px); /* Safari support */
       background: rgba(246, 245, 242, 0.82);
       border-bottom: 1px solid rgba(13, 13, 13, 0.08);
     }
@@ -183,6 +190,7 @@
       box-shadow: 0 20px 50px rgba(13, 13, 13, 0.04);
       transform-style: preserve-3d;
       transition: transform 0.25s ease-out;
+      will-change: transform; /* Performance hint */
     }
 
     @media (min-width: 768px) {
@@ -467,6 +475,12 @@
       font-size: 0.8rem;
       color: rgba(255, 255, 255, 0.55);
     }
+    
+    /* Accessibility: Focus states for keyboard users */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
   </style>
 </head>
 <body>
@@ -516,7 +530,7 @@
         <div class="grid-2">
           <article class="slot-card" data-reveal>
             <div class="slot-thumb">
-              <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=900&q=80" alt="Showcase Slot 01" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=900&q=80" alt="Abstract geometric shapes representing digital structure" loading="lazy" />
             </div>
             <div>
               <div class="slot-meta">Slot 01 • Placeholder</div>
@@ -527,7 +541,7 @@
 
           <article class="slot-card" data-reveal>
             <div class="slot-thumb">
-              <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=900&q=80" alt="Showcase Slot 02" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=900&q=80" alt="Minimalist workspace setup with laptop and notebook" loading="lazy" />
             </div>
             <div>
               <div class="slot-meta">Slot 02 • Placeholder</div>
@@ -538,7 +552,7 @@
 
           <article class="slot-card" data-reveal>
             <div class="slot-thumb">
-              <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=900&q=80" alt="Showcase Slot 03" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=900&q=80" alt="Close up of coffee cup on wooden table" loading="lazy" />
             </div>
             <div>
               <div class="slot-meta">Slot 03 • Placeholder</div>
@@ -549,7 +563,7 @@
 
           <article class="slot-card" data-reveal>
             <div class="slot-thumb">
-              <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=900&q=80" alt="Showcase Slot 04" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=900&q=80" alt="Sunlight filtering through leaves in nature" loading="lazy" />
             </div>
             <div>
               <div class="slot-meta">Slot 04 • Placeholder</div>
@@ -609,88 +623,91 @@
 
   <script>
     (function () {
+      // Update Year dynamically
       const yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-      // Smooth cursor glow & subtle hero card tilt on pointer devices
       const aura = document.getElementById('cursorAura');
       const heroCard = document.getElementById('heroCard');
+      
+      // Check device capabilities
       const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      if (finePointer && !reducedMotion) {
+      // --- Cursor Aura Logic ---
+      if (finePointer && !reducedMotion && aura) {
         let mouseX = window.innerWidth / 2;
         let mouseY = window.innerHeight / 2;
         let curX = mouseX;
         let curY = mouseY;
+        
+        // Throttle mouse movement slightly for smoother animation feel
+        let rafId = null;
 
         window.addEventListener('pointermove', (e) => {
           mouseX = e.clientX;
           mouseY = e.clientY;
-
-          if (heroCard) {
-            const rect = heroCard.getBoundingClientRect();
-            const insideY = e.clientY >= rect.top - 80 && e.clientY <= rect.bottom + 80;
-            if (insideY) {
-              const nx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
-              const ny = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
-              const clampX = Math.max(-1, Math.min(1, nx));
-              const clampY = Math.max(-1, Math.min(1, ny));
-              heroCard.style.transform = `perspective(900px) rotateY(${(clampX * 2.2).toFixed(2)}deg) rotateX(${(-clampY * 2.2).toFixed(2)}deg)`;
-            } else {
-              heroCard.style.transform = '';
-            }
+          
+          // Only trigger RAF if not already running to save battery/CPU
+          if (!rafId) {
+            rafId = requestAnimationFrame(updateAura);
           }
         }, { passive: true });
 
-        function loopAura() {
+        function updateAura() {
+          // Lerp (Linear Interpolation) for smooth trailing effect
           curX += (mouseX - curX) * 0.14;
           curY += (mouseY - curY) * 0.14;
-          if (aura) {
-            aura.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) translate(-50%, -50%)`;
+          
+          aura.style.transform = `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%)`;
+          
+          // Continue loop only if we are close enough to target or moving
+          if (Math.abs(mouseX - curX) > 0.5 || Math.abs(mouseY - curY) > 0.5) {
+             rafId = requestAnimationFrame(updateAura);
+          } else {
+             rafId = null;
           }
-          requestAnimationFrame(loopAura);
         }
-        requestAnimationFrame(loopAura);
       }
 
-      // Gentle scroll parallax on the About lead line
+      // --- Hero Card Tilt Logic ---
+      if (finePointer && !reducedMotion && heroCard) {
+         window.addEventListener('pointermove', (e) => {
+            const rect = heroCard.getBoundingClientRect();
+            
+            // Check if mouse is within reasonable bounds of the card
+            const insideY = e.clientY >= rect.top - 100 && e.clientY <= rect.bottom + 100;
+            
+            if (insideY) {
+              const centerX = rect.left + rect.width / 2;
+              const centerY = rect.top + rect.height / 2;
+              
+              // Normalize coordinates (-1 to 1)
+              const nx = (e.clientX - centerX) / (rect.width / 2);
+              const ny = (e.clientY - centerY) / (rect.height / 2);
+              
+              // Clamp values to prevent extreme tilts
+              const clampX = Math.max(-1, Math.min(1, nx));
+              const clampY = Math.max(-1, Math.min(1, ny));
+              
+              // Apply subtle rotation
+              heroCard.style.transform = `perspective(900px) rotateY(${clampX * 2.5}deg) rotateX(${-clampY * 2.5}deg)`;
+            } else {
+              // Reset when leaving area
+              heroCard.style.transform = '';
+            }
+         }, { passive: true });
+         
+         // Reset tilt when mouse leaves window entirely
+         window.addEventListener('mouseout', () => {
+             if(heroCard) heroCard.style.transform = '';
+         });
+      }
+
+      // --- Scroll Parallax for About Lead ---
       const aboutLead = document.getElementById('aboutLead');
       if (aboutLead && !reducedMotion) {
+        let ticking = false;
+        
         window.addEventListener('scroll', () => {
-          const rect = aboutLead.getBoundingClientRect();
-          const vh = window.innerHeight || 800;
-          const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
-          const shift = (0.5 - progress) * 14;
-          aboutLead.style.transform = `translateY(${shift.toFixed(1)}px)`;
-        }, { passive: true });
-      }
-
-      // Reveal showcase cards as they enter view (with immediate fallback)
-      const cards = Array.from(document.querySelectorAll('[data-reveal]'));
-      if (reducedMotion || !('IntersectionObserver' in window)) {
-        cards.forEach((el) => el.classList.add('is-shown'));
-      } else {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-shown');
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.1, rootMargin: '0px 0px -20px 0px' }
-        );
-        cards.forEach((el) => observer.observe(el));
-
-        // Safety fallback in case mobile scroll skips observer threshold
-        setTimeout(() => {
-          cards.forEach((el) => el.classList.add('is-shown'));
-        }, 1200);
-      }
-    })();
-  </script>
-</body>
-  </html>
-  
+          if (!tickin
