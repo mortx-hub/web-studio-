@@ -389,13 +389,12 @@
   </header>
 
   <main class="wrap main-wrap">
-    <!-- Login View -->
     <section id="loginSection" class="card login-box">
       <div class="kicker">Authentication</div>
       <h1 class="title">Admin Sign In</h1>
       <p class="sub">Sign in once in this browser. Your session stays saved locally until you sign out.</p>
 
-      <form id="loginForm" class="field-grid">
+      <form id="loginForm" class="field-grid" novalidate>
         <div class="field">
           <label for="adminEmail">Email</label>
           <input id="adminEmail" type="email" autocomplete="email" placeholder="admin@mortxwebstudio.com" required />
@@ -404,12 +403,11 @@
           <label for="adminPassword">Password</label>
           <input id="adminPassword" type="password" autocomplete="current-password" placeholder="••••••••" required />
         </div>
-        <button type="submit" class="btn btn-primary" style="margin-top: 0.35rem;">Sign In to Studio</button>
+        <button id="loginSubmitBtn" type="submit" class="btn btn-primary" style="margin-top: 0.35rem;">Sign In to Studio</button>
       </form>
       <p id="loginError" class="status-err" role="alert"></p>
     </section>
 
-    <!-- Dashboard View -->
     <section id="dashboardSection" class="hidden">
       <div class="card">
         <div class="kicker">Live Content Manager</div>
@@ -418,7 +416,6 @@
       </div>
 
       <form id="studioForm">
-        <!-- Brand & Hero -->
         <div class="card">
           <div class="kicker">01 • Brand &amp; Hero</div>
           <h2 class="slot-editor-title">Header &amp; Hero Section</h2>
@@ -472,7 +469,6 @@
           </div>
         </div>
 
-        <!-- Showcase Slots -->
         <div class="card">
           <div class="slot-editor-head">
             <div>
@@ -496,7 +492,6 @@
           <div id="slotsContainer"></div>
         </div>
 
-        <!-- About & Pillars -->
         <div class="card">
           <div class="kicker">03 • About &amp; Highlights</div>
           <h2 class="slot-editor-title">Studio Overview &amp; Three Pillars</h2>
@@ -551,7 +546,6 @@
           </div>
         </div>
 
-        <!-- Footer -->
         <div class="card">
           <div class="kicker">04 • Footer</div>
           <h2 class="slot-editor-title">Footer Details</h2>
@@ -578,6 +572,17 @@
 
   <script>
     (function () {
+      const loginForm = document.getElementById('loginForm');
+      const loginError = document.getElementById('loginError');
+      if (loginForm) {
+        loginForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!window.__mortxAuthReady && loginError) {
+            loginError.textContent = 'Authentication module is still loading—please wait a moment and try again.';
+          }
+        });
+      }
+
       const aura = document.getElementById('cursorAura');
       const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -606,9 +611,8 @@
         }
       }
     })();
-  </script>
-
-  <script type="module">
+            </script>
+        <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getAuth,
@@ -638,9 +642,6 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
-
-    await setPersistence(auth, browserLocalPersistence);
-
     const DOC_REF = doc(db, "studio_content", "mortx-webstudio");
 
     const DEFAULT_DATA = {
@@ -678,4 +679,192 @@
           meta: "Slot 02 • Demo",
           title: "Project Slot 02",
           desc: "Reserved slot for an upcoming layout, product page, or interactive study.",
-          image: "https://images.unsplash
+          image: "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=900&q=80",
+          alt: "Minimalist workspace setup with laptop and notebook",
+          url: ""
+        },
+        {
+          meta: "Slot 03 • Demo",
+          title: "Project Slot 03",
+          desc: "Placeholder card waiting for future builds and links as the archive grows.",
+          image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=900&q=80",
+          alt: "Close up of coffee cup on wooden table",
+          url: ""
+        },
+        {
+          meta: "Slot 04 • Demo",
+          title: "Project Slot 04",
+          desc: "Open slot for upcoming experiments, landing pages, or client previews.",
+          image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=900&q=80",
+          alt: "Sunlight filtering through leaves in nature",
+          url: ""
+        }
+      ]
+    };
+
+    const loginSection = document.getElementById("loginSection");
+    const dashboardSection = document.getElementById("dashboardSection");
+    const loginForm = document.getElementById("loginForm");
+    const loginError = document.getElementById("loginError");
+    const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const signedInEmail = document.getElementById("signedInEmail");
+    const studioForm = document.getElementById("studioForm");
+    const slotsContainer = document.getElementById("slotsContainer");
+    const addSlotBtn = document.getElementById("addSlotBtn");
+    const saveStatus = document.getElementById("saveStatus");
+
+    const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    const refreshSlotIndices = () => {
+      [...slotsContainer.querySelectorAll(".slot-editor")].forEach((el, i) => {
+        el.querySelector(".slot-num-label").textContent = `Slot ${String(i + 1).padStart(2, "0")}`;
+      });
+    };
+
+    const createSlotEditor = (slot = {}, index = 0) => {
+      const box = document.createElement("div");
+      box.className = "slot-editor";
+      box.innerHTML = `
+        <div class="slot-editor-head">
+          <span class="slot-editor-title slot-num-label">Slot ${String(index + 1).padStart(2, "0")}</span>
+          <button type="button" class="btn btn-danger remove-slot-btn">Remove</button>
+        </div>
+        <div class="field-grid two-col">
+          <div class="field"><label>Badge / Tag</label><input type="text" class="slot-meta" value="${esc(slot.meta || "")}" /></div>
+          <div class="field"><label>Title</label><input type="text" class="slot-title" value="${esc(slot.title || "")}" /></div>
+        </div>
+        <div class="field-grid"><div class="field"><label>Description</label><textarea class="slot-desc">${esc(slot.desc || "")}</textarea></div></div>
+        <div class="field-grid two-col">
+          <div class="field"><label>Image URL</label><input type="url" class="slot-image" value="${esc(slot.image || "")}" /></div>
+          <div class="field"><label>Link URL (optional)</label><input type="text" class="slot-url" value="${esc(slot.url || "")}" /></div>
+        </div>
+        <div class="field-grid"><div class="field"><label>Image Alt Text</label><input type="text" class="slot-alt" value="${esc(slot.alt || "")}" /></div></div>
+      `;
+      box.querySelector(".remove-slot-btn").addEventListener("click", () => {
+        box.remove();
+        refreshSlotIndices();
+      });
+      slotsContainer.appendChild(box);
+    };
+
+    const fillForm = (raw) => {
+      const d = { ...DEFAULT_DATA, ...(raw || {}) };
+      ["brandName", "statusBadge", "heroKicker", "heroTitle", "heroCopy", "primaryCtaLabel", "primaryCtaHref", "secondaryCtaLabel", "secondaryCtaHref", "sectionLabel", "sectionTitle", "aboutLabel", "aboutLead", "pillar1Title", "pillar1Text", "pillar2Title", "pillar2Text", "pillar3Title", "pillar3Text", "footerBrand", "footerSub"]
+        .forEach((id) => { const el = document.getElementById(id); if (el) el.value = d[id] ?? ""; });
+      slotsContainer.innerHTML = "";
+      const list = Array.isArray(d.slots) && d.slots.length ? d.slots : DEFAULT_DATA.slots;
+      list.forEach((slot, idx) => createSlotEditor(slot, idx));
+      refreshSlotIndices();
+    };
+
+    async function loadDoc() {
+      saveStatus.textContent = "Loading content from Firestore...";
+      saveStatus.className = "status-msg status-warn";
+      try {
+        const snap = await getDoc(DOC_REF);
+        if (snap.exists()) {
+          fillForm(snap.data());
+          saveStatus.textContent = "Loaded live Firestore data";
+          saveStatus.className = "status-msg";
+        } else {
+          await setDoc(DOC_REF, { ...DEFAULT_DATA, updatedAt: new Date().toISOString() }, { merge: true });
+          fillForm(DEFAULT_DATA);
+          saveStatus.textContent = "Initialized Firestore content document";
+          saveStatus.className = "status-msg status-ok";
+        }
+      } catch (err) {
+        fillForm(DEFAULT_DATA);
+        saveStatus.textContent = "Load warning: " + err.message;
+        saveStatus.className = "status-msg status-warn";
+      }
+    }
+
+    addSlotBtn.addEventListener("click", () => { createSlotEditor({}, slotsContainer.children.length); refreshSlotIndices(); });
+    window.__mortxAuthReady = true;
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginError.textContent = "";
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+      if (!email || !password) { loginError.textContent = "Please enter both your email and password."; return; }
+      loginSubmitBtn.disabled = true;
+      loginSubmitBtn.textContent = "Signing In...";
+      try {
+        await setPersistence(auth, browserLocalPersistence);
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch (err) {
+        loginError.textContent = err.message || "Sign-in failed.";
+      } finally {
+        loginSubmitBtn.disabled = false;
+        loginSubmitBtn.textContent = "Sign In to Studio";
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => { await signOut(auth); });
+
+    studioForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      saveStatus.textContent = "Publishing to Firestore...";
+      saveStatus.className = "status-msg status-warn";
+      const slots = [...slotsContainer.querySelectorAll(".slot-editor")].map((box, idx) => ({
+        meta: box.querySelector(".slot-meta").value.trim(),
+        title: box.querySelector(".slot-title").value.trim() || `Project Slot ${idx + 1}`,
+        desc: box.querySelector(".slot-desc").value.trim(),
+        image: box.querySelector(".slot-image").value.trim(),
+        url: box.querySelector(".slot-url").value.trim(),
+        alt: box.querySelector(".slot-alt").value.trim()
+      }));
+      const payload = {
+        brandName: document.getElementById("brandName").value.trim() || DEFAULT_DATA.brandName,
+        statusBadge: document.getElementById("statusBadge").value.trim(),
+        heroKicker: document.getElementById("heroKicker").value.trim(),
+        heroTitle: document.getElementById("heroTitle").value.trim(),
+        heroCopy: document.getElementById("heroCopy").value.trim(),
+        primaryCtaLabel: document.getElementById("primaryCtaLabel").value.trim(),
+        primaryCtaHref: document.getElementById("primaryCtaHref").value.trim() || "#showcase",
+        secondaryCtaLabel: document.getElementById("secondaryCtaLabel").value.trim(),
+        secondaryCtaHref: document.getElementById("secondaryCtaHref").value.trim() || "#about",
+        sectionLabel: document.getElementById("sectionLabel").value.trim(),
+        sectionTitle: document.getElementById("sectionTitle").value.trim(),
+        aboutLabel: document.getElementById("aboutLabel").value.trim(),
+        aboutLead: document.getElementById("aboutLead").value.trim(),
+        pillar1Title: document.getElementById("pillar1Title").value.trim(),
+        pillar1Text: document.getElementById("pillar1Text").value.trim(),
+        pillar2Title: document.getElementById("pillar2Title").value.trim(),
+        pillar2Text: document.getElementById("pillar2Text").value.trim(),
+        pillar3Title: document.getElementById("pillar3Title").value.trim(),
+        pillar3Text: document.getElementById("pillar3Text").value.trim(),
+        footerBrand: document.getElementById("footerBrand").value.trim(),
+        footerSub: document.getElementById("footerSub").value.trim(),
+        slots,
+        updatedAt: new Date().toISOString()
+      };
+      try {
+        await setDoc(DOC_REF, payload, { merge: true });
+        saveStatus.textContent = "Published! Live site updated.";
+        saveStatus.className = "status-msg status-ok";
+      } catch (err) {
+        saveStatus.textContent = "Publish failed: " + err.message;
+        saveStatus.className = "status-msg status-warn";
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        loginError.textContent = "";
+        loginSection.classList.add("hidden");
+        dashboardSection.classList.remove("hidden");
+        logoutBtn.classList.remove("hidden");
+        signedInEmail.textContent = user.email;
+        await loadDoc();
+      } else {
+        dashboardSection.classList.add("hidden");
+        loginSection.classList.remove("hidden");
+        logoutBtn.classList.add("hidden");
+      }
+    });
+  </script>
+</body>
+</html>
