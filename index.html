@@ -3,711 +3,214 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mortx Web Studio — Portfolio Showcase</title>
-  <meta name="description" content="Mortx Web Studio — minimalist read-only portfolio showcase with interactive cursor and scroll motion." />
-  <meta name="theme-color" content="#0a0a0a" />
-  
-  <!-- Preconnect for faster font loading -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  
+  <title>Mortx Web Studio</title>
   <style>
     :root {
-      --bg: #f6f5f2;
-      --surface: #ffffff;
-      --surface-soft: #eae8e3;
-      --ink: #0d0d0d;
-      --ink-soft: #575551;
-      --line: #dedbd4;
-      --accent: #b85d28;
-      --accent-glow: rgba(184, 93, 40, 0.22);
-      --radius-lg: 1.75rem;
-      --radius-md: 1.15rem;
-      --radius-pill: 9999px;
-      --max-w: 76rem;
+      --bg: #0b0d10;
+      --surface: #13171d;
+      --surface-2: #1a2029;
+      --text: #f4f6f8;
+      --muted: #9aa4b2;
+      --accent: #4f8cff;
+      --accent-hover: #6aa0ff;
+      --border: rgba(255, 255, 255, 0.09);
     }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale; /* Added for better Firefox rendering */
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
-      color: var(--ink);
-      line-height: 1.5;
-      overflow-x: hidden;
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
     }
-
-    a {
-      color: inherit;
-      text-decoration: none;
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
     }
-
-    button {
-      font: inherit;
-      color: inherit;
-      background: none;
-      border: none;
-      cursor: pointer;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-      height: auto; /* Ensures images scale correctly without distortion */
-    }
-
-    .wrap {
-      width: 100%;
-      max-width: var(--max-w);
-      margin-inline: auto;
-      padding-inline: 1.25rem;
-    }
-
-    @media (min-width: 768px) {
-      .wrap {
-        padding-inline: 2.25rem;
-      }
-    }
-
-    /* Ambient cursor glow */
-    .cursor-aura {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 22rem;
-      height: 22rem;
-      border-radius: var(--radius-pill);
-      background: radial-gradient(circle, var(--accent-glow) 0%, rgba(184, 93, 40, 0) 70%);
-      pointer-events: none;
-      z-index: 1;
-      transform: translate3d(-50%, -50%, 0);
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      will-change: transform, opacity; /* Performance hint for browser */
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      body:hover .cursor-aura {
-        opacity: 1;
-      }
-    }
-
-    /* Top bar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px); /* Safari support */
-      background: rgba(246, 245, 242, 0.82);
-      border-bottom: 1px solid rgba(13, 13, 13, 0.08);
-    }
-
-    .topbar-inner {
+    header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      padding-block: 1rem;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
     }
-
     .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
       font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: -0.02em;
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
     }
-
-    .brand-dot {
-      width: 0.65rem;
-      height: 0.65rem;
-      border-radius: var(--radius-pill);
-      background: var(--accent);
-    }
-
-    .nav-links {
-      display: none;
-      align-items: center;
-      gap: 1.75rem;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--ink-soft);
-    }
-
-    @media (min-width: 768px) {
-      .nav-links {
-        display: flex;
-      }
-    }
-
-    .nav-links a:hover {
-      color: var(--ink);
-    }
-
-    .badge-readonly {
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 0.45rem 0.85rem;
-      border-radius: var(--radius-pill);
-      background: var(--surface-soft);
-      color: var(--ink);
-      border: 1px solid var(--line);
-    }
-
-    /* Hero */
-    .hero {
-      position: relative;
-      z-index: 2;
-      padding-block: 4rem 4.5rem;
-    }
-
-    @media (min-width: 768px) {
-      .hero {
-        padding-block: 6rem 6rem;
-      }
-    }
-
-    .hero-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 2rem 1.5rem;
-      box-shadow: 0 20px 50px rgba(13, 13, 13, 0.04);
-      transform-style: preserve-3d;
-      transition: transform 0.25s ease-out;
-      will-change: transform; /* Performance hint */
-    }
-
-    @media (min-width: 768px) {
-      .hero-card {
-        padding: 3.5rem;
-      }
-    }
-
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
+    .badge {
       font-size: 0.8rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      margin-bottom: 1rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
     }
-
-    .hero-title {
-      font-size: clamp(2.2rem, 6vw, 4.4rem);
-      font-weight: 700;
-      line-height: 1.03;
-      letter-spacing: -0.03em;
-      max-width: 16ch;
+    .hero { padding: 56px 0 44px; }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      max-width: 18ch;
     }
-
-    .hero-copy {
-      margin-top: 1.25rem;
-      max-width: 52ch;
+    .subheadline {
+      color: var(--muted);
       font-size: 1.05rem;
-      color: var(--ink-soft);
+      max-width: 56ch;
+      margin-bottom: 28px;
     }
-
-    .hero-actions {
-      margin-top: 2rem;
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 10px;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .section { padding-top: 24px; }
+    .section h2 { font-size: 1.4rem; margin-bottom: 6px; }
+    .section-sub { color: var(--muted); margin-bottom: 22px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
     }
-
-    .btn {
+    .card h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    .site-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      padding: 0.85rem 1.45rem;
-      border-radius: var(--radius-pill);
+      text-decoration: none;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-weight: 600;
       font-size: 0.92rem;
-      font-weight: 600;
-      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
     }
-
-    .btn:hover {
-      transform: translateY(-1px);
+    .site-btn:hover {
+      border-color: var(--accent);
+      background: rgba(79, 140, 255, 0.14);
     }
-
-    .btn-primary {
-      background: var(--ink);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: #232323;
-    }
-
-    .btn-ghost {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      color: var(--ink);
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--ink);
-    }
-
-    /* Sections */
-    .section {
-      position: relative;
-      z-index: 2;
-      padding-block: 3.5rem;
-    }
-
-    .section-head {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      margin-bottom: 2rem;
-    }
-
-    .section-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--accent);
-    }
-
-    .section-title {
-      font-size: clamp(1.65rem, 3.5vw, 2.5rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.1;
-    }
-
-    /* Showcase grid */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.25rem;
-    }
-
-    @media (min-width: 768px) {
-      .grid-2 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.5rem;
-      }
-    }
-
-    .slot-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.2s ease;
-    }
-
-    .slot-card.is-shown {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .slot-card:hover {
-      border-color: rgba(13, 13, 13, 0.28);
-    }
-
-    .slot-thumb {
-      aspect-ratio: 16 / 10;
-      border-radius: 0.8rem;
-      overflow: hidden;
-      background: var(--surface-soft);
-    }
-
-    .slot-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.45s ease;
-    }
-
-    .slot-card:hover .slot-thumb img {
-      transform: scale(1.03);
-    }
-
-    .slot-meta {
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-    }
-
-    .slot-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      margin-top: 0.2rem;
-    }
-
-    .slot-desc {
-      font-size: 0.92rem;
-      color: var(--ink-soft);
-      margin-top: 0.35rem;
-    }
-
-    /* About & Direction */
-    .info-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 2rem 1.5rem;
-    }
-
-    @media (min-width: 768px) {
-      .info-box {
-        padding: 2.75rem;
-      }
-    }
-
-    .info-lead {
-      font-size: clamp(1.25rem, 2.4vw, 1.85rem);
-      font-weight: 500;
-      line-height: 1.3;
-      letter-spacing: -0.02em;
-      max-width: 46ch;
-    }
-
-    .pillars {
-      margin-top: 1.75rem;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-
-    @media (min-width: 768px) {
-      .pillars {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    .pillar {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 1.15rem;
-    }
-
-    .pillar-num {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 0.06em;
-    }
-
-    .pillar-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-top: 0.25rem;
-    }
-
-    .pillar-text {
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
       font-size: 0.88rem;
-      color: var(--ink-soft);
-      margin-top: 0.35rem;
-    }
-
-    /* Footer */
-    .footer {
-      position: relative;
-      z-index: 2;
-      margin-top: 3rem;
-      background: var(--ink);
-      color: #ffffff;
-      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-      padding-block: 3rem 2rem;
-    }
-
-    .footer-row {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      padding-bottom: 1.75rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .footer-brand {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .footer-sub {
-      font-size: 0.88rem;
-      color: rgba(255, 255, 255, 0.65);
-    }
-
-    .footer-bottom {
-      padding-top: 1.25rem;
-      display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      font-size: 0.8rem;
-      color: rgba(255, 255, 255, 0.55);
+      gap: 12px;
     }
-    
-    /* Accessibility: Focus states for keyboard users */
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 4px;
-    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
   </style>
 </head>
 <body>
-  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+  <div class="container">
+    <header>
+      <div class="brand" id="studioName">Mortx Web Studio</div>
+      <div class="badge" id="badge">Web Studio</div>
+    </header>
 
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a href="#top" class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>Mortx Web Studio</span>
-      </a>
-
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#showcase">Showcase</a>
-        <a href="#about">About</a>
-        <a href="#focus">Focus</a>
-      </nav>
-
-      <span class="badge-readonly">Read-Only Showcase</span>
-    </div>
-  </header>
-
-  <main id="top">
     <section class="hero">
-      <div class="wrap">
-        <div class="hero-card" id="heroCard">
-          <div class="hero-kicker">Mortx Web Studio • Portfolio Archive</div>
-          <h1 class="hero-title">Clean web craft built in motion.</h1>
-          <p class="hero-copy">
-            A minimalist, view-only showcase for Mortx Web Studio. Completed projects, demos, and visual concepts will be added here as they ship—with no forms or checkout clutter.
-          </p>
-          <div class="hero-actions">
-            <a href="#showcase" class="btn btn-primary">View Showcase Slots</a>
-            <a href="#about" class="btn btn-ghost">About the Studio</a>
-          </div>
-        </div>
-      </div>
+      <h1 id="headline">Loading...</h1>
+      <p class="subheadline" id="subheadline"></p>
+      <a class="btn-primary" id="ctaBtn" href="#websites">Explore Work</a>
     </section>
 
-    <section id="showcase" class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="section-label">Upcoming Builds</span>
-          <h2 class="section-title">Reserved showcase slots</h2>
-        </div>
-
-        <div class="grid-2">
-          <article class="slot-card" data-reveal>
-            <div class="slot-thumb">
-              <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=900&q=80" alt="Abstract geometric shapes representing digital structure" loading="lazy" />
-            </div>
-            <div>
-              <div class="slot-meta">Slot 01 • Placeholder</div>
-              <h3 class="slot-title">Project Slot 01</h3>
-              <p class="slot-desc">Ready for the first published website, storefront demo, or studio release.</p>
-            </div>
-          </article>
-
-          <article class="slot-card" data-reveal>
-            <div class="slot-thumb">
-              <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=900&q=80" alt="Minimalist workspace setup with laptop and notebook" loading="lazy" />
-            </div>
-            <div>
-              <div class="slot-meta">Slot 02 • Placeholder</div>
-              <h3 class="slot-title">Project Slot 02</h3>
-              <p class="slot-desc">Reserved slot for an upcoming layout, product page, or interactive study.</p>
-            </div>
-          </article>
-
-          <article class="slot-card" data-reveal>
-            <div class="slot-thumb">
-              <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=900&q=80" alt="Close up of coffee cup on wooden table" loading="lazy" />
-            </div>
-            <div>
-              <div class="slot-meta">Slot 03 • Placeholder</div>
-              <h3 class="slot-title">Project Slot 03</h3>
-              <p class="slot-desc">Placeholder card waiting for future builds and links as the archive grows.</p>
-            </div>
-          </article>
-
-          <article class="slot-card" data-reveal>
-            <div class="slot-thumb">
-              <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=900&q=80" alt="Sunlight filtering through leaves in nature" loading="lazy" />
-            </div>
-            <div>
-              <div class="slot-meta">Slot 04 • Placeholder</div>
-              <h3 class="slot-title">Project Slot 04</h3>
-              <p class="slot-desc">Open slot for upcoming experiments, landing pages, or client previews.</p>
-            </div>
-          </article>
-        </div>
-      </div>
+    <section class="section" id="websites">
+      <h2 id="sectionTitle">Websites</h2>
+      <p class="section-sub" id="sectionSubtitle"></p>
+      <div class="grid" id="websitesGrid"></div>
     </section>
 
-    <section id="about" class="section">
-      <div class="wrap">
-        <div class="info-box">
-          <span class="section-label">About Mortx Web Studio</span>
-          <p class="info-lead" id="aboutLead" style="margin-top: 0.6rem;">
-            Mortx Web Studio is set up as a clean, read-only portfolio space where finished work is presented clearly without forms or order flows.
-          </p>
-
-          <div id="focus" class="pillars">
-            <div class="pillar">
-              <div class="pillar-num">01</div>
-              <div class="pillar-title">View-Only Presentation</div>
-              <p class="pillar-text">Focused purely on showcasing work cleanly as new projects are built.</p>
-            </div>
-            <div class="pillar">
-              <div class="pillar-num">02</div>
-              <div class="pillar-title">Subtle Cursor &amp; Scroll Motion</div>
-              <p class="pillar-text">Gentle pointer lighting, card depth, and scroll reveals without heavy overhead.</p>
-            </div>
-            <div class="pillar">
-              <div class="pillar-num">03</div>
-              <div class="pillar-title">Built to Expand</div>
-              <p class="pillar-text">Easy to update in a single file as real projects and demos go live.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer-row">
-        <div>
-          <div class="footer-brand">Mortx Web Studio</div>
-          <div class="footer-sub">Read-only portfolio showcase • Future builds added here</div>
-        </div>
-        <a href="#top" class="btn btn-ghost" style="background: transparent; color: #fff; border-color: rgba(255,255,255,0.25);">Back to Top</a>
-      </div>
-      <div class="footer-bottom">
-        <span>© <span id="year">2026</span> Mortx Web Studio</span>
-        <span>All rights reserved</span>
-      </div>
-    </div>
-  </footer>
+    <footer>
+      <span id="footerNote">Mortx Web Studio</span>
+      <a href="./admin/">Edit Content</a>
+    </footer>
+  </div>
 
   <script>
-    (function () {
-      // Update Year dynamically
-      const yearEl = document.getElementById('year');
-      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    async function loadContent() {
+      try {
+        const res = await fetch(`./content.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("Failed to load content.json");
+        const data = await res.json();
 
-      const aura = document.getElementById('cursorAura');
-      const heroCard = document.getElementById('heroCard');
-      
-      // Check device capabilities
-      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document.title = data.studioName || "Mortx Web Studio";
+        document.getElementById("studioName").textContent = data.studioName || "Mortx Web Studio";
+        document.getElementById("badge").textContent = data.badge || "";
+        document.getElementById("headline").textContent = data.headline || "";
+        document.getElementById("subheadline").textContent = data.subheadline || "";
 
-      // --- Cursor Aura Logic ---
-      if (finePointer && !reducedMotion && aura) {
-        let mouseX = window.innerWidth / 2;
-        let mouseY = window.innerHeight / 2;
-        let curX = mouseX;
-        let curY = mouseY;
-        
-        // Throttle mouse movement slightly for smoother animation feel
-        let rafId = null;
+        const ctaBtn = document.getElementById("ctaBtn");
+        ctaBtn.textContent = data.ctaLabel || "Explore";
+        ctaBtn.href = data.ctaLink || "#websites";
 
-        window.addEventListener('pointermove', (e) => {
-          mouseX = e.clientX;
-          mouseY = e.clientY;
-          
-          // Only trigger RAF if not already running to save battery/CPU
-          if (!rafId) {
-            rafId = requestAnimationFrame(updateAura);
-          }
-        }, { passive: true });
+        document.getElementById("sectionTitle").textContent = data.sectionTitle || "Websites";
+        document.getElementById("sectionSubtitle").textContent = data.sectionSubtitle || "";
+        document.getElementById("footerNote").textContent = data.footerNote || "";
 
-        function updateAura() {
-          // Lerp (Linear Interpolation) for smooth trailing effect
-          curX += (mouseX - curX) * 0.14;
-          curY += (mouseY - curY) * 0.14;
-          
-          aura.style.transform = `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%)`;
-          
-          // Continue loop only if we are close enough to target or moving
-          if (Math.abs(mouseX - curX) > 0.5 || Math.abs(mouseY - curY) > 0.5) {
-             rafId = requestAnimationFrame(updateAura);
-          } else {
-             rafId = null;
-          }
-        }
+        const grid = document.getElementById("websitesGrid");
+        grid.innerHTML = "";
+        const target = data.openInNewTab ? "_blank" : "_self";
+        const rel = data.openInNewTab ? "noopener noreferrer" : "";
+
+        (data.websites || []).forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <div>
+              <h3>${escapeHtml(item.label || "Website")}</h3>
+              <p>${escapeHtml(item.description || "")}</p>
+            </div>
+            <a class="site-btn" href="${escapeAttr(item.url || "#")}" target="${target}" rel="${rel}">
+              Open ${escapeHtml(item.label || "Site")}
+            </a>
+          `;
+          grid.appendChild(card);
+        });
+      } catch (err) {
+        document.getElementById("headline").textContent = "Mortx Web Studio";
+        document.getElementById("subheadline").textContent =
+          "Could not load content.json yet. Make sure content.json is in the root folder.";
       }
+    }
 
-      // --- Hero Card Tilt Logic ---
-      if (finePointer && !reducedMotion && heroCard) {
-         window.addEventListener('pointermove', (e) => {
-            const rect = heroCard.getBoundingClientRect();
-            
-            // Check if mouse is within reasonable bounds of the card
-            const insideY = e.clientY >= rect.top - 100 && e.clientY <= rect.bottom + 100;
-            
-            if (insideY) {
-              const centerX = rect.left + rect.width / 2;
-              const centerY = rect.top + rect.height / 2;
-              
-              // Normalize coordinates (-1 to 1)
-              const nx = (e.clientX - centerX) / (rect.width / 2);
-              const ny = (e.clientY - centerY) / (rect.height / 2);
-              
-              // Clamp values to prevent extreme tilts
-              const clampX = Math.max(-1, Math.min(1, nx));
-              const clampY = Math.max(-1, Math.min(1, ny));
-              
-              // Apply subtle rotation
-              heroCard.style.transform = `perspective(900px) rotateY(${clampX * 2.5}deg) rotateX(${-clampY * 2.5}deg)`;
-            } else {
-              // Reset when leaving area
-              heroCard.style.transform = '';
-            }
-         }, { passive: true });
-         
-         // Reset tilt when mouse leaves window entirely
-         window.addEventListener('mouseout', () => {
-             if(heroCard) heroCard.style.transform = '';
-         });
-      }
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-      // --- Scroll Parallax for About Lead ---
-      const aboutLead = document.getElementById('aboutLead');
-      if (aboutLead && !reducedMotion) {
-        let ticking = false;
-        
-        window.addEventListener('scroll', () => {
-          if (!tickin
+    function escapeAttr(str) {
+      const cleaned = String(str).trim();
+      return cleaned || "#";
+    }
+
+    loadContent();
+  </script>
+</body>
+</html>
