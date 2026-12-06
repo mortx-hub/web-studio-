@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Mortx Web Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sun-timber: #f3e8d8;
+      --bright-wood: #e6d1b1;
+      --beam-wood: #c89d66;
+      --beam-deep: #a67843;
+      --card-surface: #fffdf9;
+      --ink: #1e1813;
+      --muted: #5e5144;
+      --accent: #b85d28;
+      --accent-hover: #9f4d1e;
+      --line: rgba(122, 86, 46, 0.22);
+      --beam-shadow: 4px 4px 0 rgba(166, 120, 67, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Onest", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        linear-gradient(180deg, rgba(255, 253, 249, 0.72) 0%, rgba(243, 232, 216, 0.92) 45%, rgba(230, 209, 177, 0.85) 100%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(200, 157, 102, 0.06) 0px,
+          rgba(200, 157, 102, 0.06) 18px,
+          rgba(255, 255, 255, 0.14) 18px,
+          rgba(255, 255, 255, 0.14) 36px
+        );
+      color: var(--ink);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 20px 72px;
+    }
+
+    .timber-header {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: var(--card-surface);
+      border: 1px solid var(--line);
+      border-left: 10px solid var(--beam-wood);
+      border-radius: 14px;
+      padding: 16px 22px;
+      box-shadow: var(--beam-shadow);
+    }
+
+    .timber-header::after {
+      content: "";
+      position: absolute;
+      right: -12px;
+      top: 14px;
+      width: 12px;
+      height: calc(100% - 28px);
+      background: linear-gradient(180deg, var(--bright-wood), var(--beam-wood));
+      border: 1px solid var(--line);
+      border-left: none;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-plank {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      background: var(--accent);
+      box-shadow: 3px 3px 0 var(--beam-wood);
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .top-nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 8px;
+      background: var(--sun-timber);
+      border: 1px solid var(--line);
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .top-nav a:hover,
+    .top-nav a.active {
+      background: var(--beam-wood);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .about-hero {
+      margin-top: 28px;
+      background: linear-gradient(135deg, #fffdf9 0%, #f8efe0 100%);
+      border: 1px solid var(--line);
+      border-top: 8px solid var(--bright-wood);
+      border-radius: 18px;
+      padding: 34px 28px;
+      box-shadow: var(--beam-shadow);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 60ch;
+    }
+
+    .simple-grid {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .timber-panel {
+      background: var(--card-surface);
+      border: 1px solid var(--line);
+      border-left: 7px solid var(--beam-wood);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--beam-shadow);
+    }
+
+    .timber-panel h2 {
+      font-size: 1.22rem;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--bright-wood);
+    }
+
+    .timber-panel p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .contact-box {
+      margin-top: 24px;
+      background: var(--sun-timber);
+      border: 1px solid var(--line);
+      border-right: 9px solid var(--beam-deep);
+      border-radius: 16px;
+      padding: 24px 28px;
+      box-shadow: var(--beam-shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .contact-box h2 {
+      font-size: 1.24rem;
+      margin-bottom: 4px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 11px 18px;
+      border-radius: 10px;
+      box-shadow: 0 4px 0 var(--beam-deep);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-wa:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .page-nav-line {
+      margin-top: 34px;
+      padding: 18px 22px;
+      background: var(--bright-wood);
+      border: 1px solid var(--line);
+      border-right: 10px solid var(--beam-deep);
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: var(--beam-shadow);
+    }
+
+    .page-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .page-nav-links a {
+      text-decoration: none;
+      background: var(--card-surface);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+    }
+
+    .page-nav-links a:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    @media (max-width: 600px) {
+      .about-hero, .timber-panel, .contact-box {
+        padding: 20px 16px;
+      }
+      .timber-header::after {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="timber-header">
+      <a class="brand" href="index.html">
+        <span class="brand-plank" aria-hidden="true"></span>
+        <span id="brandName">Mortx Web Studio</span>
+      </a>
+      <nav class="top-nav" aria-label="Primary pages">
+        <a href="index.html">Home</a>
+        <a href="order.html">Order Yours</a>
+        <a href="description.html">How It Works</a>
+        <a class="active" href="about.html">About</a>
+      </nav>
+    </header>
+
+    <section class="about-hero">
+      <h1 id="aboutTitle">About Mortx Web Studio</h1>
+      <p class="lead" id="aboutLead">
+        Simple, bright, wood-accented websites built to help you go live cleanly without overcomplicating things.
+      </p>
+    </section>
+
+    <div class="simple-grid">
+      <section class="timber-panel">
+        <h2 id="whatWeDoTitle">What We Do</h2>
+        <p id="whatWeDoText">
+          We design and build clean websites for creators, projects, and businesses—starting from $50, with options for custom styling, add-ons or deductions, and backend features.
+        </p>
+      </section>
+
+      <section class="timber-panel">
+        <h2 id="howWeDoTitle">How We Do It</h2>
+        <p id="howWeDoText">
+          You pick what you want and how your build should look, we put together a clean and responsive site with editable content, and you can reach out directly on WhatsApp whenever you're ready to start.
+        </p>
+      </section>
+    </div>
+
+    <section class="contact-box">
+      <div>
+        <h2 id="contactTitle">Contact</h2>
+        <p id="contactText">WhatsApp: <strong id="waDisplay">03313544552</strong> — reach out directly for questions or custom builds.</p>
+      </div>
+      <a id="waLink" class="btn-wa" href="https://wa.me/923313544552?text=Hello%20Mortx%20Web%20Studio" target="_blank" rel="noopener noreferrer">
+        Message on WhatsApp
+      </a>
+    </section>
+
+    <div class="page-nav-line" role="navigation" aria-label="Navigate to studio pages">
+      <span class="page-nav-label">Navigate Mortx Web Studio:</span>
+      <div class="page-nav-links">
+        <a href="index.html">Home</a>
+        <a href="order.html">Order Yours</a>
+        <a href="description.html">Description &amp; Admin Guide</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBs1y10xce6o7zOwlVGe2GIAQbfhOUpEAI",
+      authDomain: "mortx-webstudio.firebaseapp.com",
+      projectId: "mortx-webstudio",
+      storageBucket: "mortx-webstudio.firebasestorage.app",
+      messagingSenderId: "1008069691087",
+      appId: "1:1008069691087:web:5bfd44667bf4d9916359ba",
+      measurementId: "G-78YGE7CVVX"
+    };
+
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el && typeof val === "string" && val.trim() !== "") {
+        el.textContent = val;
+      }
+    };
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const snap = await getDoc(doc(db, "studio_content", "mortx-webstudio"));
+      if (snap.exists()) {
+        const d = snap.data();
+        const about = d.about || d;
+        setText("brandName", about.brandName);
+        setText("aboutTitle", about.aboutTitle);
+        setText("aboutLead", about.aboutLead);
+        setText("whatWeDoTitle", about.whatWeDoTitle);
+        setText("whatWeDoText", about.whatWeDoText);
+        setText("howWeDoTitle", about.howWeDoTitle);
+        setText("howWeDoText", about.howWeDoText);
+        setText("contactTitle", about.contactTitle);
+
+        const rawWa = (about.whatsapp || d.whatsapp || "").trim();
+        if (rawWa) {
+          setText("waDisplay", rawWa);
+          const digits = rawWa.replace(/\D/g, "");
+          const intl = digits.startsWith("0") && digits.length === 11 ? "92" + digits.slice(1) : digits;
+          if (intl.length >= 8) {
+            document.getElementById("waLink").href = `https://wa.me/${intl}?text=Hello%20Mortx%20Web%20Studio`;
+          }
+        }
+      }
+    } catch (err) {
+      console.warn("Firestore read skipped on About page:", err);
+    }
+  </script>
+</body>
+</html>
