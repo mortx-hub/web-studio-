@@ -1,383 +1,604 @@
 <!DOCTYPE html>
-<!--
-  Mortx Web Studio — Portfolio Showcase
--->
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Mortx Web Studio — Portfolio Showcase</title>
-        <meta name="description"
-              content="Mortx Web Studio portfolio showcase — finished builds, demos, and visual concepts updated live from Cloud Firestore.">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@200;300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,200;0,6..72,300;0,6..72,400;1,6..72,300&display=swap"
-              rel="stylesheet">
-        <link rel="stylesheet" href="templatemo-630-helix-style.css">
-    </head>
-    <body>
-        <header class="bar">
-            <a class="brand" id="brandLink" href="#top"><i></i><span id="brandName">Mortx Web Studio</span></a>
-            <nav class="nav">
-                <a href="#top">Showcase
-                    <svg class="wv" viewBox="0 0 10 6" aria-hidden="true">
-                        <path d="M1 1 L5 5 L9 1" />
-                    </svg>
-                </a>
-                <a href="#about">About
-                    <svg class="wv" viewBox="0 0 10 6" aria-hidden="true">
-                        <path d="M1 1 L5 5 L9 1" />
-                    </svg>
-                </a>
-                <a href="#contact">Contact
-                    <svg class="wv" viewBox="0 0 10 6" aria-hidden="true">
-                        <path d="M1 1 L5 5 L9 1" />
-                    </svg>
-                </a>
-            </nav>
-            <button class="burger"
-                    id="burger"
-                    aria-label="Open menu"
-                    aria-expanded="false"
-                    aria-controls="drawer">
-                <span></span><span></span><span></span>
-            </button>
-        </header>
-        <nav class="drawer" id="drawer">
-            <a href="#top">Showcase
-                <svg class="wv" viewBox="0 0 10 6" aria-hidden="true">
-                    <path d="M1 1 L5 5 L9 1" />
-                </svg>
-            </a>
-            <a href="#about">About
-                <svg class="wv" viewBox="0 0 10 6" aria-hidden="true">
-                    <path d="M1 1 L5 5 L9 1" />
-                </svg>
-            </a>
-            <a href="#contact">Contact
-                <svg class="wv" viewBox="0 0 10 6" aria-hidden="true">
-                    <path d="M1 1 L5 5 L9 1" />
-                </svg>
-            </a>
-        </nav>
-        <main class="wrap" id="top">
-            <div class="stage-shell">
-                <div class="stage"
-                     id="stage"
-                     role="group"
-                     aria-label="Mortx Web Studio showcase spool, drag sideways to browse builds">
-                    <div class="plate"
-                         role="button"
-                         tabindex="0"
-                         data-img=""
-                         data-alt="Slot 01 • Live Showcase"
-                         data-month="Mortx Web Studio"
-                         data-stock="Web Build">
-                        <span class="plate-media"></span>
-                        <span class="plate-no">01 / 04</span>
-                        <div class="plate-info">
-                            <h2>Project Slot 01</h2>
-                            <p>Ready for the first published website, storefront demo, or studio release.</p>
-                        </div>
-                    </div>
-                    <div class="plate"
-                         role="button"
-                         tabindex="0"
-                         data-img=""
-                         data-alt="Slot 02 • Live Showcase"
-                         data-month="Mortx Web Studio"
-                         data-stock="Concept Study">
-                        <span class="plate-media"></span>
-                        <span class="plate-no">02 / 04</span>
-                        <div class="plate-info">
-                            <h2>Project Slot 02</h2>
-                            <p>Reserved slot for an upcoming layout, product page, or interactive study.</p>
-                        </div>
-                    </div>
-                    <div class="plate"
-                         role="button"
-                         tabindex="0"
-                         data-img=""
-                         data-alt="Slot 03 • Live Showcase"
-                         data-month="Mortx Web Studio"
-                         data-stock="Archive Build">
-                        <span class="plate-media"></span>
-                        <span class="plate-no">03 / 04</span>
-                        <div class="plate-info">
-                            <h2>Project Slot 03</h2>
-                            <p>Placeholder card waiting for future builds and links as the studio archive grows.</p>
-                        </div>
-                    </div>
-                    <div class="plate"
-                         role="button"
-                         tabindex="0"
-                         data-img=""
-                         data-alt="Slot 04 • Live Showcase"
-                         data-month="Mortx Web Studio"
-                         data-stock="Preview Release">
-                        <span class="plate-media"></span>
-                        <span class="plate-no">04 / 04</span>
-                        <div class="plate-info">
-                            <h2>Project Slot 04</h2>
-                            <p>Open slot for upcoming experiments, landing pages, or client previews.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <section class="caption rv" id="caption" aria-live="polite">
-                <div class="cap-head">
-                    <span class="cap-no" id="capNo">01</span>
-                    <span class="cap-rule"></span>
-                    <h1 class="cap-title" id="capTitle">Project Slot 01</h1>
-                </div>
-                <p class="cap-desc" id="capDesc"></p>
-                <div class="cap-meta" id="capMeta"></div>
-            </section>
-            <div class="scrub-shell rv" id="scrubShell">
-                <div class="scrub"
-                     id="scrub"
-                     role="slider"
-                     tabindex="0"
-                     aria-label="Showcase position"
-                     aria-valuemin="1"
-                     aria-valuemax="4"
-                     aria-valuenow="1">
-                    <div class="scrub-track"></div>
-                    <div class="scrub-fill" id="scrubFill"></div>
-                    <div class="scrub-ticks" id="ticks"></div>
-                    <div class="thumb" id="thumb">
-                        <i></i><i></i>
-                    </div>
-                </div>
-                <div class="scrub-label" id="scrubLabel">01 / 04</div>
-            </div>
-            <section class="sheet rv" id="about">
-                <span class="sheet-tag" id="aboutTag">About Mortx Web Studio</span>
-                <h2 id="aboutHeading">Clean web craft built in motion.</h2>
-                <p id="aboutP1">Mortx Web Studio is set up as a clean portfolio space where finished work, demos, and visual concepts are presented clearly without forms or order clutter.</p>
-                <p id="aboutP2">Every showcase slot updates live from Cloud Firestore as new builds and visual studies are published.</p>
-                <dl class="facts">
-                    <div>
-                        <dt id="fact1Label">Presentation</dt>
-                        <dd id="fact1Value">Clean Showcase</dd>
-                    </div>
-                    <div>
-                        <dt id="fact2Label">Motion</dt>
-                        <dd id="fact2Value">Subtle &amp; Smooth</dd>
-                    </div>
-                    <div>
-                        <dt id="fact3Label">Updates</dt>
-                        <dd id="fact3Value">Live Firestore</dd>
-                    </div>
-                    <div>
-                        <dt id="fact4Label">Status</dt>
-                        <dd id="fact4Value">Live Showcase</dd>
-                    </div>
-                </dl>
-            </section>
-                        <section class="sheet rv" id="contact">
-                <span class="sheet-tag" id="contactTag">Mortx Web Studio</span>
-                <h2 id="contactHeading">Portfolio &amp; Showcase</h2>
-                <p id="contactCopy">Published builds, demos, and visual concepts are updated live from Cloud Firestore with zero forms or checkout clutter.</p>
-                <ul class="lines" id="contactLines">
-                    <li><span>Studio</span><a href="#top" id="contactStudio">Mortx Web Studio</a></li>
-                    <li><span>Builds</span><a href="#top" id="contactBuilds">Published Showcase</a></li>
-                    <li><span>Overview</span><a href="#about" id="contactOverview">About the Studio</a></li>
-                </ul>
-            </section>
-            <footer class="foot rv">
-                <span id="footerCopy">Mortx Web Studio</span>
-                <span id="footerRight">Portfolio showcase &bull; Live updates via Firestore</span>
-            </footer>
-        </main>
-        <div class="transport"
-             id="transport"
-             role="group"
-             aria-label="Auto advance">
-            <button class="tp-btn playing"
-                    id="tpBtn"
-                    aria-pressed="true"
-                    aria-label="Pause auto advance">
-                <svg class="ico-play"
-                     width="12"
-                     height="13"
-                     viewBox="0 0 12 13"
-                     aria-hidden="true">
-                    <path d="M1 1.2 11 6.5 1 11.8Z" fill="#4A6E96" />
-                </svg>
-                <svg class="ico-pause"
-                     width="11"
-                     height="12"
-                     viewBox="0 0 11 12"
-                     aria-hidden="true">
-                    <rect x="1" y="1" width="3" height="10" fill="#4A6E96" />
-                    <rect x="7" y="1" width="3" height="10" fill="#4A6E96" />
-                </svg>
-            </button>
-            <span class="tp-stack">
-                <span class="tp-dur">
-                    <button class="tp-step" id="tpMinus" aria-label="Shorter interval">&minus;</button>
-                    <span class="tp-val" id="tpVal" aria-live="polite">2s</span>
-                    <button class="tp-step" id="tpPlus" aria-label="Longer interval">+</button>
-                </span>
-                <span class="tp-line" aria-hidden="true"><i id="tpFill"></i></span>
-            </span>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mortx Web Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sun-timber: #f3e8d8;
+      --bright-wood: #e6d1b1;
+      --beam-wood: #c89d66;
+      --beam-deep: #a67843;
+      --card-surface: #fffdf9;
+      --ink: #1e1813;
+      --muted: #5e5144;
+      --accent: #b85d28;
+      --accent-hover: #9f4d1e;
+      --line: rgba(122, 86, 46, 0.22);
+      --beam-shadow: 4px 4px 0 rgba(166, 120, 67, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Onest", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        linear-gradient(180deg, rgba(255, 253, 249, 0.72) 0%, rgba(243, 232, 216, 0.92) 45%, rgba(230, 209, 177, 0.85) 100%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(200, 157, 102, 0.06) 0px,
+          rgba(200, 157, 102, 0.06) 18px,
+          rgba(255, 255, 255, 0.14) 18px,
+          rgba(255, 255, 255, 0.14) 36px
+        );
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 20px 72px;
+    }
+
+    /* Timber header with protruding beam edge */
+    .timber-header {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: var(--card-surface);
+      border: 1px solid var(--line);
+      border-left: 10px solid var(--beam-wood);
+      border-radius: 14px;
+      padding: 16px 22px;
+      box-shadow: var(--beam-shadow);
+    }
+
+    .timber-header::after {
+      content: "";
+      position: absolute;
+      right: -12px;
+      top: 14px;
+      width: 12px;
+      height: calc(100% - 28px);
+      background: linear-gradient(180deg, var(--bright-wood), var(--beam-wood));
+      border: 1px solid var(--line);
+      border-left: none;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-plank {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      background: var(--accent);
+      box-shadow: 3px 3px 0 var(--beam-wood);
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .top-nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 8px;
+      background: var(--sun-timber);
+      border: 1px solid var(--line);
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .top-nav a:hover {
+      background: var(--beam-wood);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* Hero section */
+    .hero {
+      position: relative;
+      margin-top: 28px;
+      background: linear-gradient(135deg, #fffdf9 0%, #f8efe0 100%);
+      border: 1px solid var(--line);
+      border-top: 8px solid var(--bright-wood);
+      border-radius: 18px;
+      padding: 44px 32px;
+      box-shadow: var(--beam-shadow);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: rgba(184, 93, 40, 0.1);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero-desc {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 58ch;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--beam-deep);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-wood {
+      background: var(--bright-wood);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn-wood:hover {
+      background: var(--beam-wood);
+      color: #fff;
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 34px;
+      background: var(--card-surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 30px 28px;
+      box-shadow: var(--beam-shadow);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 2px solid var(--bright-wood);
+    }
+
+    .section h2 {
+      font-size: 1.5rem;
+      letter-spacing: -0.015em;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Scrollable projects shelf */
+    .projects-scroll {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      scroll-snap-type: x proximity;
+    }
+
+    .projects-scroll::-webkit-scrollbar {
+      height: 9px;
+    }
+
+    .projects-scroll::-webkit-scrollbar-track {
+      background: var(--sun-timber);
+      border-radius: 999px;
+    }
+
+    .projects-scroll::-webkit-scrollbar-thumb {
+      background: var(--beam-wood);
+      border-radius: 999px;
+    }
+
+    .project-card {
+      position: relative;
+      flex: 0 0 290px;
+      scroll-snap-align: start;
+      background: #fcfaf6;
+      border: 1px solid var(--line);
+      border-bottom: 6px solid var(--beam-wood);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .project-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 10px;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          rgba(230, 209, 177, 0.35),
+          rgba(230, 209, 177, 0.35) 10px,
+          rgba(255, 253, 249, 0.8) 10px,
+          rgba(255, 253, 249, 0.8) 20px
+        );
+      border: 1px dashed var(--beam-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .project-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Studio explanation */
+    .explain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .timber-box {
+      background: var(--sun-timber);
+      border: 1px solid var(--line);
+      border-left: 6px solid var(--beam-deep);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .timber-box h3 {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .timber-box p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* End-of-page navigation line */
+    .page-nav-line {
+      margin-top: 34px;
+      padding: 18px 22px;
+      background: var(--bright-wood);
+      border: 1px solid var(--line);
+      border-right: 10px solid var(--beam-deep);
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: var(--beam-shadow);
+    }
+
+    .page-nav-label {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .page-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .page-nav-links a {
+      text-decoration: none;
+      background: var(--card-surface);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .page-nav-links a:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    @media (max-width: 600px) {
+      .hero, .section {
+        padding: 24px 18px;
+      }
+      .timber-header::after {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="timber-header">
+      <a class="brand" href="index.html">
+        <span class="brand-plank" aria-hidden="true"></span>
+        <span id="brandName">Mortx Web Studio</span>
+      </a>
+      <nav class="top-nav" aria-label="Primary pages">
+        <a href="index.html">Home</a>
+        <a href="order.html">Order Yours</a>
+        <a href="description.html">How It Works</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="hero-tag" id="heroTag">Bright Timber Web Studio</span>
+      <h1 id="heroTitle">Mortx Web Studio</h1>
+      <p class="hero-desc" id="heroDesc">build your website with us and join the live internet</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="order.html">Order Yours ($50+)</a>
+        <a class="btn btn-wood" href="#projects">See Projects</a>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-head">
+        <div>
+          <h2 id="projectsTitle">Projects We Made</h2>
+          <p class="section-sub" id="projectsSub">Scroll horizontally to browse builds — new project images and links appear here as they go live.</p>
         </div>
-        <button class="fab" id="fab" aria-label="Open coil control">
-            <svg width="17"
-                 height="17"
-                 viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="#4A6E96"
-                 stroke-width="1.2"
-                 stroke-linecap="round">
-                <path d="M12 3c-4.5 0-8 2-8 4.5S7 12 12 12s8 2 8 4.5S16.5 21 12 21" />
-                <path d="M4 7.5v9C4 19 7.5 21 12 21" />
-                <path d="M20 16.5v-9C20 5 16.5 3 12 3" />
-            </svg>
-        </button>
-        <section class="panel"
-                 id="panel"
-                 role="dialog"
-                 aria-label="Coil control"
-                 aria-modal="false">
-            <h2>Coil</h2>
-            <div class="slot">
-                <label for="sRx"><span>Coil width</span><span id="vRx">600</span></label>
-                <input type="range" id="sRx" min="360" max="780" step="10" value="600">
-            </div>
-            <div class="slot">
-                <label for="sRy"><span>Coil rise</span><span id="vRy">54</span></label>
-                <input type="range" id="sRy" min="0" max="96" step="2" value="54">
-            </div>
-            <div class="slot">
-                <label for="sFall"><span>Depth falloff</span><span id="vFall">0.52</span></label>
-                <input type="range"
-                       id="sFall"
-                       min="0.30"
-                       max="0.86"
-                       step="0.02"
-                       value="0.52">
-            </div>
-            <div class="panel-out">
-                <span class="state" id="state">Working spool</span>
-                <button class="close" id="close" aria-label="Close coil control">&times;</button>
-            </div>
-        </section>
-        <script src="templatemo-630-helix-script.js"></script>
-        <script type="module">
-            import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-            import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+      </div>
 
-            const firebaseConfig = {
-                apiKey: "AIzaSyBs1y10xce6o7zOwlVGe2GIAQbfhOUpEAI",
-                authDomain: "mortx-webstudio.firebaseapp.com",
-                projectId: "mortx-webstudio",
-                storageBucket: "mortx-webstudio.firebasestorage.app",
-                messagingSenderId: "1008069691087",
-                appId: "1:1008069691087:web:5bfd44667bf4d9916359ba",
-                measurementId: "G-78YGE7CVVX"
-            };
+      <div class="projects-scroll" id="projectsList">
+        <article class="project-card">
+          <div>
+            <div class="project-thumb">No project image yet — ready for first build</div>
+            <h3 class="project-title" style="margin-top: 12px;">Project Slot 01</h3>
+            <p class="project-desc">Upcoming website slot. Add an image and live link in the admin panel once published.</p>
+          </div>
+          <a class="btn btn-wood" href="#" aria-disabled="true">Open Website</a>
+        </article>
 
-            function safeImgSrc(val) {
-                const s = String(val ?? "").trim();
-                if (!s) return "";
-                if (/^(https?:\/\/|\/|\.\/|\.\.\/|data:image\/)/i.test(s)) return s;
-                return "";
-            }
+        <article class="project-card">
+          <div>
+            <div class="project-thumb">No project image yet — ready for next build</div>
+            <h3 class="project-title" style="margin-top: 12px;">Project Slot 02</h3>
+            <p class="project-desc">Open showcase slot for future client websites and live demos.</p>
+          </div>
+          <a class="btn btn-wood" href="#" aria-disabled="true">Open Website</a>
+        </article>
 
-            function setText(id, val) {
-                const el = document.getElementById(id);
-                if (el && typeof val === "string") el.textContent = val;
-            }
+        <article class="project-card">
+          <div>
+            <div class="project-thumb">No project image yet — open slot</div>
+            <h3 class="project-title" style="margin-top: 12px;">Project Slot 03</h3>
+            <p class="project-desc">Reserved card ready whenever a new website is launched.</p>
+          </div>
+          <a class="btn btn-wood" href="#" aria-disabled="true">Open Website</a>
+        </article>
+      </div>
+    </section>
 
-            function applyFirestoreContent(data) {
-                if (!data || typeof data !== "object") return;
+    <section class="section" id="how-we-help">
+      <div class="section-head">
+        <div>
+          <h2 id="helpTitle">What Mortx Web Studio Is &amp; How It Helps You</h2>
+          <p class="section-sub" id="helpSub">Practical websites built around your vision without complicated monthly traps.</p>
+        </div>
+      </div>
+      <p id="helpOverview">
+        Mortx Web Studio helps creators, shops, and businesses get online cleanly. Instead of confusing setups, we shape your layout, lighting, and features around what you actually need so you can go live smoothly.
+      </p>
+      <div class="explain-grid">
+        <div class="timber-box">
+          <h3 id="helpCard1Title">Built to Your Style</h3>
+          <p id="helpCard1Text">Choose the mood, lighting feel, and layout direction that fits your brand before we build.</p>
+        </div>
+        <div class="timber-box">
+          <h3 id="helpCard2Title">Your Own Admin Control</h3>
+          <p id="helpCard2Text">Every site includes a login panel so you can update content yourself whenever things change.</p>
+        </div>
+        <div class="timber-box">
+          <h3 id="helpCard3Title">Clear Pricing From $50</h3>
+          <p id="helpCard3Text">Start at $50, adjust features or backend options, and send your exact plan straight to WhatsApp.</p>
+        </div>
+      </div>
+    </section>
 
-                if (typeof data.brandName === "string" && data.brandName.trim()) {
-                    setText("brandName", data.brandName.trim());
-                    document.title = `${data.brandName.trim()} — Portfolio Showcase`;
-                }
+    <div class="page-nav-line" role="navigation" aria-label="Navigate to studio pages">
+      <span class="page-nav-label" id="bottomNavLabel">Explore the rest of Mortx Web Studio:</span>
+      <div class="page-nav-links">
+        <a href="order.html">Order Yours</a>
+        <a href="description.html">Description &amp; Admin Guide</a>
+        <a href="about.html">About &amp; Contact</a>
+      </div>
+    </div>
+  </div>
 
-                setText("aboutTag", data.aboutTag || data.aboutLabel);
-                setText("aboutHeading", data.aboutHeading || data.heroTitle);
-                setText("aboutP1", data.aboutP1 || data.aboutLead || data.heroCopy);
-                setText("aboutP2", data.aboutP2);
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-                setText("fact1Label", data.fact1Label);
-                setText("fact1Value", data.fact1Value || data.pillar1Title);
-                setText("fact2Label", data.fact2Label);
-                setText("fact2Value", data.fact2Value || data.pillar2Title);
-                setText("fact3Label", data.fact3Label);
-                setText("fact3Value", data.fact3Value || data.pillar3Title);
-                setText("fact4Label", data.fact4Label);
-                setText("fact4Value", data.fact4Value || data.statusBadge);
+    const firebaseConfig = {
+      apiKey: "AIzaSyBs1y10xce6o7zOwlVGe2GIAQbfhOUpEAI",
+      authDomain: "mortx-webstudio.firebaseapp.com",
+      projectId: "mortx-webstudio",
+      storageBucket: "mortx-webstudio.firebasestorage.app",
+      messagingSenderId: "1008069691087",
+      appId: "1:1008069691087:web:5bfd44667bf4d9916359ba",
+      measurementId: "G-78YGE7CVVX"
+    };
 
-                setText("contactTag", data.contactTag);
-                setText("contactHeading", data.contactHeading || data.sectionTitle);
-                setText("contactCopy", data.contactCopy);
-                setText("footerCopy", data.footerCopy || data.footerBrand || data.brandName);
-                setText("footerRight", data.footerRight || data.footerSub);
+    const esc = (v) => String(v ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
 
-                const platesList = Array.isArray(data.plates) && data.plates.length
-                    ? data.plates
-                    : (Array.isArray(data.slots) ? data.slots : null);
+    const safeUrl = (v) => {
+      const s = String(v ?? "").trim();
+      if (!s) return "";
+      if (/^(https?:\/\/|\/|\.\/|\.\.\/|data:image\/)/i.test(s)) return s;
+      return "";
+    };
 
-                const stageEl = document.getElementById("stage");
-                if (platesList && platesList.length && stageEl) {
-                    const total = platesList.length;
-                    const pad = String(total).length;
-                    stageEl.innerHTML = platesList.map((item, idx) => {
-                        const num = String(idx + 1).padStart(Math.max(2, pad), "0");
-                        const img = safeImgSrc(item.image || item.img);
-                        const alt = String(item.alt ?? item.meta ?? "").replace(/"/g, "&quot;");
-                        const month = String(item.month ?? "").replace(/"/g, "&quot;");
-                        const stock = String(item.stock ?? "").replace(/"/g, "&quot;");
-                        const title = String(item.title || `Project Slot ${num}`)
-                            .replace(/&/g, "&amp;")
-                            .replace(/</g, "&lt;")
-                            .replace(/>/g, "&gt;");
-                        const desc = String(item.desc ?? "")
-                            .replace(/&/g, "&amp;")
-                            .replace(/</g, "&lt;")
-                            .replace(/>/g, "&gt;");
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el && typeof val === "string" && val.trim() !== "") {
+        el.textContent = val;
+      }
+    };
 
-                        return `
-                            <div class="plate"
-                                 role="button"
-                                 tabindex="0"
-                                 data-img="${img.replace(/"/g, "&quot;")}"
-                                 data-alt="${alt}"
-                                 data-month="${month}"
-                                 data-stock="${stock}">
-                                <span class="plate-media"></span>
-                                <span class="plate-no">${num} / ${String(total).padStart(Math.max(2, pad), "0")}</span>
-                                <div class="plate-info">
-                                    <h2>${title}</h2>
-                                    <p>${desc}</p>
-                                </div>
-                            </div>
-                        `;
-                    }).join("");
+    function applyHomeData(d) {
+      if (!d || typeof d !== "object") return;
+      const home = d.home || d;
 
-                    const scrubEl = document.getElementById("scrub");
-                    if (scrubEl) {
-                        scrubEl.setAttribute("aria-valuemax", String(total));
-                    }
-                    window.dispatchEvent(new Event("mortx:content-updated"));
-                }
-            }
+      if (home.brandName) {
+        setText("brandName", home.brandName);
+        setText("heroTitle", home.brandName);
+        document.title = home.brandName;
+      }
+      setText("heroTag", home.heroTag);
+      setText("heroDesc", home.heroDesc || home.heroCopy);
+      setText("projectsTitle", home.projectsTitle || home.sectionTitle);
+      setText("projectsSub", home.projectsSub);
+      setText("helpTitle", home.helpTitle);
+      setText("helpSub", home.helpSub);
+      setText("helpOverview", home.helpOverview);
+      setText("helpCard1Title", home.helpCard1Title);
+      setText("helpCard1Text", home.helpCard1Text);
+      setText("helpCard2Title", home.helpCard2Title);
+      setText("helpCard2Text", home.helpCard2Text);
+      setText("helpCard3Title", home.helpCard3Title);
+      setText("helpCard3Text", home.helpCard3Text);
+      setText("bottomNavLabel", home.bottomNavLabel);
 
-            try {
-                const app = initializeApp(firebaseConfig);
-                const db = getFirestore(app);
-                const snap = await getDoc(doc(db, "studio_content", "mortx-webstudio"));
-                if (snap.exists()) {
-                    applyFirestoreContent(snap.data());
-                }
-            } catch (err) {
-                console.warn("Firestore read skipped:", err);
-            }
-        </script>
-    </body>
+      const projects = Array.isArray(home.projects) ? home.projects : (Array.isArray(d.slots) ? d.slots : null);
+      const listEl = document.getElementById("projectsList");
+      if (projects && projects.length && listEl) {
+        listEl.innerHTML = projects.map((p, idx) => {
+          const title = esc(p.title || `Project Slot ${String(idx + 1).padStart(2, "0")}`);
+          const desc = esc(p.desc || "Website showcase slot.");
+          const imgSrc = safeUrl(p.image || p.img);
+          const siteUrl = safeUrl(p.url || p.link);
+          const thumbHtml = imgSrc
+            ? `<img src="${esc(imgSrc)}" alt="${esc(p.alt || title)}" />`
+            : `<span>No project image yet</span>`;
+          const btnHtml = siteUrl
+            ? `<a class="btn btn-primary" href="${esc(siteUrl)}" target="_blank" rel="noopener noreferrer">Visit Website</a>`
+            : `<a class="btn btn-wood" href="#" aria-disabled="true">Visit Website</a>`;
+
+          return `
+            <article class="project-card">
+              <div>
+                <div class="project-thumb">${thumbHtml}</div>
+                <h3 class="project-title" style="margin-top: 12px;">${title}</h3>
+                <p class="project-desc">${desc}</p>
+              </div>
+              ${btnHtml}
+            </article>
+          `;
+        }).join("");
+      }
+    }
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const snap = await getDoc(doc(db, "studio_content", "mortx-webstudio"));
+      if (snap.exists()) {
+        applyHomeData(snap.data());
+      }
+    } catch (err) {
+      console.warn("Firestore read skipped on Home:", err);
+    }
+  </script>
+</body>
 </html>
