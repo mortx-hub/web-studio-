@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How It Works — Mortx Web Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sun-timber: #f3e8d8;
+      --bright-wood: #e6d1b1;
+      --beam-wood: #c89d66;
+      --beam-deep: #a67843;
+      --card-surface: #fffdf9;
+      --ink: #1e1813;
+      --muted: #5e5144;
+      --accent: #b85d28;
+      --accent-hover: #9f4d1e;
+      --line: rgba(122, 86, 46, 0.22);
+      --beam-shadow: 4px 4px 0 rgba(166, 120, 67, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Onest", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        linear-gradient(180deg, rgba(255, 253, 249, 0.72) 0%, rgba(243, 232, 216, 0.92) 45%, rgba(230, 209, 177, 0.85) 100%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(200, 157, 102, 0.06) 0px,
+          rgba(200, 157, 102, 0.06) 18px,
+          rgba(255, 255, 255, 0.14) 18px,
+          rgba(255, 255, 255, 0.14) 36px
+        );
+      color: var(--ink);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 20px 72px;
+    }
+
+    .timber-header {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: var(--card-surface);
+      border: 1px solid var(--line);
+      border-left: 10px solid var(--beam-wood);
+      border-radius: 14px;
+      padding: 16px 22px;
+      box-shadow: var(--beam-shadow);
+    }
+
+    .timber-header::after {
+      content: "";
+      position: absolute;
+      right: -12px;
+      top: 14px;
+      width: 12px;
+      height: calc(100% - 28px);
+      background: linear-gradient(180deg, var(--bright-wood), var(--beam-wood));
+      border: 1px solid var(--line);
+      border-left: none;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-plank {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      background: var(--accent);
+      box-shadow: 3px 3px 0 var(--beam-wood);
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .top-nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 8px;
+      background: var(--sun-timber);
+      border: 1px solid var(--line);
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .top-nav a:hover,
+    .top-nav a.active {
+      background: var(--beam-wood);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .hero-guide {
+      margin-top: 28px;
+      background: linear-gradient(135deg, #fffdf9 0%, #f8efe0 100%);
+      border: 1px solid var(--line);
+      border-top: 8px solid var(--bright-wood);
+      border-radius: 18px;
+      padding: 36px 30px;
+      box-shadow: var(--beam-shadow);
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: rgba(184, 93, 40, 0.1);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 66ch;
+    }
+
+    .chapter {
+      position: relative;
+      margin-top: 26px;
+      background: var(--card-surface);
+      border: 1px solid var(--line);
+      border-left: 8px solid var(--beam-wood);
+      border-radius: 16px;
+      padding: 26px 28px;
+      box-shadow: var(--beam-shadow);
+    }
+
+    .chapter-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--beam-deep);
+      margin-bottom: 6px;
+    }
+
+    .chapter h2 {
+      font-size: 1.38rem;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--bright-wood);
+    }
+
+    .chapter p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+    }
+
+    .chapter p:last-child {
+      margin-bottom: 0;
+    }
+
+    .timber-callout {
+      margin-top: 14px;
+      background: var(--sun-timber);
+      border: 1px solid var(--line);
+      border-right: 7px solid var(--beam-deep);
+      border-radius: 12px;
+      padding: 16px 18px;
+      color: var(--ink);
+      font-size: 0.95rem;
+    }
+
+    .page-nav-line {
+      margin-top: 34px;
+      padding: 18px 22px;
+      background: var(--bright-wood);
+      border: 1px solid var(--line);
+      border-right: 10px solid var(--beam-deep);
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: var(--beam-shadow);
+    }
+
+    .page-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .page-nav-links a {
+      text-decoration: none;
+      background: var(--card-surface);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+    }
+
+    .page-nav-links a:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    @media (max-width: 600px) {
+      .hero-guide, .chapter {
+        padding: 20px 18px;
+      }
+      .timber-header::after {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="timber-header">
+      <a class="brand" href="index.html">
+        <span class="brand-plank" aria-hidden="true"></span>
+        <span id="brandName">Mortx Web Studio</span>
+      </a>
+      <nav class="top-nav" aria-label="Primary pages">
+        <a href="index.html">Home</a>
+        <a href="order.html">Order Yours</a>
+        <a class="active" href="description.html">How It Works</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <section class="hero-guide">
+      <span class="kicker" id="descKicker">Dedicated Website Guide</span>
+      <h1 id="descTitle">How Your Website Works From Day One</h1>
+      <p class="lead" id="descLead">
+        This page walks through how your website is structured as a dedicated space, how you log in to edit your own content anytime, and why you do not pay monthly fees for hosting or a domain unless you choose a personal domain.
+      </p>
+    </section>
+
+    <article class="chapter">
+      <div class="chapter-num">Part 01 • Dedicated Website</div>
+      <h2 id="part1Title">Your Website Is Built as a Dedicated Home for Your Work</h2>
+      <p id="part1BodyA">
+        When you build with Mortx Web Studio, your website is set up as its own dedicated live site rather than a crowded social profile or a noisy shared page. Visitors see your brand, your story, your projects or offerings, and clear ways to reach you.
+      </p>
+      <p id="part1BodyB">
+        Every section is planned around how you want people to move through it—keeping things bright, structured, and easy to read on both phones and desktops.
+      </p>
+      <div class="timber-callout" id="part1Note">
+        <strong>In short:</strong> You get a dedicated live website tailored to what you want, without cluttered third-party badges getting in the way.
+      </div>
+    </article>
+
+    <article class="chapter">
+      <div class="chapter-num">Part 02 • Admin Panel &amp; Login</div>
+      <h2 id="part2Title">You Can Log In to the Admin Panel and Change Things Yourself</h2>
+      <p id="part2BodyA">
+        Your site connects to an admin panel where you sign in with your login credentials. Once logged in, you can update your text, showcase slots, and editable content directly whenever your business or ideas change.
+      </p>
+      <p id="part2BodyB">
+        Instead of waiting around for every small wording tweak or new project slot, you stay in control of your content and can adjust things as you go.
+      </p>
+      <div class="timber-callout" id="part2Note">
+        <strong>In short:</strong> Log in to your admin panel, edit what needs changing, save, and keep your site up to date on your own terms.
+      </div>
+    </article>
+
+    <article class="chapter">
+      <div class="chapter-num">Part 03 • No Monthly Hosting or Domain Fees</div>
+      <h2 id="part3Title">No Monthly Payment for Hosting or Domain — Unless You Want a Personal Domain</h2>
+      <p id="part3BodyA">
+        Your website is not set up to force recurring monthly payments for hosting or a basic web address. You do not get hit with monthly hosting or domain bills just to keep your site online.
+      </p>
+      <p id="part3BodyB">
+        The only time a separate domain cost comes up is if you specifically decide you want a <strong>personal custom domain</strong> (such as <code>yourname.com</code> or <code>yourbrand.com</code>) registered and pointed to your site. Otherwise, there are no monthly hosting or domain charges to worry about.
+      </p>
+      <div class="timber-callout" id="part3Note">
+        <strong>In short:</strong> No monthly hosting or domain fees unless you choose to buy a personal custom domain.
+      </div>
+    </article>
+
+    <div class="page-nav-line" role="navigation" aria-label="Navigate to studio pages">
+      <span class="page-nav-label">Ready for the next page?</span>
+      <div class="page-nav-links">
+        <a href="index.html">Home</a>
+        <a href="order.html">Order Yours</a>
+        <a href="about.html">About &amp; Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBs1y10xce6o7zOwlVGe2GIAQbfhOUpEAI",
+      authDomain: "mortx-webstudio.firebaseapp.com",
+      projectId: "mortx-webstudio",
+      storageBucket: "mortx-webstudio.firebasestorage.app",
+      messagingSenderId: "1008069691087",
+      appId: "1:1008069691087:web:5bfd44667bf4d9916359ba",
+      measurementId: "G-78YGE7CVVX"
+    };
+
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el && typeof val === "string" && val.trim() !== "") {
+        el.textContent = val;
+      }
+    };
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const snap = await getDoc(doc(db, "studio_content", "mortx-webstudio"));
+      if (snap.exists()) {
+        const d = snap.data();
+        const desc = d.description || d;
+        setText("brandName", desc.brandName);
+        setText("descKicker", desc.descKicker);
+        setText("descTitle", desc.descTitle);
+        setText("descLead", desc.descLead);
+        setText("part1Title", desc.part1Title);
+        setText("part1BodyA", desc.part1BodyA);
+        setText("part1BodyB", desc.part1BodyB);
+        setText("part2Title", desc.part2Title);
+        setText("part2BodyA", desc.part2BodyA);
+        setText("part2BodyB", desc.part2BodyB);
+        setText("part3Title", desc.part3Title);
+        setText("part3BodyA", desc.part3BodyA);
+        setText("part3BodyB", desc.part3BodyB);
+      }
+    } catch (err) {
+      console.warn("Firestore read skipped on Description page:", err);
+    }
+  </script>
+</body>
+</html>
