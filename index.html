@@ -3,11 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mortx Web Studio — Portfolio Showcase</title>
-  <meta name="description" content="Mortx Web Studio — minimalist portfolio showcase with interactive cursor and scroll motion." />
+  <title>Mortx Web Studio — Admin Panel</title>
   <meta name="theme-color" content="#0a0a0a" />
 
-  <!-- Preconnect for faster font loading -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -22,10 +20,12 @@
       --line: #dedbd4;
       --accent: #b85d28;
       --accent-glow: rgba(184, 93, 40, 0.22);
+      --danger: #b42318;
+      --ok: #166534;
       --radius-lg: 1.75rem;
       --radius-md: 1.15rem;
       --radius-pill: 9999px;
-      --max-w: 76rem;
+      --max-w: 68rem;
     }
 
     *, *::before, *::after {
@@ -46,6 +46,7 @@
       color: var(--ink);
       line-height: 1.5;
       overflow-x: hidden;
+      padding-bottom: 4rem;
     }
 
     a {
@@ -61,12 +62,6 @@
       cursor: pointer;
     }
 
-    img {
-      display: block;
-      max-width: 100%;
-      height: auto;
-    }
-
     .wrap {
       width: 100%;
       max-width: var(--max-w);
@@ -80,7 +75,6 @@
       }
     }
 
-    /* Ambient cursor glow */
     .cursor-aura {
       position: fixed;
       top: 0;
@@ -94,7 +88,6 @@
       transform: translate3d(-50%, -50%, 0);
       opacity: 0;
       transition: opacity 0.25s ease;
-      will-change: transform, opacity;
     }
 
     @media (hover: hover) and (pointer: fine) {
@@ -103,14 +96,13 @@
       }
     }
 
-    /* Top bar */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      background: rgba(246, 245, 242, 0.82);
+      background: rgba(246, 245, 242, 0.85);
       border-bottom: 1px solid rgba(13, 13, 13, 0.08);
     }
 
@@ -120,6 +112,7 @@
       justify-content: space-between;
       gap: 1rem;
       padding-block: 1rem;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -138,109 +131,138 @@
       background: var(--accent);
     }
 
-    .nav-links {
-      display: none;
+    .top-actions {
+      display: flex;
       align-items: center;
-      gap: 1.75rem;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--ink-soft);
+      gap: 0.65rem;
+      flex-wrap: wrap;
     }
 
-    @media (min-width: 768px) {
-      .nav-links {
-        display: flex;
-      }
-    }
-
-    .nav-links a:hover {
-      color: var(--ink);
-    }
-
-    .badge-status {
-      font-size: 0.75rem;
+    .badge-admin {
+      font-size: 0.74rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      padding: 0.45rem 0.85rem;
+      padding: 0.42rem 0.85rem;
       border-radius: var(--radius-pill);
-      background: var(--surface-soft);
-      color: var(--ink);
+      background: var(--surface);
       border: 1px solid var(--line);
+      color: var(--accent);
     }
 
-    /* Hero */
-    .hero {
+    .main-wrap {
       position: relative;
       z-index: 2;
-      padding-block: 4rem 4.5rem;
+      padding-top: 2.5rem;
     }
 
-    @media (min-width: 768px) {
-      .hero {
-        padding-block: 6rem 6rem;
-      }
-    }
-
-    .hero-card {
+    .card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 2rem 1.5rem;
+      padding: 1.75rem 1.35rem;
       box-shadow: 0 20px 50px rgba(13, 13, 13, 0.04);
-      transform-style: preserve-3d;
-      transition: transform 0.25s ease-out;
-      will-change: transform;
+      margin-bottom: 1.5rem;
     }
 
     @media (min-width: 768px) {
-      .hero-card {
-        padding: 3.5rem;
+      .card {
+        padding: 2.25rem;
       }
     }
 
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.8rem;
+    .hidden {
+      display: none !important;
+    }
+
+    .kicker {
+      font-size: 0.76rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       color: var(--accent);
-      margin-bottom: 1rem;
+      margin-bottom: 0.45rem;
     }
 
-    .hero-title {
-      font-size: clamp(2.2rem, 6vw, 4.4rem);
+    .title {
+      font-size: clamp(1.6rem, 3.5vw, 2.35rem);
       font-weight: 700;
-      line-height: 1.03;
-      letter-spacing: -0.03em;
-      max-width: 16ch;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
     }
 
-    .hero-copy {
-      margin-top: 1.25rem;
-      max-width: 52ch;
-      font-size: 1.05rem;
+    .sub {
       color: var(--ink-soft);
+      font-size: 0.95rem;
+      margin-top: 0.45rem;
+      max-width: 54ch;
     }
 
-    .hero-actions {
-      margin-top: 2rem;
+    .login-box {
+      max-width: 30rem;
+      margin-inline: auto;
+      margin-top: 1.5rem;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .field-grid.two-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .field-grid.three-col {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .field {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border-radius: 0.85rem;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.94rem;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 4.5rem;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      padding: 0.85rem 1.45rem;
+      gap: 0.45rem;
+      padding: 0.78rem 1.35rem;
       border-radius: var(--radius-pill);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
     }
@@ -258,6 +280,15 @@
       background: #232323;
     }
 
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background: #9f4e20;
+    }
+
     .btn-ghost {
       background: var(--bg);
       border: 1px solid var(--line);
@@ -268,235 +299,74 @@
       border-color: var(--ink);
     }
 
-    /* Sections */
-    .section {
-      position: relative;
-      z-index: 2;
-      padding-block: 3.5rem;
+    .btn-danger {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: var(--danger);
+      padding: 0.55rem 0.95rem;
+      font-size: 0.82rem;
     }
 
-    .section-head {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      margin-bottom: 2rem;
-    }
-
-    .section-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--accent);
-    }
-
-    .section-title {
-      font-size: clamp(1.65rem, 3.5vw, 2.5rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.1;
-    }
-
-    /* Showcase grid */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.25rem;
-    }
-
-    @media (min-width: 768px) {
-      .grid-2 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.5rem;
-      }
-    }
-
-    .slot-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.2s ease;
-    }
-
-    .slot-card.is-shown {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .slot-card:hover {
-      border-color: rgba(13, 13, 13, 0.28);
-    }
-
-    .slot-thumb {
-      aspect-ratio: 16 / 10;
-      border-radius: 0.8rem;
-      overflow: hidden;
-      background: var(--surface-soft);
-    }
-
-    .slot-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.45s ease;
-    }
-
-    .slot-card:hover .slot-thumb img {
-      transform: scale(1.03);
-    }
-
-    .slot-meta {
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-    }
-
-    .slot-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      margin-top: 0.2rem;
-    }
-
-    .slot-desc {
-      font-size: 0.92rem;
-      color: var(--ink-soft);
-      margin-top: 0.35rem;
-    }
-
-    .slot-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      margin-top: 0.85rem;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--ink);
-      border-bottom: 1.5px solid var(--accent);
-      padding-bottom: 0.15rem;
-      width: fit-content;
-    }
-
-    .slot-link:hover {
-      color: var(--accent);
-    }
-
-    /* About & Direction */
-    .info-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 2rem 1.5rem;
-    }
-
-    @media (min-width: 768px) {
-      .info-box {
-        padding: 2.75rem;
-      }
-    }
-
-    .info-lead {
-      font-size: clamp(1.25rem, 2.4vw, 1.85rem);
-      font-weight: 500;
-      line-height: 1.3;
-      letter-spacing: -0.02em;
-      max-width: 46ch;
-      will-change: transform;
-    }
-
-    .pillars {
-      margin-top: 1.75rem;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-
-    @media (min-width: 768px) {
-      .pillars {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    .pillar {
+    .slot-editor {
       background: var(--bg);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
-      padding: 1.15rem;
+      padding: 1.25rem;
+      margin-top: 1rem;
     }
 
-    .pillar-num {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 0.06em;
-    }
-
-    .pillar-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-top: 0.25rem;
-    }
-
-    .pillar-text {
-      font-size: 0.88rem;
-      color: var(--ink-soft);
-      margin-top: 0.35rem;
-    }
-
-    /* Footer */
-    .footer {
-      position: relative;
-      z-index: 2;
-      margin-top: 3rem;
-      background: var(--ink);
-      color: #ffffff;
-      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-      padding-block: 3rem 2rem;
-    }
-
-    .footer-row {
+    .slot-editor-head {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-bottom: 1.75rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .footer-brand {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .footer-sub {
-      font-size: 0.88rem;
-      color: rgba(255, 255, 255, 0.65);
-    }
-
-    .footer-bottom {
-      padding-top: 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      font-size: 0.8rem;
-      color: rgba(255, 255, 255, 0.55);
+      margin-bottom: 0.75rem;
+    }
+
+    .slot-editor-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .sticky-bar {
+      position: sticky;
+      bottom: 1rem;
+      z-index: 30;
+      background: var(--ink);
+      color: #ffffff;
+      border-radius: var(--radius-pill);
+      padding: 0.75rem 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: 0 16px 40px rgba(13, 13, 13, 0.22);
+      flex-wrap: wrap;
+    }
+
+    .status-msg {
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .status-err {
+      color: var(--danger);
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-top: 0.75rem;
+    }
+
+    .status-ok {
+      color: #86efac;
+    }
+
+    .status-warn {
+      color: #fcd34d;
     }
 
     a:focus-visible, button:focus-visible {
       outline: 2px solid var(--accent);
-      outline-offset: 4px;
+      outline-offset: 3px;
     }
   </style>
 </head>
@@ -676,8 +546,7 @@
       }
     })();
   </script>
-
-  <script type="module">
+    <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -719,4 +588,167 @@
           title: "Project Slot 01",
           desc: "Ready for the first published website, storefront demo, or studio release.",
           image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=900&q=80",
-          alt: "Abstract geometric 
+          alt: "Abstract geometric shapes representing digital structure",
+          url: ""
+        },
+        {
+          meta: "Slot 02 • Demo",
+          title: "Project Slot 02",
+          desc: "Reserved slot for an upcoming layout, product page, or interactive study.",
+          image: "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=900&q=80",
+          alt: "Minimalist workspace setup with laptop and notebook",
+          url: ""
+        },
+        {
+          meta: "Slot 03 • Demo",
+          title: "Project Slot 03",
+          desc: "Placeholder card waiting for future builds and links as the archive grows.",
+          image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=900&q=80",
+          alt: "Close up of coffee cup on wooden table",
+          url: ""
+        },
+        {
+          meta: "Slot 04 • Demo",
+          title: "Project Slot 04",
+          desc: "Open slot for upcoming experiments, landing pages, or client previews.",
+          image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=900&q=80",
+          alt: "Sunlight filtering through leaves in nature",
+          url: ""
+        }
+      ]
+    };
+
+    const showcaseGrid = document.getElementById("showcaseGrid");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function esc(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function safeUrl(u) {
+      const s = String(u ?? "").trim();
+      if (!s) return "";
+      if (/^(https?:\/\/|\/|\.\/|\.\.\/|#)/i.test(s)) return s;
+      return "";
+    }
+
+    function setText(id, val) {
+      const el = document.getElementById(id);
+      if (el && typeof val === "string") el.textContent = val;
+    }
+
+    function renderSlots(slots) {
+      if (!showcaseGrid) return;
+      const list = Array.isArray(slots) && slots.length ? slots : DEFAULT_DATA.slots;
+
+      showcaseGrid.innerHTML = list.map((slot, idx) => {
+        const meta = esc(slot.meta || `Slot ${String(idx + 1).padStart(2, "0")}`);
+        const title = esc(slot.title || `Project Slot ${idx + 1}`);
+        const desc = esc(slot.desc || "");
+        const imgSrc = safeUrl(slot.image);
+        const alt = esc(slot.alt || title);
+        const href = safeUrl(slot.url);
+
+        const mediaHtml = imgSrc
+          ? `<div class="slot-thumb"><img src="${esc(imgSrc)}" alt="${alt}" loading="lazy" /></div>`
+          : `<div class="slot-thumb"></div>`;
+
+        const linkHtml = href
+          ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="slot-link">Open Project →</a>`
+          : "";
+
+        return `
+          <article class="slot-card">
+            ${mediaHtml}
+            <div>
+              <div class="slot-meta">${meta}</div>
+              <h3 class="slot-title">${title}</h3>
+              <p class="slot-desc">${desc}</p>
+              ${linkHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      const cards = [...showcaseGrid.querySelectorAll(".slot-card")];
+      if (reducedMotion || !("IntersectionObserver" in window)) {
+        cards.forEach((c) => c.classList.add("is-shown"));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-shown");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      cards.forEach((card, i) => {
+        card.style.transitionDelay = `${Math.min(i * 70, 280)}ms`;
+        observer.observe(card);
+      });
+    }
+
+    function applyContent(raw) {
+      const d = { ...DEFAULT_DATA, ...(raw || {}) };
+
+      document.title = `${d.brandName} — Portfolio Showcase`;
+      setText("brandName", d.brandName);
+      setText("statusBadge", d.statusBadge);
+      setText("heroKicker", d.heroKicker);
+      setText("heroTitle", d.heroTitle);
+      setText("heroCopy", d.heroCopy);
+
+      const primaryCta = document.getElementById("primaryCta");
+      if (primaryCta) {
+        if (d.primaryCtaLabel) primaryCta.textContent = d.primaryCtaLabel;
+        const pHref = safeUrl(d.primaryCtaHref);
+        if (pHref) primaryCta.setAttribute("href", pHref);
+      }
+
+      const secondaryCta = document.getElementById("secondaryCta");
+      if (secondaryCta) {
+        if (d.secondaryCtaLabel) secondaryCta.textContent = d.secondaryCtaLabel;
+        const sHref = safeUrl(d.secondaryCtaHref);
+        if (sHref) secondaryCta.setAttribute("href", sHref);
+      }
+
+      setText("sectionLabel", d.sectionLabel);
+      setText("sectionTitle", d.sectionTitle);
+      setText("aboutLabel", d.aboutLabel);
+      setText("aboutLead", d.aboutLead);
+      setText("pillar1Title", d.pillar1Title);
+      setText("pillar1Text", d.pillar1Text);
+      setText("pillar2Title", d.pillar2Title);
+      setText("pillar2Text", d.pillar2Text);
+      setText("pillar3Title", d.pillar3Title);
+      setText("pillar3Text", d.pillar3Text);
+      setText("footerBrand", d.footerBrand || d.brandName);
+      setText("footerSub", d.footerSub);
+      setText("footerCopyright", d.footerBrand || d.brandName);
+
+      renderSlots(d.slots);
+    }
+
+    applyContent(DEFAULT_DATA);
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const docRef = doc(db, "studio_content", "mortx-webstudio");
+      const snap = await getDoc(docRef);
+      if (snap.exists()) {
+        applyContent(snap.data());
+      }
+    } catch (err) {
+      console.warn("Firestore read skipped or failed; showing default content:", err);
+    }
+  </script>
+</body>
+</html>
