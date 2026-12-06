@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Yours — Mortx Web Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sun-timber: #f3e8d8;
+      --bright-wood: #e6d1b1;
+      --beam-wood: #c89d66;
+      --beam-deep: #a67843;
+      --card-surface: #fffdf9;
+      --ink: #1e1813;
+      --muted: #5e5144;
+      --accent: #b85d28;
+      --accent-hover: #9f4d1e;
+      --line: rgba(122, 86, 46, 0.22);
+      --beam-shadow: 4px 4px 0 rgba(166, 120, 67, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Onest", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        linear-gradient(180deg, rgba(255, 253, 249, 0.72) 0%, rgba(243, 232, 216, 0.92) 45%, rgba(230, 209, 177, 0.85) 100%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(200, 157, 102, 0.06) 0px,
+          rgba(200, 157, 102, 0.06) 18px,
+          rgba(255, 255, 255, 0.14) 18px,
+          rgba(255, 255, 255, 0.14) 36px
+        );
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 20px 72px;
+    }
+
+    .timber-header {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: var(--card-surface);
+      border: 1px solid var(--line);
+      border-left: 10px solid var(--beam-wood);
+      border-radius: 14px;
+      padding: 16px 22px;
+      box-shadow: var(--beam-shadow);
+    }
+
+    .timber-header::after {
+      content: "";
+      position: absolute;
+      right: -12px;
+      top: 14px;
+      width: 12px;
+      height: calc(100% - 28px);
+      background: linear-gradient(180deg, var(--bright-wood), var(--beam-wood));
+      border: 1px solid var(--line);
+      border-left: none;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-plank {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      background: var(--accent);
+      box-shadow: 3px 3px 0 var(--beam-wood);
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .top-nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 8px;
+      background: var(--sun-timber);
+      border: 1px solid var(--line);
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .top-nav a:hover,
+    .top-nav a.active {
+      background: var(--beam-wood);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .order-head {
+      margin-top: 28px;
+      background: linear-gradient(135deg, #fffdf9 0%, #f8efe0 100%);
+      border: 1px solid var(--line);
+      border-top: 8px solid var(--bright-wood);
+      border-radius: 18px;
+      padding: 34px 28px;
+      box-shadow: var(--beam-shadow);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 62ch;
+    }
+
+    .order-layout {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1.55fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .block {
+      background: var(--card-surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--beam-shadow);
+      margin-bottom: 20px;
+    }
+
+    .block:last-child {
+      margin-bottom: 0;
+    }
+
+    .block h2 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--bright-wood);
+    }
+
+    .block-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--ink);
+      background: #fcfaf6;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .choice-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .choice-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--sun-timber);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--beam-wood);
+      border-radius: 11px;
+      padding: 12px 14px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .choice-card:has(input:checked) {
+      background: #fae9cf;
+      border-color: var(--accent);
+      border-left-color: var(--accent);
+    }
+
+    .choice-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .choice-left input {
+      margin-top: 3px;
+      accent-color: var(--accent);
+    }
+
+    .price-delta {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .price-delta.minus {
+      color: #2f6b3e;
+    }
+
+    .summary-sticky {
+      position: sticky;
+      top: 20px;
+      background: linear-gradient(180deg, #fffdf9 0%, #f6ead7 100%);
+      border: 1px solid var(--line);
+      border-right: 10px solid var(--beam-deep);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--beam-shadow);
+    }
+
+    .price-readout {
+      margin: 14px 0 18px;
+      padding: 16px;
+      background: var(--card-surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .price-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .price-main {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.15;
+      margin-top: 4px;
+    }
+
+    .price-range {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .breakdown-list {
+      list-style: none;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .breakdown-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px dashed var(--line);
+      padding-bottom: 4px;
+    }
+
+    .btn-order {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 11px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--beam-deep);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-order:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .note-small {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .page-nav-line {
+      margin-top: 34px;
+      padding: 18px 22px;
+      background: var(--bright-wood);
+      border: 1px solid var(--line);
+      border-right: 10px solid var(--beam-deep);
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: var(--beam-shadow);
+    }
+
+    .page-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .page-nav-links a {
+      text-decoration: none;
+      background: var(--card-surface);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+    }
+
+    .page-nav-links a:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    @media (max-width: 820px) {
+      .order-layout {
+        grid-template-columns: 1fr;
+      }
+      .summary-sticky {
+        position: static;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .order-head, .block, .summary-sticky {
+        padding: 20px 16px;
+      }
+      .timber-header::after {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="timber-header">
+      <a class="brand" href="index.html">
+        <span class="brand-plank" aria-hidden="true"></span>
+        <span id="brandName">Mortx Web Studio</span>
+      </a>
+      <nav class="top-nav" aria-label="Primary pages">
+        <a href="index.html">Home</a>
+        <a class="active" href="order.html">Order Yours</a>
+        <a href="description.html">How It Works</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <section class="order-head">
+      <h1 id="orderTitle">Order Yours — Start at $50</h1>
+      <p class="lead" id="orderLead">
+        Pick what you want in your website, the lighting mood, the design style, and any add-ons or deductions. Your full instructions and calculated price range go straight to WhatsApp.
+      </p>
+    </section>
+
+    <div class="order-layout">
+      <div>
+        <div class="block">
+          <h2>1. What You Want &amp; Look / Lighting</h2>
+          <p class="block-sub">Set your project name, lighting feel, and layout direction.</p>
+          <div class="field-grid">
+            <div class="field">
+              <label for="clientName">Your Name / Brand</label>
+              <input id="clientName" type="text" placeholder="e.g. Rix Studio" />
+            </div>
+            <div class="field">
+              <label for="lightingChoice">Lighting Mood</label>
+              <select id="lightingChoice">
+                <option value="Bright Daylight Timber (Default)">Bright Daylight Timber</option>
+                <option value="Warm Golden Lamp Glow">Warm Golden Lamp Glow</option>
+                <option value="Crisp Sunlit Studio">Crisp Sunlit Studio</option>
+                <option value="Soft Evening Amber">Soft Evening Amber</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="designWay">Way &amp; Design Style</label>
+              <select id="designWay">
+                <option value="Bright Timber & Protruding Beams">Bright Timber &amp; Protruding Beams</option>
+                <option value="Clean Multi-Page Showcase">Clean Multi-Page Showcase</option>
+                <option value="Bold Editorial Cards">Bold Editorial Cards</option>
+                <option value="Compact Single/Focused Flow">Compact Focused Flow</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" style="margin-top: 14px;">
+            <label for="whatTheyWant">What Do You Want in the Website?</label>
+            <textarea id="whatTheyWant" placeholder="Describe pages, sections, text, images, buttons, or anything specific you want built..."></textarea>
+          </div>
+        </div>
+
+        <div class="block">
+          <h2>2. Backend Option (50% Up or Double)</h2>
+          <p class="block-sub">Choose whether your website needs a backend—raising the price by 50% or doubling it.</p>
+          <div class="choice-list" id="backendOptions">
+            <label class="choice-card">
+              <span class="choice-left">
+                <input type="radio" name="backend" value="none" data-mult="1" checked />
+                <span><strong>No Backend</strong><br /><small>Front-end / static setup</small></span>
+              </span>
+              <span class="price-delta">Base (1x)</span>
+            </label>
+            <label class="choice-card">
+              <span class="choice-left">
+                <input type="radio" name="backend" value="plus50" data-mult="1.5" />
+                <span><strong>Backend (+50%)</strong><br /><small>Standard dynamic features</small></span>
+              </span>
+              <span class="price-delta">+50%</span>
+            </label>
+            <label class="choice-card">
+              <span class="choice-left">
+                <input type="radio" name="backend" value="double" data-mult="2" />
+                <span><strong>Full Backend (2x)</strong><br /><small>Double price for full backend</small></span>
+              </span>
+              <span class="price-delta">2x Price</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="block">
+          <h2>3. Add or Deduct Features</h2>
+          <p class="block-sub">Toggle add-ons that raise the price or deductions that lower it.</p>
+          <div class="choice-list" id="adjustmentsList">
+            <label class="choice-card">
+              <span class="choice-left">
+                <input type="checkbox" class="adj-item" data-label="Extra Showcase / Gallery Section" data-delta="15" />
+                <span>Extra Showcase / Gallery</span>
+              </span>
+              <span class="price-delta">+$15</span>
+            </label>
+            <label class="choice-card">
+              <span class="choice-left">
+                <input type="checkbox" class="adj-item" data-label="Admin Content Editor Setup" data-delta="20" />
+                <span>Admin Panel Setup</span>
+              </span>
+              <span class="price-delta">+$20</span>
+            </label>
+            <label class="choice-card">
+              <span class="choice-left">
+                <input type="checkbox" class="adj-item" data-label="Custom Contact / Inquiry Flow" data-delta="10" />
+                <span>Custom Inquiry Flow</span>
+              </span>
+              <span class="price-delta">+$10</span>
+            </label>
+            <label class="choice-card">
+              <span class="choice-left">
+                <input type="checkbox" class="adj-item" data-label="Extra Custom Pages (Up to 2)" data-delta="25" />
+                <span>Extra Custom Pages</span>
+              </span>
+              <span class="price-delta">+$25</span>
+            </label>
+            <label class="choice-card">
+              <span class="choice-left">
+                <input type="checkbox" class="adj-item" data-label="Minimal Single-Page Trim (Deduct)" data-delta="-10" />
+                <span>Minimal Trim (Deduct)</span>
+              </span>
+              <span class="price-delta minus">-$10</span>
+            </label>
+            <label class="choice-card">
+              <span class="choice-left">
+                <input type="checkbox" class="adj-item" data-label="Client Supplies Own Copy & Assets (Deduct)" data-delta="-10" />
+                <span>Own Copy &amp; Assets (Deduct)</span>
+              </span>
+              <span class="price-delta minus">-$10</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <aside class="summary-sticky" aria-label="Order price summary">
+        <div class="price-label">Estimated Build Price</div>
+        <div class="price-readout">
+          <div class="price-label">Starting Base + Adjustments</div>
+          <div class="price-main" id="totalPrice">$50</div>
+          <div class="price-range" id="priceRange">Price range: $50 – $65</div>
+        </div>
+
+        <ul class="breakdown-list" id="breakdownList">
+          <li><span>Base Starting Price</span><strong id="baseDisplay">$50</strong></li>
+          <li><span>Add / Deduct Total</span><strong id="adjDisplay">$0</strong></li>
+          <li><span>Backend Multiplier</span><strong id="multDisplay">1x (No Backend)</strong></li>
+        </ul>
+
+        <button type="button" class="btn-order" id="orderNowBtn">Order Now on WhatsApp</button>
+        <p class="note-small" id="waTargetNote">Sends all your selections and price range directly to WhatsApp (03313544552).</p>
+      </aside>
+    </div>
+
+    <div class="page-nav-line" role="navigation" aria-label="Navigate to studio pages">
+      <span class="page-nav-label">Continue browsing Mortx Web Studio:</span>
+      <div class="page-nav-links">
+        <a href="index.html">Home</a>
+        <a href="description.html">Description &amp; Admin Guide</a>
+        <a href="about.html">About &amp; Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBs1y10xce6o7zOwlVGe2GIAQbfhOUpEAI",
+      authDomain: "mortx-webstudio.firebaseapp.com",
+      projectId: "mortx-webstudio",
+      storageBucket: "mortx-webstudio.firebasestorage.app",
+      messagingSenderId: "1008069691087",
+      appId: "1:1008069691087:web:5bfd44667bf4d9916359ba",
+      measurementId: "G-78YGE7CVVX"
+    };
+
+    let basePrice = 50;
+    let whatsappDigits = "923313544552";
+
+    const fmtMoney = (n) => {
+      const val = Math.max(0, Math.round(n));
+      return "$" + val.toLocaleString("en-US");
+    };
+
+    function calculateOrder() {
+      let adjSum = 0;
+      const selectedAdjustments = [];
+
+      document.querySelectorAll(".adj-item:checked").forEach((cb) => {
+        const d = Number(cb.dataset.delta || 0);
+        adjSum += d;
+        selectedAdjustments.push(`${cb.dataset.label} (${d >= 0 ? "+" : "-"}$${Math.abs(d)})`);
+      });
+
+      const backendRadio = document.querySelector('input[name="backend"]:checked');
+      const mult = Number(backendRadio?.dataset.mult || 1);
+      const backendLabel = backendRadio?.closest(".choice-card")?.querySelector("strong")?.textContent || "No Backend";
+
+      const subtotal = Math.max(25, basePrice + adjSum);
+      const finalPrice = Math.max(25, Math.round(subtotal * mult));
+      const lowRange = Math.max(25, Math.round(finalPrice * 0.95));
+      const highRange = Math.max(lowRange, Math.round(finalPrice * 1.15));
+
+      document.getElementById("baseDisplay").textContent = fmtMoney(basePrice);
+      document.getElementById("adjDisplay").textContent = (adjSum >= 0 ? "+" : "-") + fmtMoney(Math.abs(adjSum));
+      document.getElementById("multDisplay").textContent = `${mult}x (${backendLabel})`;
+      document.getElementById("totalPrice").textContent = fmtMoney(finalPrice);
+      document.getElementById("priceRange").textContent = `Price range: ${fmtMoney(lowRange)} – ${fmtMoney(highRange)}`;
+
+      return {
+        finalPrice,
+        lowRange,
+        highRange,
+        backendLabel,
+        selectedAdjustments
+      };
+    }
+
+    document.querySelectorAll('input[name="backend"], .adj-item').forEach((el) => {
+      el.addEventListener("change", calculateOrder);
+    });
+
+    document.getElementById("orderNowBtn").addEventListener("click", () => {
+      const calc = calculateOrder();
+      const clientName = document.getElementById("clientName").value.trim() || "Not specified";
+      const lighting = document.getElementById("lightingChoice").value;
+      const designWay = document.getElementById("designWay").value;
+      const whatTheyWant = document.getElementById("whatTheyWant").value.trim() || "Not specified";
+      const adjText = calc.selectedAdjustments.length ? calc.selectedAdjustments.join(", ") : "None";
+
+      const message = [
+        "Hello Mortx Web Studio — New Website Order",
+        `Client / Brand: ${clientName}`,
+        `Lighting Mood: ${lighting}`,
+        `Way & Design Style: ${designWay}`,
+        `What They Want: ${whatTheyWant}`,
+        `Backend Choice: ${calc.backendLabel}`,
+        `Add / Deduct Items: ${adjText}`,
+        `Estimated Price: ${fmtMoney(calc.finalPrice)}`,
+        `Price Range: ${fmtMoney(calc.lowRange)} – ${fmtMoney(calc.highRange)}`
+      ].join("\n");
+
+      const url = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    calculateOrder();
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const snap = await getDoc(doc(db, "studio_content", "mortx-webstudio"));
+      if (snap.exists()) {
+        const d = snap.data();
+        const orderCfg = d.order || d;
+        if (typeof orderCfg.basePrice === "number" && orderCfg.basePrice > 0) {
+          basePrice = orderCfg.basePrice;
+        }
+        if (typeof orderCfg.whatsapp === "string" && orderCfg.whatsapp.trim()) {
+          const digits = orderCfg.whatsapp.replace(/\D/g, "");
+          if (digits.startsWith("0") && digits.length === 11) {
+            whatsappDigits = "92" + digits.slice(1);
+          } else if (digits.length >= 8) {
+            whatsappDigits = digits;
+          }
+        }
+        if (orderCfg.brandName) {
+          document.getElementById("brandName").textContent = orderCfg.brandName;
+        }
+        if (orderCfg.orderTitle) {
+          document.getElementById("orderTitle").textContent = orderCfg.orderTitle;
+        }
+        if (orderCfg.orderLead) {
+          document.getElementById("orderLead").textContent = orderCfg.orderLead;
+        }
+        calculateOrder();
+      }
+    } catch (err) {
+      console.warn("Firestore read skipped on Order page:", err);
+    }
+  </script>
+</body>
+</html>
