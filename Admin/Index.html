@@ -3,556 +3,432 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mortx Web Studio — Studio Admin</title>
-  <meta name="description" content="Content editor for Mortx Web Studio backed by Cloud Firestore." />
-  <meta name="theme-color" content="#0a0a0a" />
-
+  <title>Admin Panel — Mortx Web Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f5f2;
-      --surface: #ffffff;
-      --surface-soft: #eae8e3;
-      --ink: #0d0d0d;
-      --ink-soft: #575551;
-      --line: #dedbd4;
+      --sun-timber: #f3e8d8;
+      --bright-wood: #e6d1b1;
+      --beam-wood: #c89d66;
+      --beam-deep: #a67843;
+      --card-surface: #fffdf9;
+      --ink: #1e1813;
+      --muted: #5e5144;
       --accent: #b85d28;
-      --danger: #a62b2b;
-      --ok: #1b6b3a;
-      --radius-lg: 1.5rem;
-      --radius-md: 1rem;
-      --radius-pill: 9999px;
-      --max-w: 62rem;
+      --accent-hover: #9f4d1e;
+      --danger: #9f2d20;
+      --line: rgba(122, 86, 46, 0.22);
+      --beam-shadow: 4px 4px 0 rgba(166, 120, 67, 0.28);
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
     body {
-      font-family: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
+      font-family: "Onest", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        linear-gradient(180deg, rgba(255, 253, 249, 0.72) 0%, rgba(243, 232, 216, 0.92) 45%, rgba(230, 209, 177, 0.85) 100%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(200, 157, 102, 0.06) 0px,
+          rgba(200, 157, 102, 0.06) 18px,
+          rgba(255, 255, 255, 0.14) 18px,
+          rgba(255, 255, 255, 0.14) 36px
+        );
       color: var(--ink);
-      line-height: 1.5;
+      line-height: 1.6;
       min-height: 100vh;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    .hidden {
+      display: none !important;
     }
 
-    button, input, textarea {
-      font: inherit;
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 20px 72px;
     }
 
-    .wrap {
-      width: 100%;
-      max-width: var(--max-w);
-      margin-inline: auto;
-      padding-inline: 1.25rem;
-    }
-
-    @media (min-width: 768px) {
-      .wrap {
-        padding-inline: 2rem;
-      }
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      backdrop-filter: blur(12px);
-      background: rgba(246, 245, 242, 0.88);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .topbar-inner {
+    .timber-header {
+      position: relative;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      padding-block: 0.95rem;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: var(--card-surface);
+      border: 1px solid var(--line);
+      border-left: 10px solid var(--beam-wood);
+      border-radius: 14px;
+      padding: 16px 22px;
+      box-shadow: var(--beam-shadow);
+      margin-bottom: 28px;
+    }
+
+    .timber-header::after {
+      content: "";
+      position: absolute;
+      right: -12px;
+      top: 14px;
+      width: 12px;
+      height: calc(100% - 28px);
+      background: linear-gradient(180deg, var(--bright-wood), var(--beam-wood));
+      border: 1px solid var(--line);
+      border-left: none;
+      border-radius: 0 6px 6px 0;
     }
 
     .brand {
+      font-weight: 700;
+      font-size: 1.12rem;
+      color: var(--ink);
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: -0.02em;
+      gap: 10px;
     }
 
-    .brand-dot {
-      width: 0.6rem;
-      height: 0.6rem;
-      border-radius: var(--radius-pill);
+    .brand-plank {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
       background: var(--accent);
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
+      box-shadow: 3px 3px 0 var(--beam-wood);
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
-      padding: 0.68rem 1.15rem;
-      border-radius: var(--radius-pill);
-      font-size: 0.88rem;
+      gap: 7px;
+      font-family: inherit;
+      font-size: 0.92rem;
       font-weight: 600;
-      border: 1px solid transparent;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      background: var(--sun-timber);
+      color: var(--ink);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
     }
 
-    .btn:hover:not(:disabled) {
+    .btn:hover {
       transform: translateY(-1px);
     }
 
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
     .btn-primary {
-      background: var(--ink);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: #242424;
-    }
-
-    .btn-accent {
       background: var(--accent);
-      color: #ffffff;
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 3px 0 var(--beam-deep);
     }
 
-    .btn-accent:hover:not(:disabled) {
-      background: #9f4e1f;
-    }
-
-    .btn-ghost {
-      background: var(--surface);
-      border-color: var(--line);
-      color: var(--ink);
-    }
-
-    .btn-ghost:hover:not(:disabled) {
-      border-color: var(--ink);
+    .btn-primary:hover {
+      background: var(--accent-hover);
     }
 
     .btn-danger {
-      background: #fff5f5;
-      border-color: #ebc4c4;
+      background: #fff5f4;
       color: var(--danger);
-      padding: 0.45rem 0.85rem;
-      font-size: 0.8rem;
+      border-color: rgba(159, 45, 32, 0.3);
     }
 
-    .main-wrap {
-      padding-block: 2.25rem 4rem;
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #fff;
     }
 
-    .card {
-      background: var(--surface);
+    .login-wrap {
+      max-width: 440px;
+      margin: 36px auto;
+      background: var(--card-surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 1.5rem;
-      box-shadow: 0 12px 34px rgba(13, 13, 13, 0.03);
+      border-top: 8px solid var(--bright-wood);
+      border-radius: 18px;
+      padding: 30px 26px;
+      box-shadow: var(--beam-shadow);
     }
 
-    @media (min-width: 768px) {
-      .card {
-        padding: 2rem;
-      }
+    .login-wrap h1 {
+      font-size: 1.65rem;
+      margin-bottom: 6px;
     }
 
-    .login-box {
-      max-width: 27rem;
-      margin: 2.5rem auto;
-    }
-
-    .kicker {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--accent);
-    }
-
-    .h1 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      margin-top: 0.25rem;
-    }
-
-    .sub {
+    .login-sub {
+      color: var(--muted);
       font-size: 0.92rem;
-      color: var(--ink-soft);
-      margin-top: 0.35rem;
-    }
-
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .section-card-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      margin-bottom: 1rem;
-      padding-bottom: 0.65rem;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .field-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-
-    @media (min-width: 680px) {
-      .field-grid.two-col {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      margin-bottom: 20px;
     }
 
     .field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.38rem;
+      margin-bottom: 14px;
     }
 
     .field label {
-      font-size: 0.82rem;
+      display: block;
+      font-size: 0.88rem;
       font-weight: 600;
-      color: var(--ink);
+      margin-bottom: 6px;
     }
 
-    .field input,
-    .field textarea {
+    input[type="email"],
+    input[type="password"],
+    input[type="text"],
+    input[type="number"],
+    textarea {
       width: 100%;
-      border: 1px solid var(--line);
-      background: var(--bg);
+      font-family: inherit;
+      font-size: 0.94rem;
       color: var(--ink);
-      border-radius: 0.75rem;
-      padding: 0.7rem 0.85rem;
-      font-size: 0.92rem;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      background: #fcfaf6;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
     }
 
-    .field input:focus,
-    .field textarea:focus {
-      outline: none;
-      border-color: var(--ink);
-      background: #ffffff;
-    }
-
-    .field textarea {
-      min-height: 5.2rem;
+    textarea {
+      min-height: 82px;
       resize: vertical;
+    }
+
+    .error-text {
+      color: var(--danger);
+      font-size: 0.88rem;
+      margin-top: 10px;
+      min-height: 1.2em;
+    }
+
+    .panel-section {
+      background: var(--card-surface);
+      border: 1px solid var(--line);
+      border-left: 8px solid var(--beam-wood);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--beam-shadow);
+      margin-bottom: 22px;
+    }
+
+    .panel-section h2 {
+      font-size: 1.22rem;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--bright-wood);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .slot-card {
+      background: var(--sun-timber);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .slot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .slot-label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--beam-deep);
     }
 
     .upload-row {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 0.6rem;
-      margin-top: 0.35rem;
-    }
-
-    .upload-note {
-      font-size: 0.8rem;
-      color: var(--ink-soft);
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
     }
 
     .file-input-hidden {
       display: none;
     }
 
-    .slot-editor {
-      border: 1px solid var(--line);
-      background: var(--bg);
-      border-radius: var(--radius-md);
-      padding: 1.15rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-    }
-
-    .slot-editor-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .slot-editor-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
-
-    .slots-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
+    .upload-note {
+      font-size: 0.82rem;
+      color: var(--muted);
     }
 
     .save-bar {
       position: sticky;
-      bottom: 0.9rem;
-      z-index: 25;
-      background: rgba(13, 13, 13, 0.94);
-      color: #ffffff;
-      border-radius: var(--radius-pill);
-      padding: 0.75rem 1.15rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2);
-      margin-top: 1.5rem;
-    }
-
-    .status-msg {
-      font-size: 0.86rem;
-      color: rgba(255, 255, 255, 0.86);
-    }
-
-    .status-ok {
-      color: #7ee2a8;
-      font-weight: 600;
-    }
-
-    .status-warn {
-      color: #ffd180;
-      font-weight: 600;
-    }
-
-    .error-msg {
-      color: var(--danger);
-      font-size: 0.86rem;
-      font-weight: 500;
-      min-height: 1.2rem;
-    }
-
-    .user-pill {
-      font-size: 0.8rem;
-      color: var(--ink-soft);
-      background: var(--surface-soft);
+      bottom: 14px;
+      background: var(--bright-wood);
       border: 1px solid var(--line);
-      padding: 0.4rem 0.75rem;
-      border-radius: var(--radius-pill);
+      border-right: 10px solid var(--beam-deep);
+      border-radius: 14px;
+      padding: 14px 20px;
+      box-shadow: var(--beam-shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    .hidden {
-      display: none !important;
+    .status-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    @media (max-width: 600px) {
+      .panel-section, .login-wrap {
+        padding: 18px 16px;
+      }
+      .timber-header::after {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a href="../index.html" class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>Mortx Admin</span>
+  <div class="container">
+    <header class="timber-header">
+      <a class="brand" href="../index.html">
+        <span class="brand-plank" aria-hidden="true"></span>
+        <span>Mortx Web Studio • Admin</span>
       </a>
+      <button type="button" class="btn btn-danger hidden" id="logoutBtn">Sign Out</button>
+    </header>
 
-      <div class="top-actions">
-        <span id="signedInEmail" class="user-pill hidden"></span>
-        <a href="../index.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">View Live Site ↗</a>
-        <button id="logoutBtn" type="button" class="btn btn-ghost hidden">Sign Out</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="wrap main-wrap">
-    <!-- Login View -->
-    <section id="loginSection" class="card login-box">
-      <span class="kicker">Firebase Authentication</span>
-      <h1 class="h1">Studio Sign In</h1>
-      <p class="sub">Sign in with your authorized email and password to edit Mortx Web Studio content.</p>
-
-      <form id="loginForm" class="stack" style="margin-top: 1.25rem;" novalidate>
+    <section class="login-wrap" id="loginSection">
+      <h1>Admin Sign In</h1>
+      <p class="login-sub">Sign in with your studio account to edit live website content.</p>
+      <form id="loginForm">
         <div class="field">
-          <label for="adminEmail">Email Address</label>
-          <input id="adminEmail" type="email" autocomplete="email" placeholder="admin@example.com" required />
+          <label for="adminEmail">Email</label>
+          <input id="adminEmail" type="email" autocomplete="username" required />
         </div>
-
         <div class="field">
           <label for="adminPassword">Password</label>
-          <input id="adminPassword" type="password" autocomplete="current-password" placeholder="••••••••" required />
+          <input id="adminPassword" type="password" autocomplete="current-password" required />
         </div>
-
-        <div id="loginError" class="error-msg" role="alert"></div>
-
-        <button id="loginSubmitBtn" type="submit" class="btn btn-primary" style="width: 100%;">
-          Sign In to Studio
-        </button>
+        <button type="submit" class="btn btn-primary" id="loginBtn" style="width: 100%;">Sign In</button>
+        <div class="error-text" id="loginError"></div>
       </form>
     </section>
 
-    <!-- Admin Editor View -->
-    <section id="dashboardSection" class="hidden">
-      <div style="margin-bottom: 1.5rem;">
-        <span class="kicker">Cloud Firestore • studio_content/mortx-webstudio</span>
-        <h1 class="h1">Portfolio Content Editor</h1>
-        <p class="sub">Changes published here save directly to Firestore and update your live showcase page.</p>
-      </div>
-
-      <form id="studioForm" class="stack" novalidate>
-        <!-- Brand & Hero -->
-        <div class="card">
-          <h2 class="section-card-title">01 • Brand &amp; Hero</h2>
-          <div class="field-grid two-col">
+    <main id="dashboardSection" class="hidden">
+      <form id="editorForm">
+        <section class="panel-section">
+          <h2>Home Page</h2>
+          <div class="two-col">
             <div class="field">
-              <label for="brandName">Brand Name</label>
-              <input id="brandName" type="text" required />
+              <label for="brandName">Studio Name</label>
+              <input id="brandName" type="text" />
             </div>
             <div class="field">
-              <label for="statusBadge">Top-Right Badge</label>
-              <input id="statusBadge" type="text" />
+              <label for="heroTag">Hero Tag</label>
+              <input id="heroTag" type="text" />
             </div>
           </div>
-
-          <div class="field-grid" style="margin-top: 1rem;">
+          <div class="field">
+            <label for="heroDesc">Hero Description</label>
+            <textarea id="heroDesc"></textarea>
+          </div>
+          <div class="two-col">
             <div class="field">
-              <label for="heroKicker">Hero Kicker</label>
-              <input id="heroKicker" type="text" />
+              <label for="projectsTitle">Projects Section Title</label>
+              <input id="projectsTitle" type="text" />
             </div>
             <div class="field">
-              <label for="heroTitle">Hero Headline</label>
-              <input id="heroTitle" type="text" />
-            </div>
-            <div class="field">
-              <label for="heroCopy">Hero Description</label>
-              <textarea id="heroCopy"></textarea>
+              <label for="projectsSub">Projects Section Subtitle</label>
+              <input id="projectsSub" type="text" />
             </div>
           </div>
+          <div class="field">
+            <label for="helpOverview">How It Helps Overview</label>
+            <textarea id="helpOverview"></textarea>
+          </div>
+        </section>
 
-          <div class="field-grid two-col" style="margin-top: 1rem;">
+        <section class="panel-section">
+          <h2>Project Showcase Slots</h2>
+          <div id="projectsContainer"></div>
+          <button type="button" class="btn" id="addProjectBtn">+ Add Project Slot</button>
+        </section>
+
+        <section class="panel-section">
+          <h2>Order Yours &amp; WhatsApp</h2>
+          <div class="two-col">
             <div class="field">
-              <label for="primaryCtaLabel">Primary Button Text</label>
-              <input id="primaryCtaLabel" type="text" />
+              <label for="basePrice">Starting Base Price ($)</label>
+              <input id="basePrice" type="number" min="1" step="1" />
             </div>
             <div class="field">
-              <label for="primaryCtaHref">Primary Button Link</label>
-              <input id="primaryCtaHref" type="text" />
-            </div>
-            <div class="field">
-              <label for="secondaryCtaLabel">Secondary Button Text</label>
-              <input id="secondaryCtaLabel" type="text" />
-            </div>
-            <div class="field">
-              <label for="secondaryCtaHref">Secondary Button Link</label>
-              <input id="secondaryCtaHref" type="text" />
+              <label for="whatsappNumber">WhatsApp Number</label>
+              <input id="whatsappNumber" type="text" />
             </div>
           </div>
-        </div>
-
-        <!-- Showcase Grid -->
-        <div class="card">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.65rem; border-bottom: 1px solid var(--line);">
-            <h2 class="section-card-title" style="margin: 0; padding: 0; border: 0;">02 • Showcase Grid</h2>
-            <button id="addSlotBtn" type="button" class="btn btn-ghost">+ Add Slot</button>
+          <div class="field">
+            <label for="orderLead">Order Page Intro</label>
+            <textarea id="orderLead"></textarea>
           </div>
+        </section>
 
-          <div class="field-grid two-col" style="margin-bottom: 1.15rem;">
-            <div class="field">
-              <label for="sectionLabel">Section Label</label>
-              <input id="sectionLabel" type="text" />
-            </div>
-            <div class="field">
-              <label for="sectionTitle">Section Heading</label>
-              <input id="sectionTitle" type="text" />
-            </div>
+        <section class="panel-section">
+          <h2>How It Works (Description Page)</h2>
+          <div class="field">
+            <label for="descLead">Description Intro</label>
+            <textarea id="descLead"></textarea>
           </div>
-
-          <div id="slotsContainer" class="slots-list"></div>
-        </div>
-                <!-- About & Pillars -->
-        <div class="card">
-          <h2 class="section-card-title">03 • About &amp; Highlights</h2>
-          <div class="field-grid">
+          <div class="two-col">
             <div class="field">
-              <label for="aboutLabel">About Label</label>
-              <input id="aboutLabel" type="text" />
+              <label for="part1BodyA">Dedicated Website Notes</label>
+              <textarea id="part1BodyA"></textarea>
             </div>
             <div class="field">
-              <label for="aboutLead">About Lead Statement</label>
-              <textarea id="aboutLead"></textarea>
+              <label for="part2BodyA">Admin Login &amp; Editing Notes</label>
+              <textarea id="part2BodyA"></textarea>
             </div>
           </div>
+          <div class="field">
+            <label for="part3BodyA">No Monthly Hosting/Domain Notes</label>
+            <textarea id="part3BodyA"></textarea>
+          </div>
+        </section>
 
-          <div class="field-grid two-col" style="margin-top: 1rem;">
+        <section class="panel-section">
+          <h2>About &amp; Contact Page</h2>
+          <div class="two-col">
             <div class="field">
-              <label for="pillar1Title">Pillar 01 Title</label>
-              <input id="pillar1Title" type="text" />
+              <label for="whatWeDoText">What We Do</label>
+              <textarea id="whatWeDoText"></textarea>
             </div>
             <div class="field">
-              <label for="pillar1Text">Pillar 01 Text</label>
-              <input id="pillar1Text" type="text" />
-            </div>
-            <div class="field">
-              <label for="pillar2Title">Pillar 02 Title</label>
-              <input id="pillar2Title" type="text" />
-            </div>
-            <div class="field">
-              <label for="pillar2Text">Pillar 02 Text</label>
-              <input id="pillar2Text" type="text" />
-            </div>
-            <div class="field">
-              <label for="pillar3Title">Pillar 03 Title</label>
-              <input id="pillar3Title" type="text" />
-            </div>
-            <div class="field">
-              <label for="pillar3Text">Pillar 03 Text</label>
-              <input id="pillar3Text" type="text" />
+              <label for="howWeDoText">How We Do It</label>
+              <textarea id="howWeDoText"></textarea>
             </div>
           </div>
-        </div>
-
-        <!-- Footer -->
-        <div class="card">
-          <h2 class="section-card-title">04 • Footer</h2>
-          <div class="field-grid two-col">
-            <div class="field">
-              <label for="footerBrand">Footer Brand Name</label>
-              <input id="footerBrand" type="text" />
-            </div>
-            <div class="field">
-              <label for="footerSub">Footer Subtitle</label>
-              <input id="footerSub" type="text" />
-            </div>
-          </div>
-        </div>
+        </section>
 
         <div class="save-bar">
-          <span id="saveStatus" class="status-msg">Ready</span>
-          <button type="submit" class="btn btn-accent">Publish to Live Site</button>
+          <span class="status-text" id="saveStatus">Ready</span>
+          <button type="submit" class="btn btn-primary" id="saveBtn">Save Changes</button>
         </div>
       </form>
-    </section>
-  </main>
-    <script type="module">
+    </main>
+  </div>
+
+  <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getAuth,
@@ -584,79 +460,17 @@
     const db = getFirestore(app);
     const DOC_REF = doc(db, "studio_content", "mortx-webstudio");
 
-    const DEFAULT_DATA = {
-      brandName: "Mortx Web Studio",
-      statusBadge: "Live Showcase",
-      heroKicker: "Mortx Web Studio • Portfolio Archive",
-      heroTitle: "Clean web craft built in motion.",
-      heroCopy: "A minimalist showcase for Mortx Web Studio. Completed projects, demos, and visual concepts are published here directly—with no forms or checkout clutter.",
-      primaryCtaLabel: "View Showcase Slots",
-      primaryCtaHref: "#showcase",
-      secondaryCtaLabel: "About the Studio",
-      secondaryCtaHref: "#about",
-      sectionLabel: "Published Builds",
-      sectionTitle: "Showcase slots",
-      aboutLabel: "About Mortx Web Studio",
-      aboutLead: "Mortx Web Studio is set up as a clean portfolio space where finished work is presented clearly without forms or order flows.",
-      pillar1Title: "Clean Presentation",
-      pillar1Text: "Focused purely on showcasing work clearly as new projects are built.",
-      pillar2Title: "Subtle Cursor & Scroll Motion",
-      pillar2Text: "Gentle pointer lighting, card depth, and scroll reveals without heavy overhead.",
-      pillar3Title: "Instant Live Updates",
-      pillar3Text: "Updated from the admin panel and synced live through Cloud Firestore.",
-      footerBrand: "Mortx Web Studio",
-      footerSub: "Portfolio showcase • Live updates via Firestore",
-      slots: [
-        {
-          meta: "Slot 01 • Demo",
-          title: "Project Slot 01",
-          desc: "Ready for the first published website, storefront demo, or studio release.",
-          image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=900&q=80",
-          alt: "Abstract geometric shapes representing digital structure",
-          url: ""
-        },
-        {
-          meta: "Slot 02 • Demo",
-          title: "Project Slot 02",
-          desc: "Reserved slot for an upcoming layout, product page, or interactive study.",
-          image: "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=900&q=80",
-          alt: "Minimalist workspace setup with laptop and notebook",
-          url: ""
-        },
-        {
-          meta: "Slot 03 • Demo",
-          title: "Project Slot 03",
-          desc: "Placeholder card waiting for future builds and links as the archive grows.",
-          image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=900&q=80",
-          alt: "Close up of coffee cup on wooden table",
-          url: ""
-        },
-        {
-          meta: "Slot 04 • Demo",
-          title: "Project Slot 04",
-          desc: "Open slot for upcoming experiments, landing pages, or client previews.",
-          image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=900&q=80",
-          alt: "Sunlight filtering through leaves in nature",
-          url: ""
-        }
-      ]
-    };
-
     const loginSection = document.getElementById("loginSection");
     const dashboardSection = document.getElementById("dashboardSection");
     const loginForm = document.getElementById("loginForm");
     const loginError = document.getElementById("loginError");
-    const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+    const loginBtn = document.getElementById("loginBtn");
     const logoutBtn = document.getElementById("logoutBtn");
-    const signedInEmail = document.getElementById("signedInEmail");
-    const studioForm = document.getElementById("studioForm");
-    const slotsContainer = document.getElementById("slotsContainer");
-    const addSlotBtn = document.getElementById("addSlotBtn");
+    const editorForm = document.getElementById("editorForm");
+    const projectsContainer = document.getElementById("projectsContainer");
+    const addProjectBtn = document.getElementById("addProjectBtn");
     const saveStatus = document.getElementById("saveStatus");
-
-    const MAX_RAW_MB = 10;
-    const MAX_WIDTH = 800;
-    const MAX_DATA_URL_CHARS = 240000; // Keeps Firestore doc well under the 1 MiB limit
+    const saveBtn = document.getElementById("saveBtn");
 
     const esc = (v) => String(v ?? "")
       .replace(/&/g, "&amp;")
@@ -664,96 +478,83 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
 
-    const refreshSlotIndices = () => {
-      [...slotsContainer.querySelectorAll(".slot-editor")].forEach((el, i) => {
-        el.querySelector(".slot-num-label").textContent = `Slot ${String(i + 1).padStart(2, "0")}`;
-      });
-    };
-
-    function readImageElement(file) {
+    function imageFileToDataUrl(file, maxWidth = 900, quality = 0.78) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Could not read image file."));
         reader.onload = () => {
           const img = new Image();
-          img.onload = () => resolve(img);
-          img.onerror = () => reject(new Error("Could not decode image."));
-          img.src = String(reader.result || "");
+          img.onerror = () => reject(new Error("Invalid image file."));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = reader.result;
         };
-        reader.onerror = () => reject(new Error("Could not read selected file."));
         reader.readAsDataURL(file);
       });
     }
 
-    async function compressGalleryImage(file) {
-      const img = await readImageElement(file);
-      const scale = img.width > MAX_WIDTH ? MAX_WIDTH / img.width : 1;
-      const targetW = Math.max(1, Math.round(img.width * scale));
-      const targetH = Math.max(1, Math.round(img.height * scale));
-
-      const canvas = document.createElement("canvas");
-      canvas.width = targetW;
-      canvas.height = targetH;
-
-      const ctx = canvas.getContext("2d");
-      if (!ctx) throw new Error("Canvas context unavailable.");
-      ctx.drawImage(img, 0, 0, targetW, targetH);
-
-      let quality = 0.72;
-      let dataUrl = canvas.toDataURL("image/jpeg", quality);
-
-      while (dataUrl.length > MAX_DATA_URL_CHARS && quality > 0.35) {
-        quality = Number((quality - 0.1).toFixed(2));
-        dataUrl = canvas.toDataURL("image/jpeg", quality);
-      }
-
-      if (dataUrl.length > MAX_DATA_URL_CHARS) {
-        throw new Error("Photo is still too detailed after compression; choose a simpler or smaller image.");
-      }
-
-      return dataUrl;
+    function renumberProjects() {
+      [...projectsContainer.querySelectorAll(".slot-card")].forEach((card, i) => {
+        card.querySelector(".slot-label").textContent = `Project Slot ${String(i + 1).padStart(2, "0")}`;
+      });
     }
 
-    const createSlotEditor = (slot = {}, index = 0) => {
-      const box = document.createElement("div");
-      box.className = "slot-editor";
-      box.innerHTML = `
-        <div class="slot-editor-head">
-          <span class="slot-editor-title slot-num-label">Slot ${String(index + 1).padStart(2, "0")}</span>
-          <button type="button" class="btn btn-danger remove-slot-btn">Remove</button>
+    function addProjectRow(item = {}, index = 0) {
+      const card = document.createElement("div");
+      card.className = "slot-card";
+      card.innerHTML = `
+        <div class="slot-head">
+          <span class="slot-label">Project Slot ${String(index + 1).padStart(2, "0")}</span>
+          <button type="button" class="btn btn-danger remove-project-btn">Remove</button>
         </div>
-        <div class="field-grid two-col">
-          <div class="field"><label>Badge / Tag</label><input type="text" class="slot-meta" value="${esc(slot.meta || "")}" /></div>
-          <div class="field"><label>Title</label><input type="text" class="slot-title" value="${esc(slot.title || "")}" /></div>
-        </div>
-        <div class="field-grid"><div class="field"><label>Description</label><textarea class="slot-desc">${esc(slot.desc || "")}</textarea></div></div>
-        <div class="field-grid two-col">
+        <div class="two-col">
           <div class="field">
-            <label>Image URL or Gallery Photo</label>
-            <input type="text" class="slot-image" value="${esc(slot.image || "")}" />
-            <div class="upload-row">
-              <button type="button" class="btn btn-ghost pick-gallery-btn">Pick from Gallery</button>
-              <input type="file" class="file-input-hidden gallery-file-input" accept="image/*" />
-              <span class="upload-note">Paste a link or pick a photo (auto-compressed)</span>
-            </div>
+            <label>Title</label>
+            <input type="text" class="proj-title" value="${esc(item.title || "")}" />
           </div>
-          <div class="field"><label>Link URL (optional)</label><input type="text" class="slot-url" value="${esc(slot.url || "")}" /></div>
+          <div class="field">
+            <label>Website URL</label>
+            <input type="text" class="proj-url" value="${esc(item.url || "")}" placeholder="https://..." />
+          </div>
         </div>
-        <div class="field-grid"><div class="field"><label>Image Alt Text</label><input type="text" class="slot-alt" value="${esc(slot.alt || "")}" /></div></div>
+        <div class="field">
+          <label>Image URL or Gallery Photo</label>
+          <input type="text" class="proj-image" value="${esc(item.image || "")}" placeholder="https://... or picked from gallery" />
+          <div class="upload-row">
+            <button type="button" class="btn upload-gallery-btn">Add from Gallery</button>
+            <input type="file" class="file-input-hidden gallery-file-input" accept="image/*" />
+            <span class="upload-note">Pick from gallery or paste a link</span>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom: 0;">
+          <label>Short Description</label>
+          <input type="text" class="proj-desc" value="${esc(item.desc || "")}" />
+        </div>
       `;
 
-      const removeBtn = box.querySelector(".remove-slot-btn");
-      const pickBtn = box.querySelector(".pick-gallery-btn");
-      const fileInput = box.querySelector(".gallery-file-input");
-      const imageInput = box.querySelector(".slot-image");
-      const altInput = box.querySelector(".slot-alt");
-      const uploadNote = box.querySelector(".upload-note");
+      const removeBtn = card.querySelector(".remove-project-btn");
+      const galleryBtn = card.querySelector(".upload-gallery-btn");
+      const fileInput = card.querySelector(".gallery-file-input");
+      const imageInput = card.querySelector(".proj-image");
+      const uploadNote = card.querySelector(".upload-note");
 
       removeBtn.addEventListener("click", () => {
-        box.remove();
-        refreshSlotIndices();
+        card.remove();
+        renumberProjects();
       });
 
-      pickBtn.addEventListener("click", () => {
+      galleryBtn.addEventListener("click", () => {
         fileInput.click();
       });
 
@@ -761,159 +562,172 @@
         const file = fileInput.files && fileInput.files[0];
         fileInput.value = "";
         if (!file) return;
-
         if (!file.type.startsWith("image/")) {
-          uploadNote.textContent = "Please choose a valid image file.";
+          uploadNote.textContent = "Please choose an image file.";
           return;
         }
-
-        if (file.size > MAX_RAW_MB * 1024 * 1024) {
-          uploadNote.textContent = `File exceeds ${MAX_RAW_MB}MB limit.`;
-          return;
-        }
-
-        pickBtn.disabled = true;
-        pickBtn.textContent = "Compressing...";
-        uploadNote.textContent = `Optimizing "${file.name}" for Firestore...`;
-
+        galleryBtn.disabled = true;
+        galleryBtn.textContent = "Preparing...";
         try {
-          const compressedUrl = await compressGalleryImage(file);
-          imageInput.value = compressedUrl;
-          if (!altInput.value.trim()) {
-            altInput.value = file.name.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " ");
+          const dataUrl = await imageFileToDataUrl(file);
+          if (dataUrl.length > 450000) {
+            uploadNote.textContent = "Photo is still large—try a smaller image or paste a URL.";
+          } else {
+            imageInput.value = dataUrl;
+            uploadNote.textContent = 'Added from gallery. Click "Save Changes" to publish.';
           }
-          const approxKb = Math.round((compressedUrl.length * 3) / 4 / 1024);
-          uploadNote.textContent = `Ready (~${approxKb} KB). Tap "Publish to Live Site" to save.`;
         } catch (err) {
-          uploadNote.textContent = err.message || "Could not process image.";
+          uploadNote.textContent = err.message || "Could not load gallery photo.";
         } finally {
-          pickBtn.disabled = false;
-          pickBtn.textContent = "Pick from Gallery";
+          galleryBtn.disabled = false;
+          galleryBtn.textContent = "Add from Gallery";
         }
       });
 
-      slotsContainer.appendChild(box);
-    };
+      projectsContainer.appendChild(card);
+    }
 
-    const fillForm = (raw) => {
-      const d = { ...DEFAULT_DATA, ...(raw || {}) };
-      ["brandName", "statusBadge", "heroKicker", "heroTitle", "heroCopy", "primaryCtaLabel", "primaryCtaHref", "secondaryCtaLabel", "secondaryCtaHref", "sectionLabel", "sectionTitle", "aboutLabel", "aboutLead", "pillar1Title", "pillar1Text", "pillar2Title", "pillar2Text", "pillar3Title", "pillar3Text", "footerBrand", "footerSub"]
-        .forEach((id) => { const el = document.getElementById(id); if (el) el.value = d[id] ?? ""; });
-      slotsContainer.innerHTML = "";
-      const list = Array.isArray(d.slots) && d.slots.length ? d.slots : DEFAULT_DATA.slots;
-      list.forEach((slot, idx) => createSlotEditor(slot, idx));
-      refreshSlotIndices();
-    };
+    function populateForm(data = {}) {
+      const home = data.home || data;
+      const order = data.order || data;
+      const desc = data.description || data;
+      const about = data.about || data;
 
-    async function loadDoc() {
-      saveStatus.textContent = "Loading content from Firestore...";
-      saveStatus.className = "status-msg status-warn";
+      document.getElementById("brandName").value = home.brandName || "Mortx Web Studio";
+      document.getElementById("heroTag").value = home.heroTag || "Bright Timber Web Studio";
+      document.getElementById("heroDesc").value = home.heroDesc || "build your website with us and join the live internet";
+      document.getElementById("projectsTitle").value = home.projectsTitle || "Projects We Made";
+      document.getElementById("projectsSub").value = home.projectsSub || "Scroll horizontally to browse builds — new project images and links appear here as they go live.";
+      document.getElementById("helpOverview").value = home.helpOverview || "";
+
+      projectsContainer.innerHTML = "";
+      const list = Array.isArray(home.projects) ? home.projects : [];
+      if (list.length) {
+        list.forEach((p, idx) => addProjectRow(p, idx));
+      } else {
+        addProjectRow({ title: "Project Slot 01", desc: "Ready for first published website.", image: "", url: "" }, 0);
+      }
+      renumberProjects();
+
+      document.getElementById("basePrice").value = typeof order.basePrice === "number" ? order.basePrice : 50;
+      document.getElementById("whatsappNumber").value = order.whatsapp || data.whatsapp || "03313544552";
+      document.getElementById("orderLead").value = order.orderLead || "";
+
+      document.getElementById("descLead").value = desc.descLead || "";
+      document.getElementById("part1BodyA").value = desc.part1BodyA || "";
+      document.getElementById("part2BodyA").value = desc.part2BodyA || "";
+      document.getElementById("part3BodyA").value = desc.part3BodyA || "";
+
+      document.getElementById("whatWeDoText").value = about.whatWeDoText || "";
+      document.getElementById("howWeDoText").value = about.howWeDoText || "";
+    }
+
+    async function loadContent() {
+      saveStatus.textContent = "Loading...";
       try {
         const snap = await getDoc(DOC_REF);
-        if (snap.exists()) {
-          fillForm(snap.data());
-          saveStatus.textContent = "Loaded live Firestore data";
-          saveStatus.className = "status-msg";
-        } else {
-          await setDoc(DOC_REF, { ...DEFAULT_DATA, updatedAt: new Date().toISOString() }, { merge: true });
-          fillForm(DEFAULT_DATA);
-          saveStatus.textContent = "Initialized Firestore content document";
-          saveStatus.className = "status-msg status-ok";
-        }
+        populateForm(snap.exists() ? snap.data() : {});
+        saveStatus.textContent = "Loaded from Firestore";
       } catch (err) {
-        fillForm(DEFAULT_DATA);
-        saveStatus.textContent = "Load warning: " + err.message;
-        saveStatus.className = "status-msg status-warn";
+        populateForm({});
+        saveStatus.textContent = "Error loading: " + err.message;
       }
     }
 
-    addSlotBtn.addEventListener("click", () => { createSlotEditor({}, slotsContainer.children.length); refreshSlotIndices(); });
-    window.__mortxAuthReady = true;
+    addProjectBtn.addEventListener("click", () => {
+      addProjectRow({}, projectsContainer.children.length);
+      renumberProjects();
+    });
 
     loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       loginError.textContent = "";
-      const email = document.getElementById("adminEmail").value.trim();
-      const password = document.getElementById("adminPassword").value;
-      if (!email || !password) { loginError.textContent = "Please enter both your email and password."; return; }
-      loginSubmitBtn.disabled = true;
-      loginSubmitBtn.textContent = "Signing In...";
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Signing In...";
       try {
         await setPersistence(auth, browserLocalPersistence);
-        await signInWithEmailAndPassword(auth, email, password);
+        await signInWithEmailAndPassword(
+          auth,
+          document.getElementById("adminEmail").value.trim(),
+          document.getElementById("adminPassword").value
+        );
       } catch (err) {
         loginError.textContent = err.message || "Sign-in failed.";
       } finally {
-        loginSubmitBtn.disabled = false;
-        loginSubmitBtn.textContent = "Sign In to Studio";
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Sign In";
       }
     });
 
-    logoutBtn.addEventListener("click", async () => { await signOut(auth); });
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+    });
 
-    studioForm.addEventListener("submit", async (e) => {
+    editorForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      saveStatus.textContent = "Publishing to Firestore...";
-      saveStatus.className = "status-msg status-warn";
-      const slots = [...slotsContainer.querySelectorAll(".slot-editor")].map((box, idx) => ({
-        meta: box.querySelector(".slot-meta").value.trim(),
-        title: box.querySelector(".slot-title").value.trim() || `Project Slot ${idx + 1}`,
-        desc: box.querySelector(".slot-desc").value.trim(),
-        image: box.querySelector(".slot-image").value.trim(),
-        url: box.querySelector(".slot-url").value.trim(),
-        alt: box.querySelector(".slot-alt").value.trim()
+      saveBtn.disabled = true;
+      saveStatus.textContent = "Saving...";
+
+      const projects = [...projectsContainer.querySelectorAll(".slot-card")].map((card, i) => ({
+        title: card.querySelector(".proj-title").value.trim() || `Project Slot ${String(i + 1).padStart(2, "0")}`,
+        url: card.querySelector(".proj-url").value.trim(),
+        image: card.querySelector(".proj-image").value.trim(),
+        desc: card.querySelector(".proj-desc").value.trim()
       }));
+
+      const brandName = document.getElementById("brandName").value.trim() || "Mortx Web Studio";
+      const whatsapp = document.getElementById("whatsappNumber").value.trim() || "03313544552";
+      const basePrice = Math.max(1, Number(document.getElementById("basePrice").value) || 50);
+
       const payload = {
-        brandName: document.getElementById("brandName").value.trim() || DEFAULT_DATA.brandName,
-        statusBadge: document.getElementById("statusBadge").value.trim(),
-        heroKicker: document.getElementById("heroKicker").value.trim(),
-        heroTitle: document.getElementById("heroTitle").value.trim(),
-        heroCopy: document.getElementById("heroCopy").value.trim(),
-        primaryCtaLabel: document.getElementById("primaryCtaLabel").value.trim(),
-        primaryCtaHref: document.getElementById("primaryCtaHref").value.trim() || "#showcase",
-        secondaryCtaLabel: document.getElementById("secondaryCtaLabel").value.trim(),
-        secondaryCtaHref: document.getElementById("secondaryCtaHref").value.trim() || "#about",
-        sectionLabel: document.getElementById("sectionLabel").value.trim(),
-        sectionTitle: document.getElementById("sectionTitle").value.trim(),
-        aboutLabel: document.getElementById("aboutLabel").value.trim(),
-        aboutLead: document.getElementById("aboutLead").value.trim(),
-        pillar1Title: document.getElementById("pillar1Title").value.trim(),
-        pillar1Text: document.getElementById("pillar1Text").value.trim(),
-        pillar2Title: document.getElementById("pillar2Title").value.trim(),
-        pillar2Text: document.getElementById("pillar2Text").value.trim(),
-        pillar3Title: document.getElementById("pillar3Title").value.trim(),
-        pillar3Text: document.getElementById("pillar3Text").value.trim(),
-        footerBrand: document.getElementById("footerBrand").value.trim(),
-        footerSub: document.getElementById("footerSub").value.trim(),
-        slots,
+        whatsapp,
+        home: {
+          brandName,
+          heroTag: document.getElementById("heroTag").value.trim(),
+          heroDesc: document.getElementById("heroDesc").value.trim(),
+          projectsTitle: document.getElementById("projectsTitle").value.trim(),
+          projectsSub: document.getElementById("projectsSub").value.trim(),
+          helpOverview: document.getElementById("helpOverview").value.trim(),
+          projects
+        },
+        order: {
+          brandName,
+          basePrice,
+          whatsapp,
+          orderLead: document.getElementById("orderLead").value.trim()
+        },
+        description: {
+          brandName,
+          descLead: document.getElementById("descLead").value.trim(),
+          part1BodyA: document.getElementById("part1BodyA").value.trim(),
+          part2BodyA: document.getElementById("part2BodyA").value.trim(),
+          part3BodyA: document.getElementById("part3BodyA").value.trim()
+        },
+        about: {
+          brandName,
+          whatsapp,
+          whatWeDoText: document.getElementById("whatWeDoText").value.trim(),
+          howWeDoText: document.getElementById("howWeDoText").value.trim()
+        },
         updatedAt: new Date().toISOString()
       };
 
-      const serializedBytes = new TextEncoder().encode(JSON.stringify(payload)).length;
-      if (serializedBytes > 950000) {
-        saveStatus.textContent = "Publish blocked: total content size is near Firestore's 1 MiB limit. Use fewer or shorter gallery images.";
-        saveStatus.className = "status-msg status-warn";
-        return;
-      }
-
       try {
         await setDoc(DOC_REF, payload, { merge: true });
-        saveStatus.textContent = "Published! Live site updated.";
-        saveStatus.className = "status-msg status-ok";
+        saveStatus.textContent = "Saved to Firestore.";
       } catch (err) {
-        saveStatus.textContent = "Publish failed: " + err.message;
-        saveStatus.className = "status-msg status-warn";
+        saveStatus.textContent = "Save failed: " + err.message;
+      } finally {
+        saveBtn.disabled = false;
       }
     });
 
     onAuthStateChanged(auth, async (user) => {
       if (user) {
-        loginError.textContent = "";
         loginSection.classList.add("hidden");
         dashboardSection.classList.remove("hidden");
         logoutBtn.classList.remove("hidden");
-        signedInEmail.textContent = user.email;
-        await loadDoc();
+        await loadContent();
       } else {
         dashboardSection.classList.add("hidden");
         loginSection.classList.remove("hidden");
