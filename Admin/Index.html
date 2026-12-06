@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mortx Web Studio — Admin Panel</title>
+  <title>Mortx Web Studio — Studio Admin</title>
+  <meta name="description" content="Content editor for Mortx Web Studio backed by Cloud Firestore." />
   <meta name="theme-color" content="#0a0a0a" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,13 +20,12 @@
       --ink-soft: #575551;
       --line: #dedbd4;
       --accent: #b85d28;
-      --accent-glow: rgba(184, 93, 40, 0.22);
-      --danger: #b42318;
-      --ok: #166534;
-      --radius-lg: 1.75rem;
-      --radius-md: 1.15rem;
+      --danger: #a62b2b;
+      --ok: #1b6b3a;
+      --radius-lg: 1.5rem;
+      --radius-md: 1rem;
       --radius-pill: 9999px;
-      --max-w: 68rem;
+      --max-w: 62rem;
     }
 
     *, *::before, *::after {
@@ -34,19 +34,12 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
     body {
       font-family: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.5;
-      overflow-x: hidden;
-      padding-bottom: 4rem;
+      min-height: 100vh;
     }
 
     a {
@@ -54,12 +47,8 @@
       text-decoration: none;
     }
 
-    button {
+    button, input, textarea {
       font: inherit;
-      color: inherit;
-      background: none;
-      border: none;
-      cursor: pointer;
     }
 
     .wrap {
@@ -71,39 +60,17 @@
 
     @media (min-width: 768px) {
       .wrap {
-        padding-inline: 2.25rem;
-      }
-    }
-
-    .cursor-aura {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 22rem;
-      height: 22rem;
-      border-radius: var(--radius-pill);
-      background: radial-gradient(circle, var(--accent-glow) 0%, rgba(184, 93, 40, 0) 70%);
-      pointer-events: none;
-      z-index: 1;
-      transform: translate3d(-50%, -50%, 0);
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      body:hover .cursor-aura {
-        opacity: 1;
+        padding-inline: 2rem;
       }
     }
 
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 30;
       backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      background: rgba(246, 245, 242, 0.85);
-      border-bottom: 1px solid rgba(13, 13, 13, 0.08);
+      background: rgba(246, 245, 242, 0.88);
+      border-bottom: 1px solid var(--line);
     }
 
     .topbar-inner {
@@ -111,22 +78,21 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      padding-block: 1rem;
-      flex-wrap: wrap;
+      padding-block: 0.95rem;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.55rem;
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1rem;
       letter-spacing: -0.02em;
     }
 
     .brand-dot {
-      width: 0.65rem;
-      height: 0.65rem;
+      width: 0.6rem;
+      height: 0.6rem;
       border-radius: var(--radius-pill);
       background: var(--accent);
     }
@@ -134,141 +100,31 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.6rem;
       flex-wrap: wrap;
-    }
-
-    .badge-admin {
-      font-size: 0.74rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 0.42rem 0.85rem;
-      border-radius: var(--radius-pill);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      color: var(--accent);
-    }
-
-    .main-wrap {
-      position: relative;
-      z-index: 2;
-      padding-top: 2.5rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 1.75rem 1.35rem;
-      box-shadow: 0 20px 50px rgba(13, 13, 13, 0.04);
-      margin-bottom: 1.5rem;
-    }
-
-    @media (min-width: 768px) {
-      .card {
-        padding: 2.25rem;
-      }
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .kicker {
-      font-size: 0.76rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--accent);
-      margin-bottom: 0.45rem;
-    }
-
-    .title {
-      font-size: clamp(1.6rem, 3.5vw, 2.35rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.1;
-    }
-
-    .sub {
-      color: var(--ink-soft);
-      font-size: 0.95rem;
-      margin-top: 0.45rem;
-      max-width: 54ch;
-    }
-
-    .login-box {
-      max-width: 30rem;
-      margin-inline: auto;
-      margin-top: 1.5rem;
-    }
-
-    .field-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-      margin-top: 1.25rem;
-    }
-
-    @media (min-width: 768px) {
-      .field-grid.two-col {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .field-grid.three-col {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-
-    label {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    input, textarea {
-      width: 100%;
-      padding: 0.75rem 0.9rem;
-      border-radius: 0.85rem;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.94rem;
-      transition: border-color 0.18s ease, background 0.18s ease;
-    }
-
-    input:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-      background: var(--surface);
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 4.5rem;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
-      padding: 0.78rem 1.35rem;
+      gap: 0.4rem;
+      padding: 0.68rem 1.15rem;
       border-radius: var(--radius-pill);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
-    .btn:hover {
+    .btn:hover:not(:disabled) {
       transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .btn-primary {
@@ -276,8 +132,8 @@
       color: #ffffff;
     }
 
-    .btn-primary:hover {
-      background: #232323;
+    .btn-primary:hover:not(:disabled) {
+      background: #242424;
     }
 
     .btn-accent {
@@ -285,34 +141,160 @@
       color: #ffffff;
     }
 
-    .btn-accent:hover {
-      background: #9f4e20;
+    .btn-accent:hover:not(:disabled) {
+      background: #9f4e1f;
     }
 
     .btn-ghost {
-      background: var(--bg);
-      border: 1px solid var(--line);
+      background: var(--surface);
+      border-color: var(--line);
       color: var(--ink);
     }
 
-    .btn-ghost:hover {
+    .btn-ghost:hover:not(:disabled) {
       border-color: var(--ink);
     }
 
     .btn-danger {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
+      background: #fff5f5;
+      border-color: #ebc4c4;
       color: var(--danger);
-      padding: 0.55rem 0.95rem;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.8rem;
+    }
+
+    .main-wrap {
+      padding-block: 2.25rem 4rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: 0 12px 34px rgba(13, 13, 13, 0.03);
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: 2rem;
+      }
+    }
+
+    .login-box {
+      max-width: 27rem;
+      margin: 2.5rem auto;
+    }
+
+    .kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+    }
+
+    .h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-top: 0.25rem;
+    }
+
+    .sub {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      margin-top: 0.35rem;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .section-card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 680px) {
+      .field-grid.two-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+
+    .field label {
       font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 0.75rem;
+      padding: 0.7rem 0.85rem;
+      font-size: 0.92rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--ink);
+      background: #ffffff;
+    }
+
+    .field textarea {
+      min-height: 5.2rem;
+      resize: vertical;
+    }
+
+    .upload-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.35rem;
+    }
+
+    .upload-note {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+    }
+
+    .file-input-hidden {
+      display: none;
     }
 
     .slot-editor {
-      background: var(--bg);
       border: 1px solid var(--line);
+      background: var(--bg);
       border-radius: var(--radius-md);
-      padding: 1.25rem;
-      margin-top: 1rem;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
     }
 
     .slot-editor-head {
@@ -320,106 +302,126 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      margin-bottom: 0.75rem;
     }
 
     .slot-editor-title {
+      font-size: 0.95rem;
       font-weight: 700;
-      font-size: 1rem;
     }
 
-    .sticky-bar {
+    .slots-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .save-bar {
       position: sticky;
-      bottom: 1rem;
-      z-index: 30;
-      background: var(--ink);
+      bottom: 0.9rem;
+      z-index: 25;
+      background: rgba(13, 13, 13, 0.94);
       color: #ffffff;
       border-radius: var(--radius-pill);
       padding: 0.75rem 1.15rem;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      box-shadow: 0 16px 40px rgba(13, 13, 13, 0.22);
-      flex-wrap: wrap;
+      gap: 0.75rem;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2);
+      margin-top: 1.5rem;
     }
 
     .status-msg {
-      font-size: 0.88rem;
-      font-weight: 500;
-    }
-
-    .status-err {
-      color: var(--danger);
-      font-size: 0.88rem;
-      font-weight: 500;
-      margin-top: 0.75rem;
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.86);
     }
 
     .status-ok {
-      color: #86efac;
+      color: #7ee2a8;
+      font-weight: 600;
     }
 
     .status-warn {
-      color: #fcd34d;
+      color: #ffd180;
+      font-weight: 600;
     }
 
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.86rem;
+      font-weight: 500;
+      min-height: 1.2rem;
+    }
+
+    .user-pill {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
 <body>
-  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
-
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a href="../" class="brand">
+      <a href="../index.html" class="brand">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span>Mortx Web Studio</span>
+        <span>Mortx Admin</span>
       </a>
 
       <div class="top-actions">
-        <span class="badge-admin">Studio Admin</span>
-        <a href="../" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="padding: 0.5rem 1rem; font-size: 0.84rem;">Open Live Site ↗</a>
-        <button id="logoutBtn" type="button" class="btn btn-ghost hidden" style="padding: 0.5rem 1rem; font-size: 0.84rem;">Sign Out</button>
+        <span id="signedInEmail" class="user-pill hidden"></span>
+        <a href="../index.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">View Live Site ↗</a>
+        <button id="logoutBtn" type="button" class="btn btn-ghost hidden">Sign Out</button>
       </div>
     </div>
   </header>
 
   <main class="wrap main-wrap">
+    <!-- Login View -->
     <section id="loginSection" class="card login-box">
-      <div class="kicker">Authentication</div>
-      <h1 class="title">Admin Sign In</h1>
-      <p class="sub">Sign in once in this browser. Your session stays saved locally until you sign out.</p>
+      <span class="kicker">Firebase Authentication</span>
+      <h1 class="h1">Studio Sign In</h1>
+      <p class="sub">Sign in with your authorized email and password to edit Mortx Web Studio content.</p>
 
-      <form id="loginForm" class="field-grid" novalidate>
+      <form id="loginForm" class="stack" style="margin-top: 1.25rem;" novalidate>
         <div class="field">
-          <label for="adminEmail">Email</label>
-          <input id="adminEmail" type="email" autocomplete="email" placeholder="admin@mortxwebstudio.com" required />
+          <label for="adminEmail">Email Address</label>
+          <input id="adminEmail" type="email" autocomplete="email" placeholder="admin@example.com" required />
         </div>
+
         <div class="field">
           <label for="adminPassword">Password</label>
           <input id="adminPassword" type="password" autocomplete="current-password" placeholder="••••••••" required />
         </div>
-        <button id="loginSubmitBtn" type="submit" class="btn btn-primary" style="margin-top: 0.35rem;">Sign In to Studio</button>
+
+        <div id="loginError" class="error-msg" role="alert"></div>
+
+        <button id="loginSubmitBtn" type="submit" class="btn btn-primary" style="width: 100%;">
+          Sign In to Studio
+        </button>
       </form>
-      <p id="loginError" class="status-err" role="alert"></p>
     </section>
 
+    <!-- Admin Editor View -->
     <section id="dashboardSection" class="hidden">
-      <div class="card">
-        <div class="kicker">Live Content Manager</div>
-        <h1 class="title">Edit Mortx Web Studio</h1>
-        <p class="sub">Signed in as <strong id="signedInEmail"></strong>. Changes save straight to Cloud Firestore and update the public site immediately.</p>
+      <div style="margin-bottom: 1.5rem;">
+        <span class="kicker">Cloud Firestore • studio_content/mortx-webstudio</span>
+        <h1 class="h1">Portfolio Content Editor</h1>
+        <p class="sub">Changes published here save directly to Firestore and update your live showcase page.</p>
       </div>
 
-      <form id="studioForm">
+      <form id="studioForm" class="stack" novalidate>
+        <!-- Brand & Hero -->
         <div class="card">
-          <div class="kicker">01 • Brand &amp; Hero</div>
-          <h2 class="slot-editor-title">Header &amp; Hero Section</h2>
-
+          <h2 class="section-card-title">01 • Brand &amp; Hero</h2>
           <div class="field-grid two-col">
             <div class="field">
               <label for="brandName">Brand Name</label>
@@ -431,32 +433,29 @@
             </div>
           </div>
 
-          <div class="field-grid two-col">
+          <div class="field-grid" style="margin-top: 1rem;">
             <div class="field">
               <label for="heroKicker">Hero Kicker</label>
               <input id="heroKicker" type="text" />
             </div>
             <div class="field">
               <label for="heroTitle">Hero Headline</label>
-              <input id="heroTitle" type="text" required />
+              <input id="heroTitle" type="text" />
             </div>
-          </div>
-
-          <div class="field-grid">
             <div class="field">
               <label for="heroCopy">Hero Description</label>
               <textarea id="heroCopy"></textarea>
             </div>
           </div>
 
-          <div class="field-grid two-col">
+          <div class="field-grid two-col" style="margin-top: 1rem;">
             <div class="field">
               <label for="primaryCtaLabel">Primary Button Text</label>
               <input id="primaryCtaLabel" type="text" />
             </div>
             <div class="field">
               <label for="primaryCtaHref">Primary Button Link</label>
-              <input id="primaryCtaHref" type="text" placeholder="#showcase" />
+              <input id="primaryCtaHref" type="text" />
             </div>
             <div class="field">
               <label for="secondaryCtaLabel">Secondary Button Text</label>
@@ -464,21 +463,19 @@
             </div>
             <div class="field">
               <label for="secondaryCtaHref">Secondary Button Link</label>
-              <input id="secondaryCtaHref" type="text" placeholder="#about" />
+              <input id="secondaryCtaHref" type="text" />
             </div>
           </div>
         </div>
 
+        <!-- Showcase Grid -->
         <div class="card">
-          <div class="slot-editor-head">
-            <div>
-              <div class="kicker">02 • Showcase Grid</div>
-              <h2 class="slot-editor-title">Projects &amp; Demo Slots</h2>
-            </div>
-            <button id="addSlotBtn" type="button" class="btn btn-accent">+ Add Slot</button>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.65rem; border-bottom: 1px solid var(--line);">
+            <h2 class="section-card-title" style="margin: 0; padding: 0; border: 0;">02 • Showcase Grid</h2>
+            <button id="addSlotBtn" type="button" class="btn btn-ghost">+ Add Slot</button>
           </div>
 
-          <div class="field-grid two-col">
+          <div class="field-grid two-col" style="margin-bottom: 1.15rem;">
             <div class="field">
               <label for="sectionLabel">Section Label</label>
               <input id="sectionLabel" type="text" />
@@ -489,67 +486,53 @@
             </div>
           </div>
 
-          <div id="slotsContainer"></div>
+          <div id="slotsContainer" class="slots-list"></div>
         </div>
-
+                <!-- About & Pillars -->
         <div class="card">
-          <div class="kicker">03 • About &amp; Highlights</div>
-          <h2 class="slot-editor-title">Studio Overview &amp; Three Pillars</h2>
-
-          <div class="field-grid two-col">
+          <h2 class="section-card-title">03 • About &amp; Highlights</h2>
+          <div class="field-grid">
             <div class="field">
               <label for="aboutLabel">About Label</label>
               <input id="aboutLabel" type="text" />
             </div>
             <div class="field">
               <label for="aboutLead">About Lead Statement</label>
-              <input id="aboutLead" type="text" />
+              <textarea id="aboutLead"></textarea>
             </div>
           </div>
 
-          <div class="field-grid three-col">
-            <div class="slot-editor">
-              <div class="slot-editor-title" style="margin-bottom: 0.5rem;">Pillar 01</div>
-              <div class="field">
-                <label for="pillar1Title">Title</label>
-                <input id="pillar1Title" type="text" />
-              </div>
-              <div class="field" style="margin-top: 0.65rem;">
-                <label for="pillar1Text">Text</label>
-                <textarea id="pillar1Text"></textarea>
-              </div>
+          <div class="field-grid two-col" style="margin-top: 1rem;">
+            <div class="field">
+              <label for="pillar1Title">Pillar 01 Title</label>
+              <input id="pillar1Title" type="text" />
             </div>
-
-            <div class="slot-editor">
-              <div class="slot-editor-title" style="margin-bottom: 0.5rem;">Pillar 02</div>
-              <div class="field">
-                <label for="pillar2Title">Title</label>
-                <input id="pillar2Title" type="text" />
-              </div>
-              <div class="field" style="margin-top: 0.65rem;">
-                <label for="pillar2Text">Text</label>
-                <textarea id="pillar2Text"></textarea>
-              </div>
+            <div class="field">
+              <label for="pillar1Text">Pillar 01 Text</label>
+              <input id="pillar1Text" type="text" />
             </div>
-
-            <div class="slot-editor">
-              <div class="slot-editor-title" style="margin-bottom: 0.5rem;">Pillar 03</div>
-              <div class="field">
-                <label for="pillar3Title">Title</label>
-                <input id="pillar3Title" type="text" />
-              </div>
-              <div class="field" style="margin-top: 0.65rem;">
-                <label for="pillar3Text">Text</label>
-                <textarea id="pillar3Text"></textarea>
-              </div>
+            <div class="field">
+              <label for="pillar2Title">Pillar 02 Title</label>
+              <input id="pillar2Title" type="text" />
+            </div>
+            <div class="field">
+              <label for="pillar2Text">Pillar 02 Text</label>
+              <input id="pillar2Text" type="text" />
+            </div>
+            <div class="field">
+              <label for="pillar3Title">Pillar 03 Title</label>
+              <input id="pillar3Title" type="text" />
+            </div>
+            <div class="field">
+              <label for="pillar3Text">Pillar 03 Text</label>
+              <input id="pillar3Text" type="text" />
             </div>
           </div>
         </div>
 
+        <!-- Footer -->
         <div class="card">
-          <div class="kicker">04 • Footer</div>
-          <h2 class="slot-editor-title">Footer Details</h2>
-
+          <h2 class="section-card-title">04 • Footer</h2>
           <div class="field-grid two-col">
             <div class="field">
               <label for="footerBrand">Footer Brand Name</label>
@@ -562,57 +545,14 @@
           </div>
         </div>
 
-        <div class="sticky-bar">
-          <span id="saveStatus" class="status-msg">Ready to save</span>
+        <div class="save-bar">
+          <span id="saveStatus" class="status-msg">Ready</span>
           <button type="submit" class="btn btn-accent">Publish to Live Site</button>
         </div>
       </form>
     </section>
   </main>
-
-  <script>
-    (function () {
-      const loginForm = document.getElementById('loginForm');
-      const loginError = document.getElementById('loginError');
-      if (loginForm) {
-        loginForm.addEventListener('submit', function (e) {
-          e.preventDefault();
-          if (!window.__mortxAuthReady && loginError) {
-            loginError.textContent = 'Authentication module is still loading—please wait a moment and try again.';
-          }
-        });
-      }
-
-      const aura = document.getElementById('cursorAura');
-      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!finePointer || reducedMotion || !aura) return;
-
-      let mouseX = window.innerWidth / 2;
-      let mouseY = window.innerHeight / 2;
-      let curX = mouseX;
-      let curY = mouseY;
-      let rafId = null;
-
-      window.addEventListener('pointermove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        if (!rafId) rafId = requestAnimationFrame(tick);
-      }, { passive: true });
-
-      function tick() {
-        curX += (mouseX - curX) * 0.14;
-        curY += (mouseY - curY) * 0.14;
-        aura.style.transform = `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%)`;
-        if (Math.abs(mouseX - curX) > 0.5 || Math.abs(mouseY - curY) > 0.5) {
-          rafId = requestAnimationFrame(tick);
-        } else {
-          rafId = null;
-        }
-      }
-    })();
-            </script>
-        <script type="module">
+    <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getAuth,
@@ -714,13 +654,64 @@
     const addSlotBtn = document.getElementById("addSlotBtn");
     const saveStatus = document.getElementById("saveStatus");
 
-    const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const MAX_RAW_MB = 10;
+    const MAX_WIDTH = 800;
+    const MAX_DATA_URL_CHARS = 240000; // Keeps Firestore doc well under the 1 MiB limit
+
+    const esc = (v) => String(v ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
 
     const refreshSlotIndices = () => {
       [...slotsContainer.querySelectorAll(".slot-editor")].forEach((el, i) => {
         el.querySelector(".slot-num-label").textContent = `Slot ${String(i + 1).padStart(2, "0")}`;
       });
     };
+
+    function readImageElement(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error("Could not decode image."));
+          img.src = String(reader.result || "");
+        };
+        reader.onerror = () => reject(new Error("Could not read selected file."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function compressGalleryImage(file) {
+      const img = await readImageElement(file);
+      const scale = img.width > MAX_WIDTH ? MAX_WIDTH / img.width : 1;
+      const targetW = Math.max(1, Math.round(img.width * scale));
+      const targetH = Math.max(1, Math.round(img.height * scale));
+
+      const canvas = document.createElement("canvas");
+      canvas.width = targetW;
+      canvas.height = targetH;
+
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Canvas context unavailable.");
+      ctx.drawImage(img, 0, 0, targetW, targetH);
+
+      let quality = 0.72;
+      let dataUrl = canvas.toDataURL("image/jpeg", quality);
+
+      while (dataUrl.length > MAX_DATA_URL_CHARS && quality > 0.35) {
+        quality = Number((quality - 0.1).toFixed(2));
+        dataUrl = canvas.toDataURL("image/jpeg", quality);
+      }
+
+      if (dataUrl.length > MAX_DATA_URL_CHARS) {
+        throw new Error("Photo is still too detailed after compression; choose a simpler or smaller image.");
+      }
+
+      return dataUrl;
+    }
 
     const createSlotEditor = (slot = {}, index = 0) => {
       const box = document.createElement("div");
@@ -736,15 +727,71 @@
         </div>
         <div class="field-grid"><div class="field"><label>Description</label><textarea class="slot-desc">${esc(slot.desc || "")}</textarea></div></div>
         <div class="field-grid two-col">
-          <div class="field"><label>Image URL</label><input type="url" class="slot-image" value="${esc(slot.image || "")}" /></div>
+          <div class="field">
+            <label>Image URL or Gallery Photo</label>
+            <input type="text" class="slot-image" value="${esc(slot.image || "")}" />
+            <div class="upload-row">
+              <button type="button" class="btn btn-ghost pick-gallery-btn">Pick from Gallery</button>
+              <input type="file" class="file-input-hidden gallery-file-input" accept="image/*" />
+              <span class="upload-note">Paste a link or pick a photo (auto-compressed)</span>
+            </div>
+          </div>
           <div class="field"><label>Link URL (optional)</label><input type="text" class="slot-url" value="${esc(slot.url || "")}" /></div>
         </div>
         <div class="field-grid"><div class="field"><label>Image Alt Text</label><input type="text" class="slot-alt" value="${esc(slot.alt || "")}" /></div></div>
       `;
-      box.querySelector(".remove-slot-btn").addEventListener("click", () => {
+
+      const removeBtn = box.querySelector(".remove-slot-btn");
+      const pickBtn = box.querySelector(".pick-gallery-btn");
+      const fileInput = box.querySelector(".gallery-file-input");
+      const imageInput = box.querySelector(".slot-image");
+      const altInput = box.querySelector(".slot-alt");
+      const uploadNote = box.querySelector(".upload-note");
+
+      removeBtn.addEventListener("click", () => {
         box.remove();
         refreshSlotIndices();
       });
+
+      pickBtn.addEventListener("click", () => {
+        fileInput.click();
+      });
+
+      fileInput.addEventListener("change", async () => {
+        const file = fileInput.files && fileInput.files[0];
+        fileInput.value = "";
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+          uploadNote.textContent = "Please choose a valid image file.";
+          return;
+        }
+
+        if (file.size > MAX_RAW_MB * 1024 * 1024) {
+          uploadNote.textContent = `File exceeds ${MAX_RAW_MB}MB limit.`;
+          return;
+        }
+
+        pickBtn.disabled = true;
+        pickBtn.textContent = "Compressing...";
+        uploadNote.textContent = `Optimizing "${file.name}" for Firestore...`;
+
+        try {
+          const compressedUrl = await compressGalleryImage(file);
+          imageInput.value = compressedUrl;
+          if (!altInput.value.trim()) {
+            altInput.value = file.name.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " ");
+          }
+          const approxKb = Math.round((compressedUrl.length * 3) / 4 / 1024);
+          uploadNote.textContent = `Ready (~${approxKb} KB). Tap "Publish to Live Site" to save.`;
+        } catch (err) {
+          uploadNote.textContent = err.message || "Could not process image.";
+        } finally {
+          pickBtn.disabled = false;
+          pickBtn.textContent = "Pick from Gallery";
+        }
+      });
+
       slotsContainer.appendChild(box);
     };
 
@@ -841,6 +888,14 @@
         slots,
         updatedAt: new Date().toISOString()
       };
+
+      const serializedBytes = new TextEncoder().encode(JSON.stringify(payload)).length;
+      if (serializedBytes > 950000) {
+        saveStatus.textContent = "Publish blocked: total content size is near Firestore's 1 MiB limit. Use fewer or shorter gallery images.";
+        saveStatus.className = "status-msg status-warn";
+        return;
+      }
+
       try {
         await setDoc(DOC_REF, payload, { merge: true });
         saveStatus.textContent = "Published! Live site updated.";
