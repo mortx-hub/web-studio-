@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Mortx Web Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --timber-light: #f3e5c8;
+      --timber-mid: #dfbe8a;
+      --timber-beam: #c79a5b;
+      --timber-edge: #9d6f37;
+      --timber-dark: #4a3219;
+      --ink: #24190e;
+      --muted: #66513a;
+      --surface: #fffaf0;
+      --line: #d8bc8e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Onest", system-ui, -apple-system, sans-serif;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(199, 154, 91, 0.08) 0px,
+          rgba(199, 154, 91, 0.08) 44px,
+          rgba(157, 111, 55, 0.05) 44px,
+          rgba(157, 111, 55, 0.05) 48px
+        ),
+        linear-gradient(180deg, #faf2e2 0%, var(--timber-light) 100%);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 20px 16px 56px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .timber-header {
+      position: relative;
+      background: linear-gradient(180deg, #f8edd6 0%, var(--timber-mid) 100%);
+      border: 2px solid var(--timber-edge);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 6px 0 var(--timber-edge), 0 12px 24px rgba(74, 50, 25, 0.12);
+    }
+
+    .timber-header::after {
+      content: "";
+      position: absolute;
+      right: -12px;
+      top: 14px;
+      width: 24px;
+      height: 12px;
+      background: linear-gradient(90deg, var(--timber-beam), var(--timber-edge));
+      border: 1.5px solid var(--timber-dark);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 1.12rem;
+    }
+
+    .brand-plank {
+      width: 18px;
+      height: 26px;
+      background: repeating-linear-gradient(
+        180deg,
+        #e6c38c 0px,
+        #e6c38c 5px,
+        #be8e4f 5px,
+        #be8e4f 7px
+      );
+      border: 1.5px solid var(--timber-dark);
+      border-radius: 4px;
+    }
+
+    .top-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .top-nav a {
+      text-decoration: none;
+      color: var(--timber-dark);
+      background: var(--surface);
+      border: 1.5px solid var(--timber-edge);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .panel {
+      position: relative;
+      margin-top: 24px;
+      background: var(--surface);
+      border: 2px solid var(--timber-edge);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 5px 0 var(--timber-edge);
+    }
+
+    .panel h1,
+    .panel h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .panel-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--timber-dark);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: #fffdf8;
+      border: 1.5px solid var(--timber-edge);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+
+    .field textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+      .btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-radius: 9px;
+      padding: 9px 15px;
+      cursor: pointer;
+      border: 1.5px solid var(--timber-dark);
+    }
+
+    .btn-primary {
+      background: var(--timber-dark);
+      color: #fff9ee;
+      box-shadow: 0 3px 0 var(--timber-edge);
+    }
+
+    .btn-ghost {
+      background: var(--timber-light);
+      color: var(--timber-dark);
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #dc2626;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+    }
+
+    .slot-editor {
+      background: #fffdf8;
+      border: 1.5px solid var(--timber-edge);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .slot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .status-msg {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--timber-dark);
+    }
+
+    .error-msg {
+      color: #b91c1c;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="timber-header">
+      <a class="brand" href="../index.html">
+        <span class="brand-plank" aria-hidden="true"></span>
+        <span>Mortx Web Studio • Admin</span>
+      </a>
+      <nav class="top-nav" aria-label="Site links">
+        <a href="../index.html">Home</a>
+        <a href="../order.html">Order</a>
+        <a href="../description.html">How It Works</a>
+        <a href="../about.html">About</a>
+      </nav>
+    </header>
+
+    <section class="panel" id="loginSection">
+      <h1>Admin Sign In</h1>
+      <p class="panel-sub">Log in with your Firebase account to edit live site content in <code>studio_content/mortx-webstudio</code>.</p>
+      <form id="loginForm">
+        <div class="field-grid">
+          <div class="field">
+            <label for="adminEmail">Email</label>
+            <input id="adminEmail" type="email" required autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="adminPassword">Password</label>
+            <input id="adminPassword" type="password" required autocomplete="current-password" />
+          </div>
+        </div>
+        <button class="btn btn-primary" id="loginBtn" type="submit">Sign In</button>
+        <p class="error-msg" id="loginError"></p>
+      </form>
+    </section>
+
+    <section class="hidden" id="editorSection">
+      <div class="panel">
+        <div class="toolbar" style="margin-top: 0;">
+          <div>
+            <h2>Home &amp; Studio Content</h2>
+            <p class="panel-sub" style="margin-bottom: 0;">Signed in as <strong id="signedInEmail"></strong></p>
+          </div>
+          <button class="btn btn-ghost" id="logoutBtn" type="button">Sign Out</button>
+        </div>
+
+        <form id="contentForm" style="margin-top: 16px;">
+          <div class="field-grid">
+            <div class="field">
+              <label for="brandName">Brand Name</label>
+              <input id="brandName" type="text" />
+            </div>
+            <div class="field">
+              <label for="heroDesc">Home Tagline / Description</label>
+              <input id="heroDesc" type="text" />
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="infoHeading">Studio Info Heading</label>
+              <input id="infoHeading" type="text" />
+            </div>
+            <div class="field">
+              <label for="basePrice">Order Base Price ($)</label>
+              <input id="basePrice" type="number" min="1" step="1" />
+            </div>
+            <div class="field">
+              <label for="whatsapp">WhatsApp Number</label>
+              <input id="whatsapp" type="text" />
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 12px;">
+            <label for="infoPara1">Studio Overview Paragraph 1</label>
+            <textarea id="infoPara1"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="infoPara2">Studio Overview Paragraph 2</label>
+            <textarea id="infoPara2"></textarea>
+          </div>
+
+          <div style="margin-top: 22px;">
+            <div class="toolbar" style="margin-top: 0; margin-bottom: 12px;">
+              <h2 style="margin-bottom: 0;">Projects We Made (Slots)</h2>
+              <button class="btn btn-ghost" id="addProjectBtn" type="button">+ Add Project Slot</button>
+            </div>
+            <div id="projectsEditorList"></div>
+          </div>
+
+          <div class="toolbar">
+            <button class="btn btn-primary" id="saveBtn" type="submit">Publish to Live Site</button>
+            <span class="status-msg" id="saveStatus"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+      setPersistence,
+      browserLocalPersistence
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBs1y10xce6o7zOwlVGe2GIAQbfhOUpEAI",
+      authDomain: "mortx-webstudio.firebaseapp.com",
+      projectId: "mortx-webstudio",
+      storageBucket: "mortx-webstudio.firebasestorage.app",
+      messagingSenderId: "1008069691087",
+      appId: "1:1008069691087:web:5bfd44667bf4d9916359ba",
+      measurementId: "G-78YGE7CVVX"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const docRef = doc(db, "studio_content", "mortx-webstudio");
+
+    const loginSection = document.getElementById("loginSection");
+    const editorSection = document.getElementById("editorSection");
+    const loginForm = document.getElementById("loginForm");
+    const loginError = document.getElementById("loginError");
+    const signedInEmail = document.getElementById("signedInEmail");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const contentForm = document.getElementById("contentForm");
+    const projectsEditorList = document.getElementById("projectsEditorList");
+    const addProjectBtn = document.getElementById("addProjectBtn");
+    const saveStatus = document.getElementById("saveStatus");
+
+    const esc = (v) => String(v ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+    function addProjectRow(proj = {}) {
+      const card = document.createElement("div");
+      card.className = "slot-editor";
+      card.innerHTML = `
+        <div class="slot-head">
+          <span>Project Slot</span>
+          <button type="button" class="btn btn-danger remove-btn">Remove</button>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label>Title</label>
+            <input type="text" class="p-title" value="${esc(proj.title || "")}" />
+          </div>
+          <div class="field">
+            <label>Website URL</label>
+            <input type="text" class="p-url" value="${esc(proj.url || "")}" placeholder="https://..." />
+          </div>
+          <div class="field">
+            <label>Image URL (optional)</label>
+            <input type="text" class="p-image" value="${esc(proj.image || "")}" placeholder="https://..." />
+          </div>
+        </div>
+        <div class="field">
+          <label>Description</label>
+          <textarea class="p-desc">${esc(proj.description || "")}</textarea>
+        </div>
+      `;
+      card.querySelector(".remove-btn").addEventListener("click", () => card.remove());
+      projectsEditorList.appendChild(card);
+    }
+
+    async function loadContent() {
+      saveStatus.textContent = "Loading Firestore document...";
+      try {
+        const snap = await getDoc(docRef);
+        const data = snap.exists() ? snap.data() : {};
+        const home = data.home || data;
+        const order = data.order || data;
+        const about = data.about || data;
+
+        document.getElementById("brandName").value = home.brandName || data.brandName || "Mortx Web studio";
+        document.getElementById("heroDesc").value = home.heroDesc || "build your website with us and join the live internet";
+        document.getElementById("infoHeading").value = home.infoHeading || "What Mortx Web Studio Is & How It Helps You";
+        document.getElementById("infoPara1").value = home.infoPara1 || "";
+        document.getElementById("infoPara2").value = home.infoPara2 || "";
+        document.getElementById("basePrice").value = typeof order.basePrice === "number" ? order.basePrice : 50;
+        document.getElementById("whatsapp").value = order.whatsapp || about.whatsapp || "03313544552";
+
+        projectsEditorList.innerHTML = "";
+        const list = Array.isArray(home.projects) ? home.projects : (Array.isArray(data.projects) ? data.projects : []);
+        list.forEach((item) => addProjectRow(item));
+        saveStatus.textContent = "Ready";
+      } catch (err) {
+        saveStatus.textContent = "Load note: " + err.message;
+      }
+    }
+
+    addProjectBtn.addEventListener("click", () => addProjectRow({}));
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginError.textContent = "";
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+      try {
+        await setPersistence(auth, browserLocalPersistence);
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch (err) {
+        loginError.textContent = err.message || "Sign-in failed.";
+      }
+    });
+
+    logoutBtn.addEventListener("click", () => signOut(auth));
+
+    contentForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      saveStatus.textContent = "Saving to Firestore...";
+      const brandName = document.getElementById("brandName").value.trim() || "Mortx Web studio";
+      const heroDesc = document.getElementById("heroDesc").value.trim();
+      const infoHeading = document.getElementById("infoHeading").value.trim();
+      const infoPara1 = document.getElementById("infoPara1").value.trim();
+      const infoPara2 = document.getElementById("infoPara2").value.trim();
+      const basePrice = Math.max(1, Number(document.getElementById("basePrice").value) || 50);
+      const whatsapp = document.getElementById("whatsapp").value.trim() || "03313544552";
+
+      const projects = [...projectsEditorList.querySelectorAll(".slot-editor")].map((row, idx) => ({
+        title: row.querySelector(".p-title").value.trim() || `Project ${idx + 1}`,
+        url: row.querySelector(".p-url").value.trim(),
+        image: row.querySelector(".p-image").value.trim(),
+        description: row.querySelector(".p-desc").value.trim()
+      }));
+
+      try {
+        await setDoc(docRef, {
+          brandName,
+          home: {
+            brandName,
+            heroDesc,
+            infoHeading,
+            infoPara1,
+            infoPara2,
+            projects
+          },
+          order: {
+            brandName,
+            basePrice,
+            whatsapp
+          },
+          about: {
+            brandName,
+            whatsapp
+          },
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+        saveStatus.textContent = "Saved! Changes are live.";
+      } catch (err) {
+        saveStatus.textContent = "Save failed: " + err.message;
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        loginSection.classList.add("hidden");
+        editorSection.classList.remove("hidden");
+        signedInEmail.textContent = user.email;
+        await loadContent();
+      } else {
+        editorSection.classList.add("hidden");
+        loginSection.classList.remove("hidden");
+      }
+    });
+  </script>
+</body>
+</html>
