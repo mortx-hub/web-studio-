@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How It Works — Mortx Web Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --timber-light: #f3e5c8;
+      --timber-mid: #dfbe8a;
+      --timber-beam: #c79a5b;
+      --timber-edge: #9d6f37;
+      --timber-dark: #4a3219;
+      --ink: #24190e;
+      --muted: #66513a;
+      --surface: #fffaf0;
+      --line: #d8bc8e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Onest", system-ui, -apple-system, sans-serif;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(199, 154, 91, 0.08) 0px,
+          rgba(199, 154, 91, 0.08) 44px,
+          rgba(157, 111, 55, 0.05) 44px,
+          rgba(157, 111, 55, 0.05) 48px
+        ),
+        linear-gradient(180deg, #faf2e2 0%, var(--timber-light) 100%);
+      color: var(--ink);
+      line-height: 1.65;
+      padding: 20px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .timber-header {
+      position: relative;
+      background: linear-gradient(180deg, #f8edd6 0%, var(--timber-mid) 100%);
+      border: 2px solid var(--timber-edge);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 6px 0 var(--timber-edge), 0 12px 24px rgba(74, 50, 25, 0.12);
+    }
+
+    .timber-header::after {
+      content: "";
+      position: absolute;
+      right: -12px;
+      top: 14px;
+      width: 24px;
+      height: 12px;
+      background: linear-gradient(90deg, var(--timber-beam), var(--timber-edge));
+      border: 1.5px solid var(--timber-dark);
+      border-radius: 0 6px 6px 0;
+      box-shadow: 2px 3px 0 rgba(74, 50, 25, 0.25);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-plank {
+      width: 18px;
+      height: 26px;
+      background: repeating-linear-gradient(
+        180deg,
+        #e6c38c 0px,
+        #e6c38c 5px,
+        #be8e4f 5px,
+        #be8e4f 7px
+      );
+      border: 1.5px solid var(--timber-dark);
+      border-radius: 4px;
+      box-shadow: 2px 2px 0 var(--timber-edge);
+    }
+
+    .top-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .top-nav a {
+      text-decoration: none;
+      color: var(--timber-dark);
+      background: var(--surface);
+      border: 1.5px solid var(--timber-edge);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 2px 0 var(--timber-edge);
+    }
+
+    .top-nav a.active {
+      background: var(--timber-dark);
+      color: #fff8eb;
+      border-color: var(--timber-dark);
+    }
+
+    .desc-hero {
+      position: relative;
+      margin-top: 26px;
+      background: var(--surface);
+      border: 2px solid var(--timber-edge);
+      border-radius: 16px;
+      padding: 26px 22px;
+      box-shadow: 0 6px 0 var(--timber-edge);
+    }
+
+    .desc-hero::before {
+      content: "";
+      position: absolute;
+      left: -14px;
+      bottom: 20px;
+      width: 28px;
+      height: 13px;
+      background: linear-gradient(180deg, #e7c590, var(--timber-beam));
+      border: 1.5px solid var(--timber-dark);
+      border-radius: 6px 0 0 6px;
+    }
+
+    .desc-hero h1 {
+      font-size: clamp(1.85rem, 4.5vw, 2.55rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+
+    .desc-hero p.lead {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 66ch;
+    }
+        .part-card {
+      position: relative;
+      margin-top: 22px;
+      background: var(--surface);
+      border: 2px solid var(--timber-edge);
+      border-radius: 16px;
+      padding: 24px 22px;
+      box-shadow: 0 5px 0 var(--timber-edge);
+    }
+
+    .part-card:nth-of-type(even)::after {
+      content: "";
+      position: absolute;
+      right: -10px;
+      top: 24px;
+      width: 20px;
+      height: 11px;
+      background: var(--timber-beam);
+      border: 1.5px solid var(--timber-dark);
+      border-radius: 0 5px 5px 0;
+    }
+
+    .part-badge {
+      display: inline-block;
+      background: var(--timber-light);
+      color: var(--timber-dark);
+      border: 1px solid var(--timber-beam);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .part-card h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.015em;
+    }
+
+    .part-card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 12px;
+    }
+
+    .part-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .page-nav-line {
+      margin-top: 32px;
+      padding: 16px 18px;
+      background: linear-gradient(90deg, var(--timber-mid) 0%, #f5e7ca 100%);
+      border: 2px solid var(--timber-edge);
+      border-radius: 12px;
+      box-shadow: 0 4px 0 var(--timber-edge);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .page-nav-label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--timber-dark);
+    }
+
+    .page-nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .page-nav-links a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1.5px solid var(--timber-edge);
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="timber-header">
+      <a class="brand" href="index.html">
+        <span class="brand-plank" aria-hidden="true"></span>
+        <span id="brandName">Mortx Web Studio</span>
+      </a>
+      <nav class="top-nav" aria-label="Primary pages">
+        <a href="index.html">Home</a>
+        <a href="order.html">Order Yours</a>
+        <a class="active" href="description.html">How It Works</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <section class="desc-hero">
+      <h1 id="descTitle">How It Works &amp; What You Get</h1>
+      <p class="lead" id="descLead">
+        A clear breakdown of how your website is set up, how you update your own content through the admin panel, and how hosting and domains work with no monthly fees unless you choose a personal custom domain.
+      </p>
+    </section>
+
+    <article class="part-card">
+      <span class="part-badge">Part 01 • Your Website</span>
+      <h2 id="part1Title">You Get Your Own Dedicated Website</h2>
+      <p id="part1BodyA">
+        When you build with Mortx Web Studio, you get your own dedicated website built around what you want—whether that is a showcase, portfolio, landing page, or custom layout with optional backend features.
+      </p>
+      <p id="part1BodyB">
+        Your site is structured to stay fast, responsive across phones and desktops, and easy for visitors to browse and reach out from.
+      </p>
+    </article>
+
+    <article class="part-card">
+      <span class="part-badge">Part 02 • Admin &amp; Self-Editing</span>
+      <h2 id="part2Title">You Can Log In to the Admin Panel and Edit Content Yourself</h2>
+      <p id="part2BodyA">
+        Your website includes an admin panel where you can log in with your account credentials and update editable text, project slots, descriptions, and settings without editing raw code files by hand.
+      </p>
+      <p id="part2BodyB">
+        When you save your changes in the admin panel, updates sync directly so you stay in control of your site's everyday content whenever you want to refresh something.
+      </p>
+    </article>
+
+    <article class="part-card">
+      <span class="part-badge">Part 03 • Hosting &amp; Domains</span>
+      <h2 id="part3Title">No Monthly Hosting or Domain Charges Unless You Choose a Personal Domain</h2>
+      <p id="part3BodyA">
+        Your website runs on free hosting and database tiers with no recurring monthly hosting or domain fees required just to stay online.
+      </p>
+      <p id="part3BodyB">
+        The only time you pay for a domain is if you specifically choose to buy and connect a personal custom domain name (such as your own `.com`)—otherwise you don't have to pay monthly hosting or domain bills.
+      </p>
+    </article>
+
+    <div class="page-nav-line" role="navigation" aria-label="Navigate to studio pages">
+      <span class="page-nav-label">Next steps in Mortx Web Studio:</span>
+      <div class="page-nav-links">
+        <a href="index.html">Home</a>
+        <a href="order.html">Order Yours</a>
+        <a href="about.html">About &amp; Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBs1y10xce6o7zOwlVGe2GIAQbfhOUpEAI",
+      authDomain: "mortx-webstudio.firebaseapp.com",
+      projectId: "mortx-webstudio",
+      storageBucket: "mortx-webstudio.firebasestorage.app",
+      messagingSenderId: "1008069691087",
+      appId: "1:1008069691087:web:5bfd44667bf4d9916359ba",
+      measurementId: "G-78YGE7CVVX"
+    };
+
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el && typeof val === "string" && val.trim() !== "") {
+        el.textContent = val;
+      }
+    };
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const snap = await getDoc(doc(db, "studio_content", "mortx-webstudio"));
+      if (snap.exists()) {
+        const d = snap.data();
+        const desc = d.description || d;
+        setText("brandName", desc.brandName);
+        setText("descTitle", desc.descTitle);
+        setText("descLead", desc.descLead);
+        setText("part1Title", desc.part1Title);
+        setText("part1BodyA", desc.part1BodyA);
+        setText("part1BodyB", desc.part1BodyB);
+        setText("part2Title", desc.part2Title);
+        setText("part2BodyA", desc.part2BodyA);
+        setText("part2BodyB", desc.part2BodyB);
+        setText("part3Title", desc.part3Title);
+        setText("part3BodyA", desc.part3BodyA);
+        setText("part3BodyB", desc.part3BodyB);
+      }
+    } catch (err) {
+      console.warn("Firestore read skipped on Description page:", err);
+    }
+  </script>
+</body>
+</html>
