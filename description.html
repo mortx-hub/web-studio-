@@ -41,11 +41,15 @@
       overflow-x: hidden;
     }
 
-    /* ================= HERO & SUNLIT STUDIO SCENE ================= */
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
     .hero-stage {
       position: relative;
       width: 100%;
-      min-height: 760px;
+      min-height: 680px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -93,7 +97,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 29%;
+      height: 28%;
       z-index: 2;
       background:
         linear-gradient(180deg, rgba(22, 16, 11, 0.55) 0%, rgba(36, 26, 18, 0.15) 28%, rgba(16, 11, 8, 0.72) 100%),
@@ -125,7 +129,6 @@
       display: none;
     }
 
-    /* ================= FLOATING GLASS NAVBAR ================= */
     .floating-nav {
       position: relative;
       z-index: 10;
@@ -149,7 +152,6 @@
       align-items: center;
       gap: 10px;
       color: #ffffff;
-      text-decoration: none;
       font-weight: 500;
       font-size: 14px;
       letter-spacing: -0.02em;
@@ -164,15 +166,13 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 24px;
     }
 
     .nav-links a {
       color: rgba(255, 255, 255, 0.84);
-      text-decoration: none;
       font-size: 13px;
       font-weight: 400;
-      letter-spacing: -0.01em;
       transition: color 0.2s ease;
     }
 
@@ -188,41 +188,33 @@
       padding: 10px 18px;
       background: #ffffff;
       color: var(--ink-dark);
-      text-decoration: none;
       font-size: 13px;
       font-weight: 500;
       border-radius: 9px;
-      transition: transform 0.2s ease, background 0.2s ease;
       white-space: nowrap;
     }
 
-    .nav-cta:hover {
-      background: #f2efe9;
-      transform: translateY(-1px);
-    }
-
-    /* ================= HERO COPY & COMPUTER WORKSTATION ================= */
     .hero-copy-wrap {
       position: relative;
       z-index: 8;
       text-align: center;
-      max-width: 700px;
-      margin-top: 34px;
+      max-width: 680px;
+      margin-top: 28px;
       padding: 0 12px;
     }
 
     .hero-title {
-      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      font-size: clamp(2.35rem, 5vw, 4.05rem);
       font-weight: 400;
       line-height: 1.07;
       letter-spacing: -0.035em;
       color: #ffffff;
-      text-shadow: 0 4px 28px rgba(24, 18, 12, 0.24);
+      text-shadow: 0 2px 24px rgba(15, 11, 7, 0.22);
     }
 
     .hero-subtitle {
-      margin: 16px auto 22px;
-      max-width: 540px;
+      margin: 14px auto 0;
+      max-width: 550px;
       font-size: 14.5px;
       line-height: 1.6;
       font-weight: 300;
@@ -234,7 +226,7 @@
       z-index: 7;
       width: 100%;
       max-width: 540px;
-      margin: 10px auto 6px;
+      margin: 16px auto 6px;
       display: flex;
       justify-content: center;
       align-items: flex-end;
@@ -242,9 +234,9 @@
 
     .workstation-svg {
       width: 100%;
-      max-width: 470px;
+      max-width: 460px;
       height: auto;
-      filter: drop-shadow(0 24px 30px rgba(14, 10, 6, 0.58));
+      filter: drop-shadow(0 26px 32px rgba(14, 10, 6, 0.56));
     }
 
     .hero-metrics {
@@ -266,7 +258,7 @@
     }
 
     .metric-value {
-      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-size: clamp(1.7rem, 2.8vw, 2.25rem);
       font-weight: 400;
       letter-spacing: -0.03em;
       color: #ffffff;
@@ -278,26 +270,14 @@
       padding-top: 8px;
       border-top: 1px solid rgba(255, 255, 255, 0.28);
       font-size: 12px;
-      font-weight: 400;
       color: rgba(255, 255, 255, 0.85);
       min-width: 130px;
     }
 
-    /* ================= EDITORIAL GUIDE SECTIONS ================= */
     .editorial-container {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 84px 40px 96px;
-    }
-
-    .editorial-section {
-      border-top: 1px solid var(--border-subtle);
-      padding-top: 44px;
-      margin-bottom: 84px;
-    }
-
-    .editorial-section:last-child {
-      margin-bottom: 0;
+      padding: 84px 40px 92px;
     }
 
     .editorial-top-row {
@@ -305,6 +285,9 @@
       grid-template-columns: 240px 1fr 290px;
       gap: 32px;
       align-items: start;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 40px;
+      margin-bottom: 44px;
     }
 
     .section-index-wrap {
@@ -329,12 +312,12 @@
     }
 
     .editorial-headline {
-      font-size: clamp(2.05rem, 3.6vw, 3.2rem);
+      font-size: clamp(2rem, 3.4vw, 3rem);
       font-weight: 400;
       line-height: 1.08;
       letter-spacing: -0.035em;
       color: var(--ink-dark);
-      max-width: 500px;
+      max-width: 480px;
     }
 
     .editorial-side-note {
@@ -344,78 +327,93 @@
       padding-top: 6px;
     }
 
-    .editorial-bottom-cols {
+    .guide-grid {
       display: grid;
-      grid-template-columns: 240px 1fr 1fr;
-      gap: 32px;
-      margin-top: 52px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
     }
 
-    .editorial-body-col p {
-      font-size: 13.5px;
-      line-height: 1.68;
+    .guide-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      border: 1px solid rgba(24, 23, 21, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .guide-step {
+      font-size: 11.5px;
+      font-weight: 500;
       color: var(--ink-muted);
-      max-width: 360px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .guide-card h2 {
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--ink-dark);
+      margin-top: 6px;
+    }
+
+    .guide-card p {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+      margin-top: 10px;
     }
 
     .studio-footer {
-      border-top: 1px solid var(--border-subtle);
-      padding: 40px;
       max-width: 1180px;
       margin: 0 auto;
+      padding: 26px 40px 56px;
+      border-top: 1px solid var(--border-subtle);
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 20px;
+      justify-content: space-between;
+      gap: 16px;
       font-size: 13px;
       color: var(--ink-muted);
     }
 
     .footer-links {
       display: flex;
-      gap: 24px;
-    }
-
-    .footer-links a {
-      color: var(--ink-dark);
-      text-decoration: none;
+      flex-wrap: wrap;
+      gap: 18px;
     }
 
     @media (max-width: 960px) {
       .editorial-top-row,
-      .editorial-bottom-cols {
+      .guide-grid {
         grid-template-columns: 1fr;
-        gap: 24px;
-      }
-      .editorial-bottom-cols .spacer-col {
-        display: none;
       }
     }
 
     @media (max-width: 680px) {
       .floating-nav {
-        padding: 10px 14px;
+        padding: 8px 8px 8px 14px;
       }
+
       .nav-links {
         display: none;
       }
-      .hero-metrics {
-        gap: 10px;
-      }
-      .metric-label {
-        min-width: auto;
-        font-size: 11px;
-      }
-      .editorial-container {
-        padding: 64px 22px;
+
+      .editorial-container,
+      .studio-footer {
+        padding-left: 20px;
+        padding-right: 20px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- ================= HERO SECTION ================= -->
   <header class="hero-stage">
     <div class="sunlight-beams"></div>
     <div class="wood-slats"></div>
@@ -424,7 +422,6 @@
     <img id="heroCustomImg" class="hero-custom-bg" alt="Mortx Web Studio Workstation" />
     <div id="heroCustomOverlay" class="hero-custom-overlay"></div>
 
-    <!-- Floating Glass Navigation -->
     <nav class="floating-nav" aria-label="Primary Navigation">
       <a class="brand-mark" href="index.html">
         <svg class="brand-icon" viewBox="0 0 32 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -435,191 +432,128 @@
 
       <div class="nav-links">
         <a href="index.html">Home</a>
+        <a href="order.html">Order Yours</a>
+        <a class="active" href="description.html">How It Works</a>
         <a href="about.html">About</a>
-        <a href="index.html#projects">Projects</a>
-        <a class="active" href="description.html">Services</a>
-        <a href="order.html">Order</a>
       </div>
 
       <a class="nav-cta" href="order.html">Order Yours</a>
     </nav>
 
-    <!-- Hero Headline -->
     <div class="hero-copy-wrap">
-      <h1 class="hero-title" id="descTitle">How it works.<br />What you own.</h1>
-      <p class="hero-subtitle" id="descLead">
-        A clear breakdown of how your website is built, how you edit your own content in the admin panel, and why there are no monthly hosting or domain charges unless you choose a personal custom domain.
+      <h1 class="hero-title" id="descHeroTitle">How your site<br />works &amp; stays live</h1>
+      <p class="hero-subtitle" id="descHeroSub">
+        Every build gives you a dedicated website, self-service content editing through the admin panel, and zero monthly hosting or domain bills unless you pick a personal domain.
       </p>
     </div>
 
-    <!-- Compact Studio Computer Workstation -->
     <div class="workstation-stage" id="defaultWorkstation">
-      <svg class="workstation-svg" viewBox="0 0 760 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Studio computer workstation on warm wood desk">
+      <svg class="workstation-svg" viewBox="0 0 760 430" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Studio computer workstation on wooden desk">
         <defs>
-          <linearGradient id="deskTopD" x1="0" y1="245" x2="760" y2="285" gradientUnits="userSpaceOnUse">
+          <linearGradient id="deskTopDesc" x1="0" y1="290" x2="760" y2="335" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#8b6645"/>
             <stop offset="45%" stop-color="#a87e58"/>
             <stop offset="100%" stop-color="#5d422b"/>
           </linearGradient>
-          <linearGradient id="standD" x1="340" y1="180" x2="420" y2="252" gradientUnits="userSpaceOnUse">
+          <linearGradient id="standDesc" x1="340" y1="220" x2="420" y2="296" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#a9a59e"/>
-            <stop offset="50%" stop-color="#e8e5df"/>
+            <stop offset="45%" stop-color="#e8e5df"/>
             <stop offset="100%" stop-color="#8c877f"/>
           </linearGradient>
-          <linearGradient id="screenD" x1="195" y1="24" x2="565" y2="195" gradientUnits="userSpaceOnUse">
+          <linearGradient id="screenDesc" x1="195" y1="34" x2="565" y2="232" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#27231f"/>
-            <stop offset="100%" stop-color="#12100e"/>
+            <stop offset="100%" stop-color="#110f0d"/>
           </linearGradient>
         </defs>
-
-        <rect x="135" y="280" width="16" height="76" rx="3" fill="#2c1e13"/>
-        <rect x="609" y="280" width="16" height="76" rx="3" fill="#23170e"/>
-
-        <polygon points="95,248 665,248 705,270 55,270" fill="url(#deskTopD)"/>
-        <rect x="55" y="270" width="650" height="14" rx="3" fill="#47311f"/>
-
-        <path d="M352 186 L408 186 L416 250 L344 250 Z" fill="url(#standD)"/>
-        <ellipse cx="380" cy="252" rx="66" ry="5.5" fill="#d7d3cb"/>
-
-        <rect x="184" y="16" width="392" height="184" rx="13" fill="#141312" stroke="#c9c4bc" stroke-width="3.5"/>
-        <rect x="195" y="27" width="370" height="162" rx="7" fill="url(#screenD)"/>
-
-        <rect x="214" y="42" width="332" height="14" rx="7" fill="#ffffff" fill-opacity="0.1"/>
-        <rect x="214" y="66" width="188" height="106" rx="7" fill="#2c251e"/>
-        <rect x="228" y="82" width="120" height="9" rx="3" fill="#f9f8f5"/>
-        <rect x="228" y="98" width="150" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.6"/>
-        <rect x="228" y="110" width="128" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.6"/>
-        <rect x="228" y="132" width="76" height="20" rx="5" fill="#f7f6f2"/>
-
-        <rect x="412" y="66" width="134" height="106" rx="7" fill="#3a3026"/>
-        <rect x="426" y="82" width="90" height="8" rx="3" fill="#e6c896"/>
-        <rect x="426" y="100" width="104" height="5" rx="2.5" fill="#f9f8f5" fill-opacity="0.7"/>
-        <rect x="426" y="112" width="84" height="5" rx="2.5" fill="#f9f8f5" fill-opacity="0.7"/>
-        <rect x="426" y="138" width="96" height="20" rx="5" fill="#ffffff" fill-opacity="0.14"/>
-
-        <polygon points="278,256 452,256 458,263 272,263" fill="#e8e5df"/>
-        <polygon points="472,256 516,256 520,263 468,263" fill="#dcd8d0"/>
+        <rect x="135" y="332" width="16" height="92" rx="3" fill="#2c1e13"/>
+        <rect x="609" y="332" width="16" height="92" rx="3" fill="#23170e"/>
+        <polygon points="95,294 665,294 705,318 55,318" fill="url(#deskTopDesc)"/>
+        <rect x="55" y="318" width="650" height="16" rx="3" fill="#47311f"/>
+        <path d="M352 228 L408 228 L416 298 L344 298 Z" fill="url(#standDesc)"/>
+        <ellipse cx="380" cy="300" rx="68" ry="6" fill="#d7d3cb"/>
+        <rect x="182" y="22" width="396" height="222" rx="14" fill="#141312" stroke="#c9c4bc" stroke-width="3.5"/>
+        <rect x="193" y="33" width="374" height="196" rx="7" fill="url(#screenDesc)"/>
+        <rect x="212" y="48" width="336" height="16" rx="8" fill="#ffffff" fill-opacity="0.09"/>
+        <rect x="212" y="74" width="196" height="136" rx="8" fill="#2c251e"/>
+        <rect x="226" y="92" width="128" height="10" rx="3" fill="#f9f8f5"/>
+        <rect x="226" y="128" width="154" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.55"/>
+        <rect x="226" y="156" width="66" height="18" rx="5" fill="#f7f6f2"/>
+        <rect x="418" y="74" width="130" height="64" rx="8" fill="#3a3026"/>
+        <rect x="418" y="146" width="130" height="64" rx="8" fill="#25211d"/>
+        <polygon points="278,304 452,304 458,312 272,312" fill="#e8e5df"/>
+        <polygon points="472,304 516,304 520,312 468,312" fill="#dcd8d0"/>
       </svg>
     </div>
 
-    <!-- Overlaid Metrics -->
     <div class="hero-metrics">
       <div class="metric-item">
-        <span class="metric-value">01</span>
-        <span class="metric-label">Your Own Website</span>
+        <span class="metric-value" id="descM1Val">100%</span>
+        <span class="metric-label" id="descM1Lbl">Dedicated Website</span>
       </div>
       <div class="metric-item">
-        <span class="metric-value">02</span>
-        <span class="metric-label">Admin Self-Editing</span>
+        <span class="metric-value" id="descM2Val">Admin</span>
+        <span class="metric-label" id="descM2Lbl">Self-Service Edits</span>
       </div>
       <div class="metric-item">
-        <span class="metric-value">$0/mo</span>
-        <span class="metric-label">Hosting &amp; Domain</span>
+        <span class="metric-value" id="descM3Val">$0</span>
+        <span class="metric-label" id="descM3Lbl">Monthly Hosting Fee</span>
       </div>
     </div>
   </header>
-
-  <!-- ================= EDITORIAL PARTS ================= -->
-  <main class="editorial-container">
-
-    <!-- 01 YOUR OWN WEBSITE -->
-    <section class="editorial-section">
-      <div class="editorial-top-row">
-        <div class="section-index-wrap">
-          <span class="section-num">01</span>
-          <span class="section-tag">Your Website</span>
-        </div>
-
-        <h2 class="editorial-headline" id="part1Title">
-          You get your own dedicated website.
-        </h2>
-
-        <p class="editorial-side-note">
-          Built around what you need—responsive on desktop and mobile with clean structure.
-        </p>
+    <main class="editorial-container">
+    <div class="editorial-top-row">
+      <div class="section-index-wrap">
+        <span class="section-num" id="descSecNum">01</span>
+        <span class="section-tag" id="descSecTag">How It Works</span>
       </div>
+      <h2 class="editorial-headline" id="descHeadline">Built for you, editable by you, with no recurring lock-in.</h2>
+      <p class="editorial-side-note" id="descSideNote">
+        Everything is structured so you can launch cleanly, update content whenever needed, and avoid monthly hosting or domain charges unless you request a personal custom domain.
+      </p>
+    </div>
 
-      <div class="editorial-bottom-cols">
-        <div class="spacer-col"></div>
-        <div class="editorial-body-col">
-          <p id="part1BodyA">
-            When you build with Mortx Web Studio, you get your own dedicated website tailored to your brand, showcase, portfolio, or custom workflow.
+    <div class="guide-grid">
+      <article class="guide-card">
+        <div>
+          <span class="guide-step" id="guide1Step">01 • Dedicated Build</span>
+          <h2 id="guide1Title">You get your own dedicated website</h2>
+          <p id="guide1BodyA">
+            Your project is set up as its own dedicated website tailored to your brand, pages, and goals—whether you launch with a static site or add backend capabilities at +50% or 2x.
+          </p>
+          <p id="guide1BodyB">
+            Layouts stay responsive, fast, and clear across desktop and mobile screens from day one.
           </p>
         </div>
-        <div class="editorial-body-col">
-          <p id="part1BodyB">
-            Every page loads fast and adapts cleanly across phones, tablets, and widescreen displays so visitors can explore effortlessly.
+      </article>
+
+      <article class="guide-card">
+        <div>
+          <span class="guide-step" id="guide2Step">02 • Admin Access</span>
+          <h2 id="guide2Title">Log in to the admin panel and edit yourself</h2>
+          <p id="guide2BodyA">
+            You can sign in to the admin panel to update text, headings, stats, project slots, and gallery photos directly—without editing raw HTML or code files every time something changes.
+          </p>
+          <p id="guide2BodyB">
+            Changes save straight to your live content store so your website reflects updates right away.
           </p>
         </div>
-      </div>
-    </section>
+      </article>
 
-    <!-- 02 ADMIN & SELF-EDITING -->
-    <section class="editorial-section">
-      <div class="editorial-top-row">
-        <div class="section-index-wrap">
-          <span class="section-num">02</span>
-          <span class="section-tag">Admin Panel</span>
-        </div>
-
-        <h2 class="editorial-headline" id="part2Title">
-          Log in to edit your content yourself.
-        </h2>
-
-        <p class="editorial-side-note">
-          Update copy, project slots, and gallery photos anytime without touching raw code.
-        </p>
-      </div>
-
-      <div class="editorial-bottom-cols">
-        <div class="spacer-col"></div>
-        <div class="editorial-body-col">
-          <p id="part2BodyA">
-            Your site pairs with an admin panel where you sign in with your account credentials to update editable text, slots, and visual settings directly.
+      <article class="guide-card">
+        <div>
+          <span class="guide-step" id="guide3Step">03 • Hosting &amp; Domains</span>
+          <h2 id="guide3Title">No monthly hosting or domain charges unless chosen</h2>
+          <p id="guide3BodyA">
+            Your website runs without monthly hosting or domain subscription fees required to stay live—there are no ongoing monthly hosting or domain charges unless you choose to purchase a personal custom domain.
+          </p>
+          <p id="guide3BodyB">
+            If you ever decide you want your own custom domain name, you only pay for that personal domain choice.
           </p>
         </div>
-        <div class="editorial-body-col">
-          <p id="part2BodyB">
-            Changes save directly to Cloud Firestore so your live website reflects updates right away whenever you want to refresh something.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 HOSTING & DOMAINS -->
-    <section class="editorial-section">
-      <div class="editorial-top-row">
-        <div class="section-index-wrap">
-          <span class="section-num">03</span>
-          <span class="section-tag">Hosting &amp; Domain</span>
-        </div>
-
-        <h2 class="editorial-headline" id="part3Title">
-          No monthly hosting or domain bills.
-        </h2>
-
-        <p class="editorial-side-note">
-          Free hosting included by default—you only pay for a domain if you pick a personal one.
-        </p>
-      </div>
-
-      <div class="editorial-bottom-cols">
-        <div class="spacer-col"></div>
-        <div class="editorial-body-col">
-          <p id="part3BodyA">
-            Your website runs on free hosting and database tiers with no recurring monthly hosting or domain fees required to stay live.
-          </p>
-        </div>
-        <div class="editorial-body-col">
-          <p id="part3BodyB">
-            You only pay for a domain if you specifically choose to buy and connect a personal custom domain name (such as your own .com).
-          </p>
-        </div>
-      </div>
-    </section>
-
+      </article>
+    </div>
   </main>
-    <!-- ================= FOOTER ================= -->
+
   <footer class="studio-footer">
     <div>
       <strong id="footerBrand" style="color: var(--ink-dark); font-weight: 500;">Mortx Web Studio</strong>
@@ -633,7 +567,6 @@
     </div>
   </footer>
 
-  <!-- ================= FIREBASE LIVE SYNC ================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -655,6 +588,14 @@
       }
     };
 
+    const nl2br = (str) =>
+      String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/\n/g, "<br />");
+
     try {
       const app = initializeApp(firebaseConfig);
       const db = getFirestore(app);
@@ -662,21 +603,40 @@
 
       if (snap.exists()) {
         const d = snap.data();
-        const desc = d.description || d;
+        const desc = d.descriptionPage || d.description || {};
 
-        setText("navBrandName", desc.brandName || d.brandName);
-        setText("footerBrand", desc.brandName || d.brandName);
-        setText("descTitle", desc.descTitle);
-        setText("descLead", desc.descLead);
-        setText("part1Title", desc.part1Title);
-        setText("part1BodyA", desc.part1BodyA);
-        setText("part1BodyB", desc.part1BodyB);
-        setText("part2Title", desc.part2Title);
-        setText("part2BodyA", desc.part2BodyA);
-        setText("part2BodyB", desc.part2BodyB);
-        setText("part3Title", desc.part3Title);
-        setText("part3BodyA", desc.part3BodyA);
-        setText("part3BodyB", desc.part3BodyB);
+        setText("navBrandName", d.brandName || desc.brandName);
+        setText("footerBrand", d.brandName || desc.brandName);
+
+        if (desc.descHeroTitle) {
+          document.getElementById("descHeroTitle").innerHTML = nl2br(desc.descHeroTitle);
+        }
+        setText("descHeroSub", desc.descHeroSub);
+        setText("descM1Val", desc.m1Val);
+        setText("descM1Lbl", desc.m1Lbl);
+        setText("descM2Val", desc.m2Val);
+        setText("descM2Lbl", desc.m2Lbl);
+        setText("descM3Val", desc.m3Val);
+        setText("descM3Lbl", desc.m3Lbl);
+        setText("descSecNum", desc.secNum);
+        setText("descSecTag", desc.secTag);
+        setText("descHeadline", desc.descHeadline || desc.descTitle);
+        setText("descSideNote", desc.descSideNote || desc.descLead);
+
+        setText("guide1Step", desc.guide1Step);
+        setText("guide1Title", desc.guide1Title || desc.part1Title);
+        setText("guide1BodyA", desc.guide1BodyA || desc.part1BodyA);
+        setText("guide1BodyB", desc.guide1BodyB || desc.part1BodyB);
+
+        setText("guide2Step", desc.guide2Step);
+        setText("guide2Title", desc.guide2Title || desc.part2Title);
+        setText("guide2BodyA", desc.guide2BodyA || desc.part2BodyA);
+        setText("guide2BodyB", desc.guide2BodyB || desc.part2BodyB);
+
+        setText("guide3Step", desc.guide3Step);
+        setText("guide3Title", desc.guide3Title || desc.part3Title);
+        setText("guide3BodyA", desc.guide3BodyA || desc.part3BodyA);
+        setText("guide3BodyB", desc.guide3BodyB || desc.part3BodyB);
 
         if (d.heroImage && /^(https?:\/\/|data:image\/)/i.test(d.heroImage.trim())) {
           const heroImg = document.getElementById("heroCustomImg");
