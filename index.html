@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mortx Web Studio</title>
+  <title>Mortx Web Studio — Build Your Website &amp; Join the Live Internet</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -41,16 +41,20 @@
       overflow-x: hidden;
     }
 
-    /* ================= HERO & SUNLIT STUDIO SCENE ================= */
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
     .hero-stage {
       position: relative;
       width: 100%;
-      min-height: 920px;
+      min-height: 820px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 26px 24px 54px;
+      padding: 26px 24px 48px;
       overflow: hidden;
       background: linear-gradient(112deg, #746654 0%, #9b8b76 34%, #6a5a48 68%, #2e241b 100%);
       color: var(--ink-light);
@@ -125,7 +129,6 @@
       display: none;
     }
 
-    /* ================= FLOATING GLASS NAVBAR ================= */
     .floating-nav {
       position: relative;
       z-index: 10;
@@ -149,7 +152,6 @@
       align-items: center;
       gap: 10px;
       color: #ffffff;
-      text-decoration: none;
       font-weight: 500;
       font-size: 14px;
       letter-spacing: -0.02em;
@@ -164,15 +166,13 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 24px;
     }
 
     .nav-links a {
       color: rgba(255, 255, 255, 0.84);
-      text-decoration: none;
       font-size: 13px;
       font-weight: 400;
-      letter-spacing: -0.01em;
       transition: color 0.2s ease;
     }
 
@@ -188,41 +188,39 @@
       padding: 10px 18px;
       background: #ffffff;
       color: var(--ink-dark);
-      text-decoration: none;
       font-size: 13px;
       font-weight: 500;
       border-radius: 9px;
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s ease, background-color 0.2s ease;
       white-space: nowrap;
     }
 
     .nav-cta:hover {
-      background: #f2efe9;
+      background: #f1efe9;
       transform: translateY(-1px);
     }
 
-    /* ================= HERO COPY & COMPUTER WORKSTATION ================= */
     .hero-copy-wrap {
       position: relative;
       z-index: 8;
       text-align: center;
       max-width: 680px;
-      margin-top: 46px;
+      margin-top: 38px;
       padding: 0 12px;
     }
 
     .hero-title {
-      font-size: clamp(2.55rem, 5.4vw, 4.35rem);
+      font-size: clamp(2.45rem, 5.2vw, 4.25rem);
       font-weight: 400;
       line-height: 1.07;
       letter-spacing: -0.035em;
       color: #ffffff;
-      text-shadow: 0 4px 28px rgba(24, 18, 12, 0.24);
+      text-shadow: 0 2px 24px rgba(15, 11, 7, 0.22);
     }
 
     .hero-subtitle {
-      margin: 18px auto 26px;
-      max-width: 500px;
+      margin: 16px auto 24px;
+      max-width: 520px;
       font-size: 14.5px;
       line-height: 1.6;
       font-weight: 300;
@@ -236,25 +234,24 @@
       padding: 13px 26px;
       background: #ffffff;
       color: var(--ink-dark);
-      text-decoration: none;
       font-size: 13.5px;
       font-weight: 500;
       border-radius: 9px;
-      box-shadow: 0 12px 30px rgba(18, 14, 10, 0.25);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 12px 28px rgba(15, 11, 7, 0.25);
+      transition: transform 0.2s ease, background-color 0.2s ease;
     }
 
     .hero-primary-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 36px rgba(18, 14, 10, 0.34);
+      background: #f1efe9;
+      transform: translateY(-1px);
     }
 
     .workstation-stage {
       position: relative;
       z-index: 7;
       width: 100%;
-      max-width: 640px;
-      margin: 24px auto 12px;
+      max-width: 600px;
+      margin: 18px auto 8px;
       display: flex;
       justify-content: center;
       align-items: flex-end;
@@ -262,7 +259,7 @@
 
     .workstation-svg {
       width: 100%;
-      max-width: 560px;
+      max-width: 510px;
       height: auto;
       filter: drop-shadow(0 28px 34px rgba(14, 10, 6, 0.58));
     }
@@ -276,7 +273,7 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
       text-align: center;
-      padding-top: 12px;
+      padding-top: 10px;
     }
 
     .metric-item {
@@ -286,7 +283,7 @@
     }
 
     .metric-value {
-      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
       font-weight: 400;
       letter-spacing: -0.03em;
       color: #ffffff;
@@ -298,22 +295,20 @@
       padding-top: 8px;
       border-top: 1px solid rgba(255, 255, 255, 0.28);
       font-size: 12px;
-      font-weight: 400;
       color: rgba(255, 255, 255, 0.85);
       min-width: 130px;
     }
 
-    /* ================= EDITORIAL SECTIONS & PROJECTS ================= */
     .editorial-container {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 96px 40px;
+      padding: 86px 40px 90px;
     }
 
     .editorial-section {
       border-top: 1px solid var(--border-subtle);
       padding-top: 44px;
-      margin-bottom: 96px;
+      margin-bottom: 84px;
     }
 
     .editorial-section:last-child {
@@ -349,12 +344,12 @@
     }
 
     .editorial-headline {
-      font-size: clamp(2.1rem, 3.8vw, 3.35rem);
+      font-size: clamp(2.05rem, 3.6vw, 3.2rem);
       font-weight: 400;
       line-height: 1.08;
       letter-spacing: -0.035em;
       color: var(--ink-dark);
-      max-width: 480px;
+      max-width: 500px;
     }
 
     .editorial-side-note {
@@ -368,18 +363,18 @@
       display: grid;
       grid-template-columns: 240px 1fr 1fr;
       gap: 32px;
-      margin-top: 64px;
+      margin-top: 52px;
     }
 
     .editorial-body-col p {
       font-size: 13.5px;
       line-height: 1.68;
       color: var(--ink-muted);
-      max-width: 340px;
+      max-width: 360px;
     }
 
     .projects-grid {
-      margin-top: 56px;
+      margin-top: 48px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
@@ -389,16 +384,10 @@
       background: var(--bg-card);
       border-radius: var(--radius-card);
       overflow: hidden;
+      border: 1px solid rgba(24, 23, 21, 0.08);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      border: 1px solid rgba(24, 23, 21, 0.07);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .project-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 36px rgba(24, 23, 21, 0.08);
     }
 
     .project-thumb {
@@ -408,7 +397,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
       overflow: hidden;
     }
 
@@ -416,22 +404,18 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
     .project-thumb-placeholder {
-      text-align: center;
-      padding: 20px;
-      color: #5b5449;
+      padding: 18px;
       font-size: 12px;
-      letter-spacing: 0.02em;
+      color: #5b5449;
+      text-align: center;
     }
 
     .project-body {
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      justify-content: space-between;
+      padding: 22px;
     }
 
     .project-meta {
@@ -439,115 +423,130 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--ink-muted);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .project-title {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 500;
-      letter-spacing: -0.02em;
       color: var(--ink-dark);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .project-desc {
-      font-size: 13.5px;
-      line-height: 1.58;
+      font-size: 13px;
+      line-height: 1.55;
       color: var(--ink-muted);
-      margin-bottom: 22px;
+      margin-bottom: 14px;
     }
 
     .project-link {
       display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 11px 16px;
-      border-radius: 9px;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
       background: var(--ink-dark);
       color: #ffffff;
-      text-decoration: none;
       font-size: 12.5px;
       font-weight: 500;
-      transition: opacity 0.2s ease;
     }
 
-    .project-link:hover {
-      opacity: 0.88;
-    }
-
-    .project-link.is-empty {
-      background: rgba(24, 23, 21, 0.08);
+    .project-link.disabled {
+      background: rgba(24, 23, 21, 0.14);
       color: var(--ink-muted);
       pointer-events: none;
     }
 
-    .studio-footer {
+    .page-nav-strip {
+      margin-top: 64px;
+      padding-top: 28px;
       border-top: 1px solid var(--border-subtle);
-      padding: 40px;
-      max-width: 1180px;
-      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 20px;
-      font-size: 13px;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .page-nav-label {
+      font-size: 12.5px;
       color: var(--ink-muted);
     }
 
-    .footer-links {
+    .page-nav-links {
       display: flex;
-      gap: 24px;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .footer-links a {
+    .page-nav-links a {
+      padding: 9px 15px;
+      border-radius: 9px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+      font-weight: 500;
       color: var(--ink-dark);
-      text-decoration: none;
-      font-weight: 400;
+    }
+
+    .page-nav-links a:hover {
+      background: var(--ink-dark);
+      color: #ffffff;
     }
 
     @media (max-width: 960px) {
-      .editorial-top-row,
+      .editorial-top-row {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
       .editorial-bottom-cols {
         grid-template-columns: 1fr;
-        gap: 24px;
+        gap: 20px;
+        margin-top: 28px;
       }
+
       .editorial-bottom-cols .spacer-col {
         display: none;
       }
+
       .projects-grid {
         grid-template-columns: 1fr;
       }
     }
 
     @media (max-width: 680px) {
-      .floating-nav {
-        padding: 10px 14px;
+      .hero-stage {
+        min-height: 740px;
+        padding: 18px 16px 36px;
       }
+
+      .floating-nav {
+        padding: 8px 8px 8px 14px;
+      }
+
       .nav-links {
         display: none;
       }
-      .hero-stage {
-        min-height: 780px;
-        padding-bottom: 36px;
-      }
+
       .hero-metrics {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
+        gap: 12px;
       }
+
       .metric-label {
-        min-width: auto;
+        min-width: 0;
         font-size: 11px;
       }
+
       .editorial-container {
-        padding: 64px 22px;
+        padding: 64px 20px 72px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- ================= HERO SECTION ================= -->
   <header class="hero-stage">
     <div class="sunlight-beams"></div>
     <div class="wood-slats"></div>
@@ -556,7 +555,6 @@
     <img id="heroCustomImg" class="hero-custom-bg" alt="Mortx Web Studio Workstation" />
     <div id="heroCustomOverlay" class="hero-custom-overlay"></div>
 
-    <!-- Floating Glass Navigation -->
     <nav class="floating-nav" aria-label="Primary Navigation">
       <a class="brand-mark" href="index.html">
         <svg class="brand-icon" viewBox="0 0 32 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -567,16 +565,14 @@
 
       <div class="nav-links">
         <a class="active" href="index.html">Home</a>
+        <a href="order.html">Order Yours</a>
+        <a href="description.html">How It Works</a>
         <a href="about.html">About</a>
-        <a href="#projects">Projects</a>
-        <a href="description.html">Services</a>
-        <a href="about.html#contact">Contact</a>
       </div>
 
-      <a class="nav-cta" id="navCtaBtn" href="order.html">Order Yours</a>
+      <a class="nav-cta" id="topCtaBtn" href="order.html">Order Yours</a>
     </nav>
 
-    <!-- Main Hero Headline -->
     <div class="hero-copy-wrap">
       <h1 class="hero-title" id="heroTitle">We are experts<br />building websites</h1>
       <p class="hero-subtitle" id="heroCopy">
@@ -585,87 +581,44 @@
       <a class="hero-primary-btn" id="heroPrimaryBtn" href="order.html">Order Yours</a>
     </div>
 
-    <!-- Centerpiece Studio Computer Workstation -->
     <div class="workstation-stage" id="defaultWorkstation">
-      <svg class="workstation-svg" viewBox="0 0 760 430" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minimalist studio computer workstation on warm wood desk">
+      <svg class="workstation-svg" viewBox="0 0 760 430" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Studio computer workstation on wooden desk">
         <defs>
-          <linearGradient id="deskTop" x1="0" y1="290" x2="760" y2="335" gradientUnits="userSpaceOnUse">
+          <linearGradient id="deskTopHome" x1="0" y1="290" x2="760" y2="335" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#8b6645"/>
             <stop offset="45%" stop-color="#a87e58"/>
             <stop offset="100%" stop-color="#5d422b"/>
           </linearGradient>
-          <linearGradient id="deskFront" x1="0" y1="315" x2="760" y2="345" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#47311f"/>
-            <stop offset="50%" stop-color="#5e422b"/>
-            <stop offset="100%" stop-color="#2c1d12"/>
-          </linearGradient>
-          <linearGradient id="aluminumStand" x1="340" y1="220" x2="420" y2="296" gradientUnits="userSpaceOnUse">
+          <linearGradient id="standHome" x1="340" y1="220" x2="420" y2="296" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#a9a59e"/>
             <stop offset="45%" stop-color="#e8e5df"/>
             <stop offset="100%" stop-color="#8c877f"/>
           </linearGradient>
-          <linearGradient id="screenGlow" x1="195" y1="34" x2="565" y2="232" gradientUnits="userSpaceOnUse">
+          <linearGradient id="screenHome" x1="195" y1="34" x2="565" y2="232" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#27231f"/>
-            <stop offset="55%" stop-color="#1a1714"/>
             <stop offset="100%" stop-color="#110f0d"/>
           </linearGradient>
-          <linearGradient id="sunReflection" x1="190" y1="30" x2="420" y2="220" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#fff4e0" stop-opacity="0.22"/>
-            <stop offset="100%" stop-color="#fff4e0" stop-opacity="0"/>
-          </linearGradient>
         </defs>
-
         <rect x="135" y="332" width="16" height="92" rx="3" fill="#2c1e13"/>
         <rect x="609" y="332" width="16" height="92" rx="3" fill="#23170e"/>
-
-        <polygon points="95,294 665,294 705,318 55,318" fill="url(#deskTop)"/>
-        <rect x="55" y="318" width="650" height="16" rx="3" fill="url(#deskFront)"/>
-
-        <ellipse cx="145" cy="303" rx="26" ry="5" fill="#2a211b"/>
-        <path d="M145 301 L136 226 L162 195" stroke="#362c24" stroke-width="5" stroke-linecap="round"/>
-        <path d="M142 198 C142 182, 184 182, 184 198 Z" fill="#d9cbb8"/>
-        <ellipse cx="163" cy="200" rx="20" ry="4" fill="#ffefc7" opacity="0.85"/>
-
-        <path d="M352 228 L408 228 L416 298 L344 298 Z" fill="url(#aluminumStand)"/>
+        <polygon points="95,294 665,294 705,318 55,318" fill="url(#deskTopHome)"/>
+        <rect x="55" y="318" width="650" height="16" rx="3" fill="#47311f"/>
+        <path d="M352 228 L408 228 L416 298 L344 298 Z" fill="url(#standHome)"/>
         <ellipse cx="380" cy="300" rx="68" ry="6" fill="#d7d3cb"/>
-        <ellipse cx="380" cy="302" rx="70" ry="3" fill="#7c776f"/>
-
         <rect x="182" y="22" width="396" height="222" rx="14" fill="#141312" stroke="#c9c4bc" stroke-width="3.5"/>
-        <rect x="193" y="33" width="374" height="196" rx="7" fill="url(#screenGlow)"/>
-
+        <rect x="193" y="33" width="374" height="196" rx="7" fill="url(#screenHome)"/>
         <rect x="212" y="48" width="336" height="16" rx="8" fill="#ffffff" fill-opacity="0.09"/>
-        <circle cx="225" cy="56" r="3" fill="#e6c896"/>
-        <rect x="236" y="54" width="44" height="4" rx="2" fill="#ffffff" fill-opacity="0.7"/>
-        <rect x="498" y="52" width="42" height="8" rx="4" fill="#f7f6f2"/>
-
-        <rect x="212" y="74" width="196" height="136" rx="8" fill="#2c251e" stroke="#ffffff" stroke-opacity="0.08"/>
+        <rect x="212" y="74" width="196" height="136" rx="8" fill="#2c251e"/>
         <rect x="226" y="92" width="128" height="10" rx="3" fill="#f9f8f5"/>
-        <rect x="226" y="108" width="96" height="10" rx="3" fill="#f9f8f5" fill-opacity="0.85"/>
         <rect x="226" y="128" width="154" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.55"/>
-        <rect x="226" y="138" width="132" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.55"/>
         <rect x="226" y="156" width="66" height="18" rx="5" fill="#f7f6f2"/>
-
         <rect x="418" y="74" width="130" height="64" rx="8" fill="#3a3026"/>
-        <circle cx="438" cy="96" r="9" fill="#e6c896" fill-opacity="0.85"/>
-        <rect x="454" y="91" width="74" height="6" rx="3" fill="#f9f8f5"/>
-        <rect x="454" y="102" width="52" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.6"/>
-
-        <rect x="418" y="146" width="130" height="64" rx="8" fill="#25211d" stroke="#ffffff" stroke-opacity="0.08"/>
-        <rect x="432" y="162" width="64" height="6" rx="3" fill="#e6c896"/>
-        <rect x="432" y="174" width="96" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.55"/>
-        <rect x="432" y="185" width="76" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.55"/>
-
-        <polygon points="193,33 385,33 285,229 193,229" fill="url(#sunReflection)"/>
-
+        <rect x="418" y="146" width="130" height="64" rx="8" fill="#25211d"/>
         <polygon points="278,304 452,304 458,312 272,312" fill="#e8e5df"/>
         <polygon points="472,304 516,304 520,312 468,312" fill="#dcd8d0"/>
-
-        <rect x="576" y="276" width="24" height="27" rx="4" fill="#ebe7df"/>
-        <path d="M600 282 C608 282, 608 296, 600 296" stroke="#ebe7df" stroke-width="3" fill="none"/>
       </svg>
     </div>
 
-    <!-- Overlaid 3-Column Metrics -->
     <div class="hero-metrics">
       <div class="metric-item">
         <span class="metric-value" id="stat1Value">25+</span>
@@ -682,21 +635,14 @@
     </div>
   </header>
 
-  <!-- ================= EDITORIAL CONTENT ================= -->
   <main class="editorial-container">
-
-    <!-- 01 ABOUT US SECTION -->
-    <section class="editorial-section" id="about">
+    <section class="editorial-section" id="about-overview">
       <div class="editorial-top-row">
         <div class="section-index-wrap">
-          <span class="section-num">01</span>
+          <span class="section-num" id="sec01Num">01</span>
           <span class="section-tag" id="overviewLabel">About us</span>
         </div>
-
-        <h2 class="editorial-headline" id="overviewTitle">
-          Build with purpose. Design with heart.
-        </h2>
-
+        <h2 class="editorial-headline" id="overviewTitle">Build with purpose. Design with heart.</h2>
         <p class="editorial-side-note" id="overviewSideNote">
           Let's create a website that's not just clean—but built for your brand and editable anytime.
         </p>
@@ -717,44 +663,31 @@
       </div>
     </section>
 
-    <!-- 02 PUBLISHED BUILDS / PROJECTS SECTION -->
     <section class="editorial-section" id="projects">
       <div class="editorial-top-row">
         <div class="section-index-wrap">
-          <span class="section-num">02</span>
+          <span class="section-num" id="sec02Num">02</span>
           <span class="section-tag" id="sectionLabel">Projects</span>
         </div>
-
-        <h2 class="editorial-headline" id="sectionTitle">
-          Selected studio builds.
-        </h2>
-
+        <h2 class="editorial-headline" id="sectionTitle">Selected studio builds.</h2>
         <p class="editorial-side-note" id="sectionSub">
           Scroll through live project slots synced directly from Cloud Firestore.
         </p>
       </div>
 
       <div class="projects-grid" id="projectsGrid"></div>
+
+      <div class="page-nav-strip" role="navigation" aria-label="Explore More Pages">
+        <span class="page-nav-label">Explore Mortx Web Studio pages:</span>
+        <div class="page-nav-links">
+          <a href="order.html">Order Yours</a>
+          <a href="description.html">How It Works</a>
+          <a href="about.html">About</a>
+        </div>
+      </div>
     </section>
-
   </main>
-    <!-- ================= FOOTER ================= -->
-  <footer class="studio-footer">
-    <div>
-      <strong id="footerBrand" style="color: var(--ink-dark); font-weight: 500;">Mortx Web Studio</strong>
-      <span> — </span>
-      <span id="footerSub">Custom Websites &amp; Live Admin Systems</span>
-    </div>
-    <div class="footer-links">
-      <a href="index.html">Home</a>
-      <a href="order.html">Order Yours</a>
-      <a href="description.html">How It Works</a>
-      <a href="about.html">About</a>
-    </div>
-  </footer>
-
-  <!-- ================= FIREBASE LIVE SYNC ================= -->
-  <script type="module">
+    <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -768,7 +701,7 @@
       measurementId: "G-78YGE7CVVX"
     };
 
-    const defaultSlots = [
+    const fallbackSlots = [
       { meta: "Slot 01", title: "Website Slot 01", desc: "Ready for your first published site link.", image: "", url: "" },
       { meta: "Slot 02", title: "Website Slot 02", desc: "Open slot for an upcoming build or demo.", image: "", url: "" },
       { meta: "Slot 03", title: "Website Slot 03", desc: "Update title, link, or gallery photo from admin.", image: "", url: "" }
@@ -781,35 +714,41 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
 
-    function renderProjects(list) {
-      const grid = document.getElementById("projectsGrid");
-      const items = Array.isArray(list) && list.length ? list : defaultSlots;
-      grid.innerHTML = items.map((slot, idx) => {
-        const meta = escapeHtml(slot.meta || `Slot ${String(idx + 1).padStart(2, "0")}`);
-        const title = escapeHtml(slot.title || `Website Slot ${idx + 1}`);
-        const desc = escapeHtml(slot.desc || "Open slot ready for a live website.");
-        const img = (slot.image || "").trim();
-        const url = (slot.url || "").trim();
-        const safeImg = img && /^(https?:\/\/|data:image\/)/i.test(img) ? escapeHtml(img) : "";
-        const safeUrl = url && /^https?:\/\//i.test(url) ? escapeHtml(url) : "";
+    const nl2br = (str) => escapeHtml(str).replace(/\n/g, "<br />");
 
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el && typeof val === "string" && val.trim() !== "") {
+        el.textContent = val;
+      }
+    };
+
+    function renderSlots(slots) {
+      const grid = document.getElementById("projectsGrid");
+      const list = Array.isArray(slots) && slots.length ? slots : fallbackSlots;
+
+      grid.innerHTML = list.map((slot, idx) => {
+        const safeImg = slot?.image && /^(https?:\/\/|data:image\/)/i.test(slot.image.trim())
+          ? escapeHtml(slot.image.trim())
+          : "";
+        const safeUrl = slot?.url && /^https?:\/\//i.test(slot.url.trim())
+          ? escapeHtml(slot.url.trim())
+          : "";
         const thumbHtml = safeImg
-          ? `<img src="${safeImg}" alt="${title}" loading="lazy" />`
-          : `<div class="project-thumb-placeholder">Slot ${String(idx + 1).padStart(2, "0")} • Ready for Preview</div>`;
+          ? `<img src="${safeImg}" alt="${escapeHtml(slot.title || `Project ${idx + 1}`)}" />`
+          : `<div class="project-thumb-placeholder">Slot ${String(idx + 1).padStart(2, "0")} • Preview ready</div>`;
 
         const actionHtml = safeUrl
-          ? `<a class="project-link" href="${safeUrl}" target="_blank" rel="noopener noreferrer"><span>Visit Live Site</span><span>↗</span></a>`
-          : `<span class="project-link is-empty"><span>Awaiting Launch</span><span>—</span></span>`;
+          ? `<a class="project-link" href="${safeUrl}" target="_blank" rel="noopener noreferrer">Open Website</a>`
+          : `<span class="project-link disabled">Coming Soon</span>`;
 
         return `
           <article class="project-card">
             <div class="project-thumb">${thumbHtml}</div>
             <div class="project-body">
-              <div>
-                <div class="project-meta">${meta}</div>
-                <h3 class="project-title">${title}</h3>
-                <p class="project-desc">${desc}</p>
-              </div>
+              <div class="project-meta">${escapeHtml(slot?.meta || `Slot ${idx + 1}`)}</div>
+              <h3 class="project-title">${escapeHtml(slot?.title || `Website Slot ${idx + 1}`)}</h3>
+              <p class="project-desc">${escapeHtml(slot?.desc || "")}</p>
               ${actionHtml}
             </div>
           </article>
@@ -817,7 +756,7 @@
       }).join("");
     }
 
-    renderProjects(defaultSlots);
+    renderSlots(fallbackSlots);
 
     try {
       const app = initializeApp(firebaseConfig);
@@ -827,24 +766,41 @@
       if (snap.exists()) {
         const d = snap.data();
 
-        if (d.brandName) {
-          document.getElementById("navBrandName").textContent = d.brandName;
-          document.getElementById("footerBrand").textContent = d.brandName;
-          document.title = d.brandName;
+        setText("navBrandName", d.brandName);
+        if (d.heroTitle) {
+          document.getElementById("heroTitle").innerHTML = nl2br(d.heroTitle);
         }
-        if (d.heroTitle) document.getElementById("heroTitle").innerHTML = escapeHtml(d.heroTitle).replace(/\n/g, "<br />");
-        if (d.heroCopy) document.getElementById("heroCopy").textContent = d.heroCopy;
-        if (d.primaryCtaLabel) document.getElementById("heroPrimaryBtn").textContent = d.primaryCtaLabel;
-        if (d.primaryCtaHref) document.getElementById("heroPrimaryBtn").setAttribute("href", d.primaryCtaHref);
-        if (d.secondaryCtaLabel) document.getElementById("navCtaBtn").textContent = d.secondaryCtaLabel;
-        if (d.secondaryCtaHref) document.getElementById("navCtaBtn").setAttribute("href", d.secondaryCtaHref);
+        setText("heroCopy", d.heroCopy);
 
-        if (d.stat1Value) document.getElementById("stat1Value").textContent = d.stat1Value;
-        if (d.stat1Label) document.getElementById("stat1Label").textContent = d.stat1Label;
-        if (d.stat2Value) document.getElementById("stat2Value").textContent = d.stat2Value;
-        if (d.stat2Label) document.getElementById("stat2Label").textContent = d.stat2Label;
-        if (d.stat3Value) document.getElementById("stat3Value").textContent = d.stat3Value;
-        if (d.stat3Label) document.getElementById("stat3Label").textContent = d.stat3Label;
+        if (d.secondaryCtaLabel) {
+          const topBtn = document.getElementById("topCtaBtn");
+          topBtn.textContent = d.secondaryCtaLabel;
+          if (d.secondaryCtaHref) topBtn.href = d.secondaryCtaHref;
+        }
+        if (d.primaryCtaLabel) {
+          const heroBtn = document.getElementById("heroPrimaryBtn");
+          heroBtn.textContent = d.primaryCtaLabel;
+          if (d.primaryCtaHref) heroBtn.href = d.primaryCtaHref;
+        }
+
+        setText("stat1Value", d.stat1Value);
+        setText("stat1Label", d.stat1Label);
+        setText("stat2Value", d.stat2Value);
+        setText("stat2Label", d.stat2Label);
+        setText("stat3Value", d.stat3Value);
+        setText("stat3Label", d.stat3Label);
+
+        setText("sec01Num", d.homeLabels?.sec01Num);
+        setText("sec02Num", d.homeLabels?.sec02Num);
+        setText("overviewLabel", d.overviewLabel);
+        setText("overviewTitle", d.overviewTitle);
+        setText("overviewSideNote", d.overviewSideNote);
+        setText("overviewCopy", d.overviewCopy);
+        setText("overviewCopySecondary", d.overviewCopySecondary);
+
+        setText("sectionLabel", d.sectionLabel);
+        setText("sectionTitle", d.sectionTitle);
+        setText("sectionSub", d.sectionSub);
 
         if (d.heroImage && /^(https?:\/\/|data:image\/)/i.test(d.heroImage.trim())) {
           const heroImg = document.getElementById("heroCustomImg");
@@ -854,23 +810,12 @@
           document.getElementById("defaultWorkstation").style.visibility = "hidden";
         }
 
-        if (d.overviewLabel) document.getElementById("overviewLabel").textContent = d.overviewLabel;
-        if (d.overviewTitle) document.getElementById("overviewTitle").textContent = d.overviewTitle;
-        if (d.overviewSideNote) document.getElementById("overviewSideNote").textContent = d.overviewSideNote;
-        if (d.overviewCopy) document.getElementById("overviewCopy").textContent = d.overviewCopy;
-        if (d.overviewCopySecondary) document.getElementById("overviewCopySecondary").textContent = d.overviewCopySecondary;
-
-        if (d.sectionLabel) document.getElementById("sectionLabel").textContent = d.sectionLabel;
-        if (d.sectionTitle) document.getElementById("sectionTitle").textContent = d.sectionTitle;
-        if (d.sectionSub) document.getElementById("sectionSub").textContent = d.sectionSub;
-        if (d.footerSub) document.getElementById("footerSub").textContent = d.footerSub;
-
         if (Array.isArray(d.slots) && d.slots.length) {
-          renderProjects(d.slots);
+          renderSlots(d.slots);
         }
       }
     } catch (err) {
-      console.warn("Firestore read skipped on Home:", err);
+      console.warn("Firestore read skipped on Home page:", err);
     }
   </script>
 </body>
