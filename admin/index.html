@@ -234,7 +234,7 @@
       outline: 2px solid #e6c896 !important;
       background-color: rgba(230, 200, 150, 0.16) !important;
     }
-        .hero-stage {
+      .hero-stage {
       position: relative;
       width: 100%;
       min-height: 820px;
@@ -507,7 +507,9 @@
     .projects-grid { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 
     .project-card,
-    .preview-card {
+    .preview-card,
+    .config-block,
+    .summary-box {
       background: var(--bg-card);
       border-radius: var(--radius-card);
       overflow: hidden;
@@ -529,7 +531,9 @@
     .project-thumb-placeholder { padding: 18px; font-size: 12px; color: #5b5449; text-align: center; }
 
     .project-body,
-    .preview-card { padding: 22px; }
+    .preview-card,
+    .config-block,
+    .summary-box { padding: 22px; }
 
     .project-meta {
       font-size: 11px;
@@ -552,7 +556,105 @@
       color: var(--ink-dark);
     }
 
-    .two-col-cards { margin-top: 44px; display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 24px; }
+    .order-layout {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .config-stack { display: flex; flex-direction: column; gap: 20px; }
+
+    .config-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .mock-field {
+      background: #f7f6f2;
+      border: 1px solid rgba(24, 23, 21, 0.12);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .mock-field-lbl {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .mock-field-val {
+      font-size: 13px;
+      color: var(--ink-dark);
+      font-weight: 500;
+    }
+
+    .choice-rows { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+
+    .choice-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f7f6f2;
+      border: 1px solid rgba(24, 23, 21, 0.12);
+      border-radius: 11px;
+      padding: 12px 14px;
+    }
+
+    .choice-row small { display: block; color: var(--ink-muted); font-size: 12px; margin-top: 2px; }
+
+    .delta-pill {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(24, 23, 21, 0.08);
+      color: var(--ink-dark);
+      white-space: nowrap;
+    }
+
+    .delta-pill.minus { background: rgba(158, 42, 43, 0.12); color: #9e2a2b; }
+
+    .summary-big {
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: var(--ink-dark);
+      margin: 6px 0;
+    }
+
+    .summary-lines {
+      list-style: none;
+      margin: 16px 0;
+      border-top: 1px solid rgba(24, 23, 21, 0.1);
+    }
+
+    .summary-lines li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(24, 23, 21, 0.08);
+      font-size: 12.5px;
+    }
+
+    .mock-submit-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #181715;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
 
     .inspector-bar {
       position: fixed;
@@ -622,7 +724,8 @@
       .editorial-top-row,
       .editorial-bottom-cols,
       .projects-grid,
-      .two-col-cards { grid-template-columns: 1fr; }
+      .order-layout,
+      .config-grid-3 { grid-template-columns: 1fr; }
       .editorial-bottom-cols .spacer-col { display: none; }
     }
 
@@ -674,8 +777,7 @@
       </div>
       <div class="page-hint" id="activePageHint">Editing: Home Page</div>
     </div>
-
-    <header class="hero-stage">
+        <header class="hero-stage">
       <div class="sunlight-beams"></div>
       <div class="wood-slats"></div>
       <div class="studio-floor"></div>
@@ -817,8 +919,8 @@
         { meta: "Slot 03", title: "Website Slot 03", desc: "Update title, link, or gallery photo from admin.", image: "", url: "" }
       ],
       orderPage: {
-        orderHeroTitle: "Configure your\ncustom build",
-        orderHeroSub: "Start at $50 base, pick your design feel, add or deduct options, choose backend scale, and send your order straight to WhatsApp.",
+        orderHeroTitle: "Order Yours —\nStart at $50",
+        orderHeroSub: "Pick what you want in your website, the lighting mood, the design style, and any add-ons or deductions. Your full instructions and calculated price range go straight to WhatsApp.",
         m1Val: "$50",
         m1Lbl: "Base Website",
         m2Val: "+50% / 2x",
@@ -827,15 +929,55 @@
         m3Lbl: "Default Hosting",
         secNum: "01",
         secTag: "Configurator",
-        orderSectionHeadline: "Tailor every detail before you send.",
-        orderSideNote: "Your live summary calculates the exact build estimate and prepares a ready-to-send WhatsApp brief to 03313544552.",
-        card1Meta: "Configurator Controls (Preview Only)",
-        card1Desc: "Style options ($0 / +$10 / +$15), Backend tiers (1x / +50% / 2x), Add/Deduct toggles, and client notes appear on the live Order page.",
-        card1Badge: "Order form does not submit in Admin",
-        card2Meta: "Order Button Label (Editable)",
-        orderCtaLabel: "Order Now via WhatsApp",
-        card2Desc: "Tap the title above to change the WhatsApp button text.",
-        card2Badge: "WhatsApp trigger disabled here"
+        orderSectionHeadline: "Configure every detail before sending to WhatsApp.",
+        orderSideNote: "All controls below are displayed in non-triggering admin preview mode—tap any text or option label to edit.",
+        b1Title: "1. What You Want & Look / Lighting",
+        b1Sub: "Set your project name, lighting feel, and layout direction.",
+        lblClient: "Your Name / Brand",
+        valClient: "e.g. Rix Studio",
+        lblLighting: "Lighting Mood",
+        valLighting: "Bright Daylight Timber (Default)",
+        lblDesign: "Way & Design Style",
+        valDesign: "Bright Timber & Protruding Beams",
+        lblWant: "What Do You Want in the Website?",
+        valWant: "Describe pages, sections, text, images, buttons, or anything specific you want built...",
+        b2Title: "2. Backend Option (50% Up or Double)",
+        b2Sub: "Choose whether your website needs a backend—raising the price by 50% or doubling it.",
+        optBe1Title: "No Backend",
+        optBe1Sub: "Front-end / static setup",
+        optBe1Badge: "Base (1x)",
+        optBe2Title: "Backend (+50%)",
+        optBe2Sub: "Standard dynamic features",
+        optBe2Badge: "+50%",
+        optBe3Title: "Full Backend (2x)",
+        optBe3Sub: "Double price for full backend",
+        optBe3Badge: "2x Price",
+        b3Title: "3. Add or Deduct Features",
+        b3Sub: "Toggle add-ons that raise the price or deductions that lower it.",
+        adj1Title: "Extra Showcase / Gallery",
+        adj1Badge: "+$15",
+        adj2Title: "Admin Panel Setup",
+        adj2Badge: "+$20",
+        adj3Title: "Custom Inquiry Flow",
+        adj3Badge: "+$10",
+        adj4Title: "Extra Custom Pages",
+        adj4Badge: "+$25",
+        adj5Title: "Minimal Trim (Deduct)",
+        adj5Badge: "-$10",
+        adj6Title: "Own Copy & Assets (Deduct)",
+        adj6Badge: "-$10",
+        sumHeading: "Estimated Build Price",
+        sumSub: "Starting Base + Adjustments",
+        sumPrice: "$50",
+        sumRange: "Price range: $50 – $65",
+        sumLine1Lbl: "Base Starting Price",
+        sumLine1Val: "$50",
+        sumLine2Lbl: "Add / Deduct Total",
+        sumLine2Val: "+$0",
+        sumLine3Lbl: "Backend Multiplier",
+        sumLine3Val: "1x (No Backend)",
+        orderCtaLabel: "Order Now on WhatsApp",
+        sumNote: "Sends all your selections and price range directly to WhatsApp (03313544552) — disabled in admin."
       },
       description: {
         descTitle: "How it works.\nWhat you own.",
@@ -1034,47 +1176,144 @@
           </section>
         `;
       } else if (currentPage === "order") {
-        document.getElementById("activePageHint").textContent = "Editing: Order Page (order.html) — Every text, stat & card is editable";
+        const o = state.orderPage;
+        document.getElementById("activePageHint").textContent = "Editing: Order Page (order.html) — Full configurator preview & all labels editable";
         heroCopy.innerHTML = `
-          <h1 class="hero-title editable-target" data-path="orderPage.orderHeroTitle" data-multiline="true" data-label="Order Hero Headline (You can change this)">${nl2br(state.orderPage.orderHeroTitle)}</h1>
-          <p class="hero-subtitle editable-target" data-path="orderPage.orderHeroSub" data-multiline="true" data-label="Order Hero Subtitle (You can change this)">${escapeHtml(state.orderPage.orderHeroSub)}</p>
+          <h1 class="hero-title editable-target" data-path="orderPage.orderHeroTitle" data-multiline="true" data-label="Order Hero Headline (You can change this)">${nl2br(o.orderHeroTitle)}</h1>
+          <p class="hero-subtitle editable-target" data-path="orderPage.orderHeroSub" data-multiline="true" data-label="Order Hero Subtitle (You can change this)">${escapeHtml(o.orderHeroSub)}</p>
         `;
         heroMetrics.innerHTML = `
           <div class="metric-item editable-target" data-val-path="orderPage.m1Val" data-lbl-path="orderPage.m1Lbl" data-label="Order Stat 01 (You can change this)">
-            <span class="metric-value">${escapeHtml(state.orderPage.m1Val)}</span>
-            <span class="metric-label">${escapeHtml(state.orderPage.m1Lbl)}</span>
+            <span class="metric-value">${escapeHtml(o.m1Val)}</span>
+            <span class="metric-label">${escapeHtml(o.m1Lbl)}</span>
           </div>
           <div class="metric-item editable-target" data-val-path="orderPage.m2Val" data-lbl-path="orderPage.m2Lbl" data-label="Order Stat 02 (You can change this)">
-            <span class="metric-value">${escapeHtml(state.orderPage.m2Val)}</span>
-            <span class="metric-label">${escapeHtml(state.orderPage.m2Lbl)}</span>
+            <span class="metric-value">${escapeHtml(o.m2Val)}</span>
+            <span class="metric-label">${escapeHtml(o.m2Lbl)}</span>
           </div>
           <div class="metric-item editable-target" data-val-path="orderPage.m3Val" data-lbl-path="orderPage.m3Lbl" data-label="Order Stat 03 (You can change this)">
-            <span class="metric-value">${escapeHtml(state.orderPage.m3Val)}</span>
-            <span class="metric-label">${escapeHtml(state.orderPage.m3Lbl)}</span>
+            <span class="metric-value">${escapeHtml(o.m3Val)}</span>
+            <span class="metric-label">${escapeHtml(o.m3Lbl)}</span>
           </div>
         `;
         bodyContainer.innerHTML = `
           <section class="editorial-section">
             <div class="editorial-top-row">
               <div class="section-index-wrap">
-                <span class="section-num editable-target" data-path="orderPage.secNum" data-label="Order Section Number (You can change this)">${escapeHtml(state.orderPage.secNum)}</span>
-                <span class="section-tag editable-target" data-path="orderPage.secTag" data-label="Order Section Tag (You can change this)">${escapeHtml(state.orderPage.secTag)}</span>
+                <span class="section-num editable-target" data-path="orderPage.secNum" data-label="Order Section Number (You can change this)">${escapeHtml(o.secNum)}</span>
+                <span class="section-tag editable-target" data-path="orderPage.secTag" data-label="Order Section Tag (You can change this)">${escapeHtml(o.secTag)}</span>
               </div>
-              <h2 class="editorial-headline editable-target" data-path="orderPage.orderSectionHeadline" data-label="Order Headline (You can change this)">${escapeHtml(state.orderPage.orderSectionHeadline)}</h2>
-              <p class="editorial-side-note editable-target" data-path="orderPage.orderSideNote" data-multiline="true" data-label="Order Side Note (You can change this)">${escapeHtml(state.orderPage.orderSideNote)}</p>
+              <h2 class="editorial-headline editable-target" data-path="orderPage.orderSectionHeadline" data-label="Order Headline (You can change this)">${escapeHtml(o.orderSectionHeadline)}</h2>
+              <p class="editorial-side-note editable-target" data-path="orderPage.orderSideNote" data-multiline="true" data-label="Order Side Note (You can change this)">${escapeHtml(o.orderSideNote)}</p>
             </div>
-            <div class="two-col-cards">
-              <div class="preview-card">
-                <div class="project-meta editable-target" data-path="orderPage.card1Meta" data-label="Configurator Card Label (You can change this)">${escapeHtml(state.orderPage.card1Meta)}</div>
-                <p class="project-desc editable-target" data-path="orderPage.card1Desc" data-multiline="true" data-label="Configurator Card Copy (You can change this)">${escapeHtml(state.orderPage.card1Desc)}</p>
-                <span class="project-badge editable-target" data-path="orderPage.card1Badge" data-label="Configurator Card Note (You can change this)">${escapeHtml(state.orderPage.card1Badge)}</span>
+
+            <div class="order-layout">
+              <div class="config-stack">
+                <div class="config-block">
+                  <h3 class="project-title editable-target" data-path="orderPage.b1Title" data-label="Block 1 Heading (You can change this)">${escapeHtml(o.b1Title)}</h3>
+                  <p class="project-desc editable-target" data-path="orderPage.b1Sub" data-label="Block 1 Subheading (You can change this)">${escapeHtml(o.b1Sub)}</p>
+                  <div class="config-grid-3">
+                    <div class="mock-field">
+                      <span class="mock-field-lbl editable-target" data-path="orderPage.lblClient" data-label="Client Field Label (You can change this)">${escapeHtml(o.lblClient)}</span>
+                      <span class="mock-field-val editable-target" data-path="orderPage.valClient" data-label="Client Placeholder (You can change this)">${escapeHtml(o.valClient)}</span>
+                    </div>
+                    <div class="mock-field">
+                      <span class="mock-field-lbl editable-target" data-path="orderPage.lblLighting" data-label="Lighting Field Label (You can change this)">${escapeHtml(o.lblLighting)}</span>
+                      <span class="mock-field-val editable-target" data-path="orderPage.valLighting" data-label="Lighting Option (You can change this)">${escapeHtml(o.valLighting)}</span>
+                    </div>
+                    <div class="mock-field">
+                      <span class="mock-field-lbl editable-target" data-path="orderPage.lblDesign" data-label="Design Field Label (You can change this)">${escapeHtml(o.lblDesign)}</span>
+                      <span class="mock-field-val editable-target" data-path="orderPage.valDesign" data-label="Design Option (You can change this)">${escapeHtml(o.valDesign)}</span>
+                    </div>
+                  </div>
+                  <div class="mock-field" style="margin-top: 12px;">
+                    <span class="mock-field-lbl editable-target" data-path="orderPage.lblWant" data-label="Project Brief Label (You can change this)">${escapeHtml(o.lblWant)}</span>
+                    <span class="mock-field-val editable-target" data-path="orderPage.valWant" data-multiline="true" data-label="Project Brief Sample Text (You can change this)">${escapeHtml(o.valWant)}</span>
+                  </div>
+                </div>
+
+                <div class="config-block">
+                  <h3 class="project-title editable-target" data-path="orderPage.b2Title" data-label="Block 2 Heading (You can change this)">${escapeHtml(o.b2Title)}</h3>
+                  <p class="project-desc editable-target" data-path="orderPage.b2Sub" data-label="Block 2 Subheading (You can change this)">${escapeHtml(o.b2Sub)}</p>
+                  <div class="choice-rows">
+                    <div class="choice-row">
+                      <div>
+                        <strong class="editable-target" data-path="orderPage.optBe1Title" data-label="Backend Tier 1 Title (You can change this)">${escapeHtml(o.optBe1Title)}</strong>
+                        <small class="editable-target" data-path="orderPage.optBe1Sub" data-label="Backend Tier 1 Subtext (You can change this)">${escapeHtml(o.optBe1Sub)}</small>
+                      </div>
+                      <span class="delta-pill editable-target" data-path="orderPage.optBe1Badge" data-label="Backend Tier 1 Badge (You can change this)">${escapeHtml(o.optBe1Badge)}</span>
+                    </div>
+                    <div class="choice-row">
+                      <div>
+                        <strong class="editable-target" data-path="orderPage.optBe2Title" data-label="Backend Tier 2 Title (You can change this)">${escapeHtml(o.optBe2Title)}</strong>
+                        <small class="editable-target" data-path="orderPage.optBe2Sub" data-label="Backend Tier 2 Subtext (You can change this)">${escapeHtml(o.optBe2Sub)}</small>
+                      </div>
+                      <span class="delta-pill editable-target" data-path="orderPage.optBe2Badge" data-label="Backend Tier 2 Badge (You can change this)">${escapeHtml(o.optBe2Badge)}</span>
+                    </div>
+                    <div class="choice-row">
+                      <div>
+                        <strong class="editable-target" data-path="orderPage.optBe3Title" data-label="Backend Tier 3 Title (You can change this)">${escapeHtml(o.optBe3Title)}</strong>
+                        <small class="editable-target" data-path="orderPage.optBe3Sub" data-label="Backend Tier 3 Subtext (You can change this)">${escapeHtml(o.optBe3Sub)}</small>
+                      </div>
+                      <span class="delta-pill editable-target" data-path="orderPage.optBe3Badge" data-label="Backend Tier 3 Badge (You can change this)">${escapeHtml(o.optBe3Badge)}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="config-block">
+                  <h3 class="project-title editable-target" data-path="orderPage.b3Title" data-label="Block 3 Heading (You can change this)">${escapeHtml(o.b3Title)}</h3>
+                  <p class="project-desc editable-target" data-path="orderPage.b3Sub" data-label="Block 3 Subheading (You can change this)">${escapeHtml(o.b3Sub)}</p>
+                  <div class="choice-rows">
+                    <div class="choice-row">
+                      <span class="editable-target" data-path="orderPage.adj1Title" data-label="Adjustment 1 Name (You can change this)">${escapeHtml(o.adj1Title)}</span>
+                      <span class="delta-pill editable-target" data-path="orderPage.adj1Badge" data-label="Adjustment 1 Price (You can change this)">${escapeHtml(o.adj1Badge)}</span>
+                    </div>
+                    <div class="choice-row">
+                      <span class="editable-target" data-path="orderPage.adj2Title" data-label="Adjustment 2 Name (You can change this)">${escapeHtml(o.adj2Title)}</span>
+                      <span class="delta-pill editable-target" data-path="orderPage.adj2Badge" data-label="Adjustment 2 Price (You can change this)">${escapeHtml(o.adj2Badge)}</span>
+                    </div>
+                    <div class="choice-row">
+                      <span class="editable-target" data-path="orderPage.adj3Title" data-label="Adjustment 3 Name (You can change this)">${escapeHtml(o.adj3Title)}</span>
+                      <span class="delta-pill editable-target" data-path="orderPage.adj3Badge" data-label="Adjustment 3 Price (You can change this)">${escapeHtml(o.adj3Badge)}</span>
+                    </div>
+                    <div class="choice-row">
+                      <span class="editable-target" data-path="orderPage.adj4Title" data-label="Adjustment 4 Name (You can change this)">${escapeHtml(o.adj4Title)}</span>
+                      <span class="delta-pill editable-target" data-path="orderPage.adj4Badge" data-label="Adjustment 4 Price (You can change this)">${escapeHtml(o.adj4Badge)}</span>
+                    </div>
+                    <div class="choice-row">
+                      <span class="editable-target" data-path="orderPage.adj5Title" data-label="Deduction 1 Name (You can change this)">${escapeHtml(o.adj5Title)}</span>
+                      <span class="delta-pill minus editable-target" data-path="orderPage.adj5Badge" data-label="Deduction 1 Price (You can change this)">${escapeHtml(o.adj5Badge)}</span>
+                    </div>
+                    <div class="choice-row">
+                      <span class="editable-target" data-path="orderPage.adj6Title" data-label="Deduction 2 Name (You can change this)">${escapeHtml(o.adj6Title)}</span>
+                      <span class="delta-pill minus editable-target" data-path="orderPage.adj6Badge" data-label="Deduction 2 Price (You can change this)">${escapeHtml(o.adj6Badge)}</span>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="preview-card">
-                <div class="project-meta editable-target" data-path="orderPage.card2Meta" data-label="Order CTA Card Label (You can change this)">${escapeHtml(state.orderPage.card2Meta)}</div>
-                <h3 class="project-title editable-target" data-path="orderPage.orderCtaLabel" data-label="Order Submit Button Text (You can change this — doesn't send order)">${escapeHtml(state.orderPage.orderCtaLabel)}</h3>
-                <p class="project-desc editable-target" data-path="orderPage.card2Desc" data-multiline="true" data-label="Order CTA Card Copy (You can change this)">${escapeHtml(state.orderPage.card2Desc)}</p>
-                <span class="project-badge editable-target" data-path="orderPage.card2Badge" data-label="Order CTA Card Note (You can change this)">${escapeHtml(state.orderPage.card2Badge)}</span>
-              </div>
+
+              <aside class="summary-box">
+                <div class="project-meta editable-target" data-path="orderPage.sumHeading" data-label="Summary Heading (You can change this)">${escapeHtml(o.sumHeading)}</div>
+                <div class="project-desc editable-target" data-path="orderPage.sumSub" data-label="Summary Subheading (You can change this)">${escapeHtml(o.sumSub)}</div>
+                <div class="summary-big editable-target" data-path="orderPage.sumPrice" data-label="Summary Total Readout (You can change this)">${escapeHtml(o.sumPrice)}</div>
+                <div class="project-desc editable-target" data-path="orderPage.sumRange" data-label="Summary Price Range (You can change this)">${escapeHtml(o.sumRange)}</div>
+                <ul class="summary-lines">
+                  <li>
+                    <span class="editable-target" data-path="orderPage.sumLine1Lbl" data-label="Line 1 Label (You can change this)">${escapeHtml(o.sumLine1Lbl)}</span>
+                    <strong class="editable-target" data-path="orderPage.sumLine1Val" data-label="Line 1 Value (You can change this)">${escapeHtml(o.sumLine1Val)}</strong>
+                  </li>
+                  <li>
+                    <span class="editable-target" data-path="orderPage.sumLine2Lbl" data-label="Line 2 Label (You can change this)">${escapeHtml(o.sumLine2Lbl)}</span>
+                    <strong class="editable-target" data-path="orderPage.sumLine2Val" data-label="Line 2 Value (You can change this)">${escapeHtml(o.sumLine2Val)}</strong>
+                  </li>
+                  <li>
+                    <span class="editable-target" data-path="orderPage.sumLine3Lbl" data-label="Line 3 Label (You can change this)">${escapeHtml(o.sumLine3Lbl)}</span>
+                    <strong class="editable-target" data-path="orderPage.sumLine3Val" data-label="Line 3 Value (You can change this)">${escapeHtml(o.sumLine3Val)}</strong>
+                  </li>
+                </ul>
+                <div class="mock-submit-btn editable-target" data-path="orderPage.orderCtaLabel" data-label="Order Button Label (You can change this — doesn't open WhatsApp)">${escapeHtml(o.orderCtaLabel)}</div>
+                <p class="project-desc editable-target" data-path="orderPage.sumNote" data-multiline="true" data-label="Summary Footer Note (You can change this)">${escapeHtml(o.sumNote)}</p>
+              </aside>
             </div>
           </section>
         `;
