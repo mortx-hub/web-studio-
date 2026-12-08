@@ -234,8 +234,7 @@
       outline: 2px solid #e6c896 !important;
       background-color: rgba(230, 200, 150, 0.16) !important;
     }
-
-    .hero-stage {
+        .hero-stage {
       position: relative;
       width: 100%;
       min-height: 820px;
@@ -800,6 +799,10 @@
       stat2Label: "Admin Ownership",
       stat3Value: "$50",
       stat3Label: "Starting Build Price",
+      homeLabels: {
+        sec01Num: "01",
+        sec02Num: "02"
+      },
       overviewLabel: "About us",
       overviewTitle: "Build with purpose. Design with heart.",
       overviewSideNote: "Let's create a website that's not just clean—but built for your brand and editable anytime.",
@@ -816,30 +819,71 @@
       orderPage: {
         orderHeroTitle: "Configure your\ncustom build",
         orderHeroSub: "Start at $50 base, pick your design feel, add or deduct options, choose backend scale, and send your order straight to WhatsApp.",
+        m1Val: "$50",
+        m1Lbl: "Base Website",
+        m2Val: "+50% / 2x",
+        m2Lbl: "Backend Tiers",
+        m3Val: "$0/mo",
+        m3Lbl: "Default Hosting",
+        secNum: "01",
+        secTag: "Configurator",
         orderSectionHeadline: "Tailor every detail before you send.",
         orderSideNote: "Your live summary calculates the exact build estimate and prepares a ready-to-send WhatsApp brief to 03313544552.",
-        orderCtaLabel: "Order Now via WhatsApp"
+        card1Meta: "Configurator Controls (Preview Only)",
+        card1Desc: "Style options ($0 / +$10 / +$15), Backend tiers (1x / +50% / 2x), Add/Deduct toggles, and client notes appear on the live Order page.",
+        card1Badge: "Order form does not submit in Admin",
+        card2Meta: "Order Button Label (Editable)",
+        orderCtaLabel: "Order Now via WhatsApp",
+        card2Desc: "Tap the title above to change the WhatsApp button text.",
+        card2Badge: "WhatsApp trigger disabled here"
       },
       description: {
         descTitle: "How it works.\nWhat you own.",
         descLead: "A clear breakdown of how your website is built, how you edit your own content in the admin panel, and why there are no monthly hosting or domain charges unless you choose a personal custom domain.",
+        m1Val: "01",
+        m1Lbl: "Your Own Website",
+        m2Val: "02",
+        m2Lbl: "Admin Self-Editing",
+        m3Val: "$0/mo",
+        m3Lbl: "Hosting & Domain",
+        part1Num: "01",
+        part1Tag: "Your Website",
         part1Title: "You get your own dedicated website.",
+        part1Note: "Responsive across desktop and mobile.",
         part1BodyA: "When you build with Mortx Web Studio, you get your own dedicated website tailored to your brand, showcase, portfolio, or custom workflow.",
         part1BodyB: "Every page loads fast and adapts cleanly across phones, tablets, and widescreen displays so visitors can explore effortlessly.",
+        part2Num: "02",
+        part2Tag: "Admin Panel",
         part2Title: "Log in to edit your content yourself.",
+        part2Note: "Edit content directly without touching raw code.",
         part2BodyA: "Your site pairs with an admin panel where you sign in with your account credentials to update editable text, slots, and visual settings directly.",
         part2BodyB: "Changes save directly to Cloud Firestore so your live website reflects updates right away whenever you want to refresh something.",
+        part3Num: "03",
+        part3Tag: "Hosting & Domain",
         part3Title: "No monthly hosting or domain bills.",
+        part3Note: "Free hosting unless you pick a personal domain.",
         part3BodyA: "Your website runs on free hosting and database tiers with no recurring monthly hosting or domain fees required to stay live.",
         part3BodyB: "You only pay for a domain if you specifically choose to buy and connect a personal custom domain name (such as your own .com)."
       },
       about: {
         aboutHeroTitle: "About Mortx\nWeb Studio.",
         aboutHeroLead: "We build clean, responsive websites with live content controls so creators, founders, and small brands can launch fast and update their work anytime.",
+        m1Val: "Fast",
+        m1Lbl: "Clean Builds",
+        m2Val: "Live",
+        m2Lbl: "Firestore Sync",
+        m3Val: "Direct",
+        m3Lbl: "WhatsApp Support",
+        sec1Num: "01",
+        sec1Tag: "What We Do",
         whatWeDoTitle: "Crafted websites with real control.",
+        sec1Note: "Focused on clarity and easy updates.",
         whatWeDoBody: "Mortx Web Studio designs and builds dedicated websites for projects, portfolios, and growing brands—paired with an admin panel so you can update content yourself.",
         howWeBuildBody: "We keep front-end code lightweight and structured, connect editable slots and pages to Cloud Firestore, and test layouts across mobile and desktop screens before handoff.",
-        contactTitle: "Start a conversation directly."
+        sec2Num: "02",
+        sec2Tag: "Contact",
+        contactTitle: "Start a conversation directly.",
+        sec2Note: "WhatsApp line: +92 331 3544552 (link disabled in editor)."
       }
     };
 
@@ -923,7 +967,7 @@
       const bodyContainer = document.getElementById("pageBodyContainer");
 
       if (currentPage === "home") {
-        document.getElementById("activePageHint").textContent = "Editing: Home Page (index.html)";
+        document.getElementById("activePageHint").textContent = "Editing: Home Page (index.html) — Every text, stat & slot is editable";
         heroCopy.innerHTML = `
           <h1 class="hero-title editable-target" data-path="heroTitle" data-multiline="true" data-label="Home Hero Headline (You can change this)">${nl2br(state.heroTitle)}</h1>
           <p class="hero-subtitle editable-target" data-path="heroCopy" data-multiline="true" data-label="Home Hero Subtitle (You can change this)">${escapeHtml(state.heroCopy)}</p>
@@ -965,7 +1009,7 @@
           <section class="editorial-section">
             <div class="editorial-top-row">
               <div class="section-index-wrap">
-                <span class="section-num">01</span>
+                <span class="section-num editable-target" data-path="homeLabels.sec01Num" data-label="Section 01 Number (You can change this)">${escapeHtml(state.homeLabels.sec01Num)}</span>
                 <span class="section-tag editable-target" data-path="overviewLabel" data-label="Section 01 Tag (You can change this)">${escapeHtml(state.overviewLabel)}</span>
               </div>
               <h2 class="editorial-headline editable-target" data-path="overviewTitle" data-multiline="true" data-label="Section 01 Headline (You can change this)">${escapeHtml(state.overviewTitle)}</h2>
@@ -980,7 +1024,7 @@
           <section class="editorial-section">
             <div class="editorial-top-row">
               <div class="section-index-wrap">
-                <span class="section-num">02</span>
+                <span class="section-num editable-target" data-path="homeLabels.sec02Num" data-label="Section 02 Number (You can change this)">${escapeHtml(state.homeLabels.sec02Num)}</span>
                 <span class="section-tag editable-target" data-path="sectionLabel" data-label="Section 02 Tag (You can change this)">${escapeHtml(state.sectionLabel)}</span>
               </div>
               <h2 class="editorial-headline editable-target" data-path="sectionTitle" data-label="Section 02 Headline (You can change this)">${escapeHtml(state.sectionTitle)}</h2>
@@ -990,55 +1034,79 @@
           </section>
         `;
       } else if (currentPage === "order") {
-        document.getElementById("activePageHint").textContent = "Editing: Order Page (order.html)";
+        document.getElementById("activePageHint").textContent = "Editing: Order Page (order.html) — Every text, stat & card is editable";
         heroCopy.innerHTML = `
           <h1 class="hero-title editable-target" data-path="orderPage.orderHeroTitle" data-multiline="true" data-label="Order Hero Headline (You can change this)">${nl2br(state.orderPage.orderHeroTitle)}</h1>
           <p class="hero-subtitle editable-target" data-path="orderPage.orderHeroSub" data-multiline="true" data-label="Order Hero Subtitle (You can change this)">${escapeHtml(state.orderPage.orderHeroSub)}</p>
         `;
         heroMetrics.innerHTML = `
-          <div class="metric-item"><span class="metric-value">$50</span><span class="metric-label">Base Website</span></div>
-          <div class="metric-item"><span class="metric-value">+50% / 2x</span><span class="metric-label">Backend Tiers</span></div>
-          <div class="metric-item"><span class="metric-value">$0/mo</span><span class="metric-label">Default Hosting</span></div>
+          <div class="metric-item editable-target" data-val-path="orderPage.m1Val" data-lbl-path="orderPage.m1Lbl" data-label="Order Stat 01 (You can change this)">
+            <span class="metric-value">${escapeHtml(state.orderPage.m1Val)}</span>
+            <span class="metric-label">${escapeHtml(state.orderPage.m1Lbl)}</span>
+          </div>
+          <div class="metric-item editable-target" data-val-path="orderPage.m2Val" data-lbl-path="orderPage.m2Lbl" data-label="Order Stat 02 (You can change this)">
+            <span class="metric-value">${escapeHtml(state.orderPage.m2Val)}</span>
+            <span class="metric-label">${escapeHtml(state.orderPage.m2Lbl)}</span>
+          </div>
+          <div class="metric-item editable-target" data-val-path="orderPage.m3Val" data-lbl-path="orderPage.m3Lbl" data-label="Order Stat 03 (You can change this)">
+            <span class="metric-value">${escapeHtml(state.orderPage.m3Val)}</span>
+            <span class="metric-label">${escapeHtml(state.orderPage.m3Lbl)}</span>
+          </div>
         `;
         bodyContainer.innerHTML = `
           <section class="editorial-section">
             <div class="editorial-top-row">
-              <div class="section-index-wrap"><span class="section-num">01</span><span class="section-tag">Configurator</span></div>
+              <div class="section-index-wrap">
+                <span class="section-num editable-target" data-path="orderPage.secNum" data-label="Order Section Number (You can change this)">${escapeHtml(state.orderPage.secNum)}</span>
+                <span class="section-tag editable-target" data-path="orderPage.secTag" data-label="Order Section Tag (You can change this)">${escapeHtml(state.orderPage.secTag)}</span>
+              </div>
               <h2 class="editorial-headline editable-target" data-path="orderPage.orderSectionHeadline" data-label="Order Headline (You can change this)">${escapeHtml(state.orderPage.orderSectionHeadline)}</h2>
               <p class="editorial-side-note editable-target" data-path="orderPage.orderSideNote" data-multiline="true" data-label="Order Side Note (You can change this)">${escapeHtml(state.orderPage.orderSideNote)}</p>
             </div>
             <div class="two-col-cards">
               <div class="preview-card">
-                <div class="project-meta">Configurator Controls (Preview Only)</div>
-                <p class="project-desc">Style options ($0 / +$10 / +$15), Backend tiers (1x / +50% / 2x), Add/Deduct toggles, and client notes appear on the live Order page.</p>
-                <span class="project-badge">Order form does not submit in Admin</span>
+                <div class="project-meta editable-target" data-path="orderPage.card1Meta" data-label="Configurator Card Label (You can change this)">${escapeHtml(state.orderPage.card1Meta)}</div>
+                <p class="project-desc editable-target" data-path="orderPage.card1Desc" data-multiline="true" data-label="Configurator Card Copy (You can change this)">${escapeHtml(state.orderPage.card1Desc)}</p>
+                <span class="project-badge editable-target" data-path="orderPage.card1Badge" data-label="Configurator Card Note (You can change this)">${escapeHtml(state.orderPage.card1Badge)}</span>
               </div>
               <div class="preview-card">
-                <div class="project-meta">Order Button Label (Editable)</div>
+                <div class="project-meta editable-target" data-path="orderPage.card2Meta" data-label="Order CTA Card Label (You can change this)">${escapeHtml(state.orderPage.card2Meta)}</div>
                 <h3 class="project-title editable-target" data-path="orderPage.orderCtaLabel" data-label="Order Submit Button Text (You can change this — doesn't send order)">${escapeHtml(state.orderPage.orderCtaLabel)}</h3>
-                <p class="project-desc">Tap the title above to change the WhatsApp button text.</p>
-                <span class="project-badge">WhatsApp trigger disabled here</span>
+                <p class="project-desc editable-target" data-path="orderPage.card2Desc" data-multiline="true" data-label="Order CTA Card Copy (You can change this)">${escapeHtml(state.orderPage.card2Desc)}</p>
+                <span class="project-badge editable-target" data-path="orderPage.card2Badge" data-label="Order CTA Card Note (You can change this)">${escapeHtml(state.orderPage.card2Badge)}</span>
               </div>
             </div>
           </section>
         `;
-      } else if (currentPage === "services") {
-        document.getElementById("activePageHint").textContent = "Editing: Services / How It Works (description.html)";
+            } else if (currentPage === "services") {
+        document.getElementById("activePageHint").textContent = "Editing: Services / How It Works (description.html) — Every text & stat is editable";
         heroCopy.innerHTML = `
           <h1 class="hero-title editable-target" data-path="description.descTitle" data-multiline="true" data-label="Services Hero Headline (You can change this)">${nl2br(state.description.descTitle)}</h1>
           <p class="hero-subtitle editable-target" data-path="description.descLead" data-multiline="true" data-label="Services Hero Lead (You can change this)">${escapeHtml(state.description.descLead)}</p>
         `;
         heroMetrics.innerHTML = `
-          <div class="metric-item"><span class="metric-value">01</span><span class="metric-label">Your Own Website</span></div>
-          <div class="metric-item"><span class="metric-value">02</span><span class="metric-label">Admin Self-Editing</span></div>
-          <div class="metric-item"><span class="metric-value">$0/mo</span><span class="metric-label">Hosting &amp; Domain</span></div>
+          <div class="metric-item editable-target" data-val-path="description.m1Val" data-lbl-path="description.m1Lbl" data-label="Services Stat 01 (You can change this)">
+            <span class="metric-value">${escapeHtml(state.description.m1Val)}</span>
+            <span class="metric-label">${escapeHtml(state.description.m1Lbl)}</span>
+          </div>
+          <div class="metric-item editable-target" data-val-path="description.m2Val" data-lbl-path="description.m2Lbl" data-label="Services Stat 02 (You can change this)">
+            <span class="metric-value">${escapeHtml(state.description.m2Val)}</span>
+            <span class="metric-label">${escapeHtml(state.description.m2Lbl)}</span>
+          </div>
+          <div class="metric-item editable-target" data-val-path="description.m3Val" data-lbl-path="description.m3Lbl" data-label="Services Stat 03 (You can change this)">
+            <span class="metric-value">${escapeHtml(state.description.m3Val)}</span>
+            <span class="metric-label">${escapeHtml(state.description.m3Lbl)}</span>
+          </div>
         `;
         bodyContainer.innerHTML = `
           <section class="editorial-section">
             <div class="editorial-top-row">
-              <div class="section-index-wrap"><span class="section-num">01</span><span class="section-tag">Your Website</span></div>
+              <div class="section-index-wrap">
+                <span class="section-num editable-target" data-path="description.part1Num" data-label="Part 01 Number (You can change this)">${escapeHtml(state.description.part1Num)}</span>
+                <span class="section-tag editable-target" data-path="description.part1Tag" data-label="Part 01 Tag (You can change this)">${escapeHtml(state.description.part1Tag)}</span>
+              </div>
               <h2 class="editorial-headline editable-target" data-path="description.part1Title" data-label="Part 01 Headline (You can change this)">${escapeHtml(state.description.part1Title)}</h2>
-              <p class="editorial-side-note">Responsive across desktop and mobile.</p>
+              <p class="editorial-side-note editable-target" data-path="description.part1Note" data-multiline="true" data-label="Part 01 Side Note (You can change this)">${escapeHtml(state.description.part1Note)}</p>
             </div>
             <div class="editorial-bottom-cols">
               <div class="spacer-col"></div>
@@ -1048,9 +1116,12 @@
           </section>
           <section class="editorial-section">
             <div class="editorial-top-row">
-              <div class="section-index-wrap"><span class="section-num">02</span><span class="section-tag">Admin Panel</span></div>
+              <div class="section-index-wrap">
+                <span class="section-num editable-target" data-path="description.part2Num" data-label="Part 02 Number (You can change this)">${escapeHtml(state.description.part2Num)}</span>
+                <span class="section-tag editable-target" data-path="description.part2Tag" data-label="Part 02 Tag (You can change this)">${escapeHtml(state.description.part2Tag)}</span>
+              </div>
               <h2 class="editorial-headline editable-target" data-path="description.part2Title" data-label="Part 02 Headline (You can change this)">${escapeHtml(state.description.part2Title)}</h2>
-              <p class="editorial-side-note">Edit content directly without touching raw code.</p>
+              <p class="editorial-side-note editable-target" data-path="description.part2Note" data-multiline="true" data-label="Part 02 Side Note (You can change this)">${escapeHtml(state.description.part2Note)}</p>
             </div>
             <div class="editorial-bottom-cols">
               <div class="spacer-col"></div>
@@ -1060,9 +1131,12 @@
           </section>
           <section class="editorial-section">
             <div class="editorial-top-row">
-              <div class="section-index-wrap"><span class="section-num">03</span><span class="section-tag">Hosting &amp; Domain</span></div>
+              <div class="section-index-wrap">
+                <span class="section-num editable-target" data-path="description.part3Num" data-label="Part 03 Number (You can change this)">${escapeHtml(state.description.part3Num)}</span>
+                <span class="section-tag editable-target" data-path="description.part3Tag" data-label="Part 03 Tag (You can change this)">${escapeHtml(state.description.part3Tag)}</span>
+              </div>
               <h2 class="editorial-headline editable-target" data-path="description.part3Title" data-label="Part 03 Headline (You can change this)">${escapeHtml(state.description.part3Title)}</h2>
-              <p class="editorial-side-note">Free hosting unless you pick a personal domain.</p>
+              <p class="editorial-side-note editable-target" data-path="description.part3Note" data-multiline="true" data-label="Part 03 Side Note (You can change this)">${escapeHtml(state.description.part3Note)}</p>
             </div>
             <div class="editorial-bottom-cols">
               <div class="spacer-col"></div>
@@ -1072,22 +1146,34 @@
           </section>
         `;
       } else if (currentPage === "about") {
-        document.getElementById("activePageHint").textContent = "Editing: About Page (about.html)";
+        document.getElementById("activePageHint").textContent = "Editing: About Page (about.html) — Every text & stat is editable";
         heroCopy.innerHTML = `
           <h1 class="hero-title editable-target" data-path="about.aboutHeroTitle" data-multiline="true" data-label="About Hero Headline (You can change this)">${nl2br(state.about.aboutHeroTitle)}</h1>
           <p class="hero-subtitle editable-target" data-path="about.aboutHeroLead" data-multiline="true" data-label="About Hero Lead (You can change this)">${escapeHtml(state.about.aboutHeroLead)}</p>
         `;
         heroMetrics.innerHTML = `
-          <div class="metric-item"><span class="metric-value">Fast</span><span class="metric-label">Clean Builds</span></div>
-          <div class="metric-item"><span class="metric-value">Live</span><span class="metric-label">Firestore Sync</span></div>
-          <div class="metric-item"><span class="metric-value">Direct</span><span class="metric-label">WhatsApp Support</span></div>
+          <div class="metric-item editable-target" data-val-path="about.m1Val" data-lbl-path="about.m1Lbl" data-label="About Stat 01 (You can change this)">
+            <span class="metric-value">${escapeHtml(state.about.m1Val)}</span>
+            <span class="metric-label">${escapeHtml(state.about.m1Lbl)}</span>
+          </div>
+          <div class="metric-item editable-target" data-val-path="about.m2Val" data-lbl-path="about.m2Lbl" data-label="About Stat 02 (You can change this)">
+            <span class="metric-value">${escapeHtml(state.about.m2Val)}</span>
+            <span class="metric-label">${escapeHtml(state.about.m2Lbl)}</span>
+          </div>
+          <div class="metric-item editable-target" data-val-path="about.m3Val" data-lbl-path="about.m3Lbl" data-label="About Stat 03 (You can change this)">
+            <span class="metric-value">${escapeHtml(state.about.m3Val)}</span>
+            <span class="metric-label">${escapeHtml(state.about.m3Lbl)}</span>
+          </div>
         `;
         bodyContainer.innerHTML = `
           <section class="editorial-section">
             <div class="editorial-top-row">
-              <div class="section-index-wrap"><span class="section-num">01</span><span class="section-tag">What We Do</span></div>
+              <div class="section-index-wrap">
+                <span class="section-num editable-target" data-path="about.sec1Num" data-label="About Section 01 Number (You can change this)">${escapeHtml(state.about.sec1Num)}</span>
+                <span class="section-tag editable-target" data-path="about.sec1Tag" data-label="About Section 01 Tag (You can change this)">${escapeHtml(state.about.sec1Tag)}</span>
+              </div>
               <h2 class="editorial-headline editable-target" data-path="about.whatWeDoTitle" data-label="What We Do Headline (You can change this)">${escapeHtml(state.about.whatWeDoTitle)}</h2>
-              <p class="editorial-side-note">Focused on clarity and easy updates.</p>
+              <p class="editorial-side-note editable-target" data-path="about.sec1Note" data-multiline="true" data-label="About Section 01 Note (You can change this)">${escapeHtml(state.about.sec1Note)}</p>
             </div>
             <div class="editorial-bottom-cols">
               <div class="spacer-col"></div>
@@ -1097,16 +1183,19 @@
           </section>
           <section class="editorial-section">
             <div class="editorial-top-row">
-              <div class="section-index-wrap"><span class="section-num">02</span><span class="section-tag">Contact</span></div>
+              <div class="section-index-wrap">
+                <span class="section-num editable-target" data-path="about.sec2Num" data-label="About Section 02 Number (You can change this)">${escapeHtml(state.about.sec2Num)}</span>
+                <span class="section-tag editable-target" data-path="about.sec2Tag" data-label="About Section 02 Tag (You can change this)">${escapeHtml(state.about.sec2Tag)}</span>
+              </div>
               <h2 class="editorial-headline editable-target" data-path="about.contactTitle" data-label="Contact Headline (You can change this)">${escapeHtml(state.about.contactTitle)}</h2>
-              <p class="editorial-side-note">WhatsApp line: +92 331 3544552 (link disabled in editor).</p>
+              <p class="editorial-side-note editable-target" data-path="about.sec2Note" data-multiline="true" data-label="Contact Note (You can change this)">${escapeHtml(state.about.sec2Note)}</p>
             </div>
           </section>
         `;
       }
 
       bindEditableClicks();
-      }
+          }
           function openInspectorFor(el) {
       document.querySelectorAll(".editable-target.is-selected").forEach((n) => n.classList.remove("is-selected"));
       el.classList.add("is-selected");
@@ -1271,6 +1360,7 @@
           state = {
             ...structuredClone(defaultState),
             ...d,
+            homeLabels: { ...structuredClone(defaultState.homeLabels), ...(d.homeLabels || {}) },
             slots: Array.isArray(d.slots) && d.slots.length ? d.slots : structuredClone(defaultState.slots),
             orderPage: { ...structuredClone(defaultState.orderPage), ...(d.orderPage || {}) },
             description: { ...structuredClone(defaultState.description), ...(d.description || {}) },
