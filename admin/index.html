@@ -21,11 +21,7 @@
       --radius-card: 16px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html {
       scroll-behavior: smooth;
@@ -41,7 +37,6 @@
       overflow-x: hidden;
     }
 
-    /* ================= LOGIN SCREEN ONLY (WHEN SIGNED OUT) ================= */
     .login-gate {
       min-height: 100vh;
       display: flex;
@@ -85,9 +80,7 @@
       line-height: 1.5;
     }
 
-    .login-field {
-      margin-bottom: 14px;
-    }
+    .login-field { margin-bottom: 14px; }
 
     .login-field label {
       display: block;
@@ -129,10 +122,7 @@
       min-height: 18px;
     }
 
-    /* ================= SIGNED-IN EDITOR SHELL ================= */
-    #editorWorkspace {
-      display: none;
-    }
+    #editorWorkspace { display: none; }
 
     .admin-topbar {
       position: sticky;
@@ -176,11 +166,7 @@
       gap: 10px;
     }
 
-    .page-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .page-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .page-tab {
       padding: 7px 14px;
@@ -200,16 +186,9 @@
       border-color: #f7f6f2;
     }
 
-    .page-hint {
-      font-size: 12px;
-      color: rgba(249, 248, 245, 0.72);
-    }
+    .page-hint { font-size: 12px; color: rgba(249, 248, 245, 0.72); }
 
-    .admin-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .admin-actions { display: flex; align-items: center; gap: 10px; }
 
     .btn-save {
       padding: 8px 16px;
@@ -234,7 +213,6 @@
       cursor: pointer;
     }
 
-    /* ================= EDITABLE TARGETS ================= */
     .editable-target {
       cursor: pointer;
       outline: 1px dashed transparent;
@@ -257,7 +235,6 @@
       background-color: rgba(230, 200, 150, 0.16) !important;
     }
 
-    /* ================= SUNLIT HERO & WORKSTATION ================= */
     .hero-stage {
       position: relative;
       width: 100%;
@@ -369,22 +346,10 @@
       letter-spacing: -0.02em;
     }
 
-    .brand-icon {
-      width: 24px;
-      height: 18px;
-      display: inline-block;
-    }
+    .brand-icon { width: 24px; height: 18px; display: inline-block; }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .nav-links span {
-      color: rgba(255, 255, 255, 0.84);
-      font-size: 13px;
-    }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links span { color: rgba(255, 255, 255, 0.84); font-size: 13px; }
 
     .nav-cta {
       display: inline-flex;
@@ -468,12 +433,7 @@
       padding-top: 10px;
     }
 
-    .metric-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 6px;
-    }
+    .metric-item { display: flex; flex-direction: column; align-items: center; padding: 6px; }
 
     .metric-value {
       font-size: clamp(1.8rem, 3vw, 2.4rem);
@@ -492,7 +452,6 @@
       min-width: 130px;
     }
 
-    /* ================= EDITORIAL CONTENT & CARDS ================= */
     .editorial-container {
       max-width: 1180px;
       margin: 0 auto;
@@ -505,9 +464,7 @@
       margin-bottom: 84px;
     }
 
-    .editorial-section:last-child {
-      margin-bottom: 0;
-    }
+    .editorial-section:last-child { margin-bottom: 0; }
 
     .editorial-top-row {
       display: grid;
@@ -516,11 +473,7 @@
       align-items: start;
     }
 
-    .section-index-wrap {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-    }
+    .section-index-wrap { display: flex; align-items: flex-start; gap: 14px; }
 
     .section-num {
       font-size: clamp(2.8rem, 4.5vw, 3.9rem);
@@ -530,12 +483,7 @@
       color: var(--ink-dark);
     }
 
-    .section-tag {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--ink-dark);
-      padding-top: 4px;
-    }
+    .section-tag { font-size: 12px; font-weight: 500; color: var(--ink-dark); padding-top: 4px; }
 
     .editorial-headline {
       font-size: clamp(2.05rem, 3.6vw, 3.2rem);
@@ -546,12 +494,7 @@
       max-width: 500px;
     }
 
-    .editorial-side-note {
-      font-size: 13px;
-      line-height: 1.6;
-      color: var(--ink-muted);
-      padding-top: 6px;
-    }
+    .editorial-side-note { font-size: 13px; line-height: 1.6; color: var(--ink-muted); padding-top: 6px; }
 
     .editorial-bottom-cols {
       display: grid;
@@ -560,19 +503,9 @@
       margin-top: 52px;
     }
 
-    .editorial-body-col p {
-      font-size: 13.5px;
-      line-height: 1.68;
-      color: var(--ink-muted);
-      max-width: 360px;
-    }
+    .editorial-body-col p { font-size: 13.5px; line-height: 1.68; color: var(--ink-muted); max-width: 360px; }
 
-    .projects-grid {
-      margin-top: 48px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
+    .projects-grid { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 
     .project-card,
     .preview-card {
@@ -592,23 +525,12 @@
       overflow: hidden;
     }
 
-    .project-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .project-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
-    .project-thumb-placeholder {
-      padding: 18px;
-      font-size: 12px;
-      color: #5b5449;
-      text-align: center;
-    }
+    .project-thumb-placeholder { padding: 18px; font-size: 12px; color: #5b5449; text-align: center; }
 
     .project-body,
-    .preview-card {
-      padding: 22px;
-    }
+    .preview-card { padding: 22px; }
 
     .project-meta {
       font-size: 11px;
@@ -618,19 +540,9 @@
       margin-bottom: 6px;
     }
 
-    .project-title {
-      font-size: 18px;
-      font-weight: 500;
-      color: var(--ink-dark);
-      margin-bottom: 6px;
-    }
+    .project-title { font-size: 18px; font-weight: 500; color: var(--ink-dark); margin-bottom: 6px; }
 
-    .project-desc {
-      font-size: 13px;
-      line-height: 1.55;
-      color: var(--ink-muted);
-      margin-bottom: 14px;
-    }
+    .project-desc { font-size: 13px; line-height: 1.55; color: var(--ink-muted); margin-bottom: 14px; }
 
     .project-badge {
       display: inline-block;
@@ -641,14 +553,8 @@
       color: var(--ink-dark);
     }
 
-    .two-col-cards {
-      margin-top: 44px;
-      display: grid;
-      grid-template-columns: 1.3fr 0.9fr;
-      gap: 24px;
-    }
+    .two-col-cards { margin-top: 44px; display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 24px; }
 
-    /* ================= IN-PLACE CHANGE INSPECTOR DRAWER ================= */
     .inspector-bar {
       position: fixed;
       left: 16px;
@@ -666,9 +572,7 @@
       display: none;
     }
 
-    .inspector-bar.open {
-      display: block;
-    }
+    .inspector-bar.open { display: block; }
 
     .inspector-head {
       display: flex;
@@ -678,11 +582,7 @@
       margin-bottom: 12px;
     }
 
-    .inspector-tag {
-      font-size: 12px;
-      color: #f3d9a8;
-      font-weight: 500;
-    }
+    .inspector-tag { font-size: 12px; color: #f3d9a8; font-weight: 500; }
 
     .inspector-close {
       background: rgba(255, 255, 255, 0.12);
@@ -723,29 +623,20 @@
       .editorial-top-row,
       .editorial-bottom-cols,
       .projects-grid,
-      .two-col-cards {
-        grid-template-columns: 1fr;
-      }
-      .editorial-bottom-cols .spacer-col {
-        display: none;
-      }
+      .two-col-cards { grid-template-columns: 1fr; }
+      .editorial-bottom-cols .spacer-col { display: none; }
     }
 
     @media (max-width: 680px) {
-      .nav-links {
-        display: none;
-      }
-      .editorial-container {
-        padding: 64px 20px 155px;
-      }
+      .nav-links { display: none; }
+      .editorial-container { padding: 64px 20px 155px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ================= SIGNED-OUT LOGIN SCREEN ONLY ================= -->
   <section class="login-gate" id="loginGate">
-    <form class="login-card" id="adminLoginForm">
+    <form class="login-card" id="adminLoginForm" action="javascript:void(0)" novalidate>
       <div class="login-eyebrow">Mortx Web Studio • Admin</div>
       <h1>Sign in to edit</h1>
       <p>Enter your Firebase email and password to open the visual editor for all pages of your live website.</p>
@@ -762,9 +653,7 @@
     </form>
   </section>
 
-  <!-- ================= SIGNED-IN MULTI-PAGE VISUAL EDITOR ================= -->
   <div id="editorWorkspace">
-
     <div class="admin-topbar">
       <div class="admin-status">
         <span class="admin-pill">All Pages Visual Editor</span>
@@ -777,7 +666,6 @@
       </div>
     </div>
 
-    <!-- Page Switcher Bar -->
     <div class="page-switcher-bar">
       <div class="page-tabs" id="pageTabs">
         <button type="button" class="page-tab active" data-page="home">Home (index.html)</button>
@@ -788,7 +676,6 @@
       <div class="page-hint" id="activePageHint">Editing: Home Page</div>
     </div>
 
-    <!-- Shared Sunlit Hero & Workstation Header -->
     <header class="hero-stage">
       <div class="sunlight-beams"></div>
       <div class="wood-slats"></div>
@@ -798,7 +685,7 @@
       <div id="heroCustomOverlay" class="hero-custom-overlay"></div>
 
       <nav class="floating-nav" aria-label="Preview Navigation">
-        <div class="brand-mark editable-target" data-field="brandName" data-label="Brand Name (You can change this)">
+        <div class="brand-mark editable-target" data-path="brandName" data-label="Brand Name (You can change this)">
           <svg class="brand-icon" viewBox="0 0 32 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M2 20L9.5 3L16 15.5L22.5 3L30 20H24.5L22 13.5L16 20L10 13.5L7.5 20H2Z" fill="white"/>
           </svg>
@@ -813,15 +700,13 @@
           <span>Order</span>
         </div>
 
-        <div class="nav-cta editable-target" id="previewNavCta" data-field="secondaryCtaLabel" data-href-field="secondaryCtaHref" data-label="Top Order Button (You can change this — doesn't navigate or submit)">
+        <div class="nav-cta editable-target" id="previewNavCta" data-path="secondaryCtaLabel" data-href-path="secondaryCtaHref" data-label="Top Order Button (You can change this — doesn't navigate or submit)">
           Order Yours
         </div>
       </nav>
 
-      <!-- Page-Specific Hero Copy -->
       <div class="hero-copy-wrap" id="heroPageCopy"></div>
 
-      <!-- Studio Computer Workstation (Editable Hero Image) -->
       <div class="workstation-stage editable-target" id="previewWorkstation" data-image-field="heroImage" data-label="Hero Computer Workstation Image (You can change this)">
         <svg class="workstation-svg" viewBox="0 0 760 430" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Studio computer workstation">
           <defs>
@@ -860,14 +745,11 @@
         </svg>
       </div>
 
-      <!-- Page-Specific Metrics -->
       <div class="hero-metrics" id="heroPageMetrics"></div>
     </header>
 
-    <!-- Page-Specific Body Sections -->
     <main class="editorial-container" id="pageBodyContainer"></main>
 
-    <!-- Bottom Inspector Bar ("You can change this") -->
     <aside class="inspector-bar" id="inspectorBar">
       <div class="inspector-head">
         <span class="inspector-tag" id="inspectorTitle">You can change this</span>
@@ -875,11 +757,17 @@
       </div>
       <div class="inspector-fields" id="inspectorFields"></div>
     </aside>
-
   </div>
     <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+      setPersistence,
+      browserLocalPersistence
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -1012,8 +900,7 @@
       }
       obj[keys[keys.length - 1]] = val;
     }
-
-    function renderActivePage() {
+          function renderActivePage() {
       document.getElementById("previewBrandName").textContent = state.brandName;
       document.getElementById("previewNavCta").textContent = state.secondaryCtaLabel;
 
@@ -1173,7 +1060,54 @@
           </section>
           <section class="editorial-section">
             <div class="editorial-top-row">
-              <div class="    function openInspectorFor(el) {
+              <div class="section-index-wrap"><span class="section-num">03</span><span class="section-tag">Hosting &amp; Domain</span></div>
+              <h2 class="editorial-headline editable-target" data-path="description.part3Title" data-label="Part 03 Headline (You can change this)">${escapeHtml(state.description.part3Title)}</h2>
+              <p class="editorial-side-note">Free hosting unless you pick a personal domain.</p>
+            </div>
+            <div class="editorial-bottom-cols">
+              <div class="spacer-col"></div>
+              <div class="editorial-body-col"><p class="editable-target" data-path="description.part3BodyA" data-multiline="true" data-label="Part 03 Left Text (You can change this)">${escapeHtml(state.description.part3BodyA)}</p></div>
+              <div class="editorial-body-col"><p class="editable-target" data-path="description.part3BodyB" data-multiline="true" data-label="Part 03 Right Text (You can change this)">${escapeHtml(state.description.part3BodyB)}</p></div>
+            </div>
+          </section>
+        `;
+      } else if (currentPage === "about") {
+        document.getElementById("activePageHint").textContent = "Editing: About Page (about.html)";
+        heroCopy.innerHTML = `
+          <h1 class="hero-title editable-target" data-path="about.aboutHeroTitle" data-multiline="true" data-label="About Hero Headline (You can change this)">${nl2br(state.about.aboutHeroTitle)}</h1>
+          <p class="hero-subtitle editable-target" data-path="about.aboutHeroLead" data-multiline="true" data-label="About Hero Lead (You can change this)">${escapeHtml(state.about.aboutHeroLead)}</p>
+        `;
+        heroMetrics.innerHTML = `
+          <div class="metric-item"><span class="metric-value">Fast</span><span class="metric-label">Clean Builds</span></div>
+          <div class="metric-item"><span class="metric-value">Live</span><span class="metric-label">Firestore Sync</span></div>
+          <div class="metric-item"><span class="metric-value">Direct</span><span class="metric-label">WhatsApp Support</span></div>
+        `;
+        bodyContainer.innerHTML = `
+          <section class="editorial-section">
+            <div class="editorial-top-row">
+              <div class="section-index-wrap"><span class="section-num">01</span><span class="section-tag">What We Do</span></div>
+              <h2 class="editorial-headline editable-target" data-path="about.whatWeDoTitle" data-label="What We Do Headline (You can change this)">${escapeHtml(state.about.whatWeDoTitle)}</h2>
+              <p class="editorial-side-note">Focused on clarity and easy updates.</p>
+            </div>
+            <div class="editorial-bottom-cols">
+              <div class="spacer-col"></div>
+              <div class="editorial-body-col"><p class="editable-target" data-path="about.whatWeDoBody" data-multiline="true" data-label="What We Do Text (You can change this)">${escapeHtml(state.about.whatWeDoBody)}</p></div>
+              <div class="editorial-body-col"><p class="editable-target" data-path="about.howWeBuildBody" data-multiline="true" data-label="How We Build Text (You can change this)">${escapeHtml(state.about.howWeBuildBody)}</p></div>
+            </div>
+          </section>
+          <section class="editorial-section">
+            <div class="editorial-top-row">
+              <div class="section-index-wrap"><span class="section-num">02</span><span class="section-tag">Contact</span></div>
+              <h2 class="editorial-headline editable-target" data-path="about.contactTitle" data-label="Contact Headline (You can change this)">${escapeHtml(state.about.contactTitle)}</h2>
+              <p class="editorial-side-note">WhatsApp line: +92 331 3544552 (link disabled in editor).</p>
+            </div>
+          </section>
+        `;
+      }
+
+      bindEditableClicks();
+      }
+          function openInspectorFor(el) {
       document.querySelectorAll(".editable-target.is-selected").forEach((n) => n.classList.remove("is-selected"));
       el.classList.add("is-selected");
 
@@ -1275,18 +1209,31 @@
       document.querySelectorAll(".editable-target.is-selected").forEach((n) => n.classList.remove("is-selected"));
     });
 
-    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+    const loginForm = document.getElementById("adminLoginForm");
+    const loginBtn = document.getElementById("loginBtn");
+    const errEl = document.getElementById("loginError");
+
+    loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const errEl = document.getElementById("loginError");
+      e.stopPropagation();
       errEl.textContent = "";
+
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      if (!email || !password) {
+        errEl.textContent = "Please enter both email and password.";
+        return;
+      }
+
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Signing in...";
       try {
-        await signInWithEmailAndPassword(
-          auth,
-          document.getElementById("loginEmail").value.trim(),
-          document.getElementById("loginPassword").value
-        );
+        await setPersistence(auth, browserLocalPersistence);
+        await signInWithEmailAndPassword(auth, email, password);
       } catch (err) {
-        errEl.textContent = err.message || "Sign-in failed.";
+        errEl.textContent = err?.message || "Sign-in failed.";
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Sign In";
       }
     });
 
@@ -1308,6 +1255,8 @@
       const gate = document.getElementById("loginGate");
       const workspace = document.getElementById("editorWorkspace");
       if (!user) {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Sign In";
         gate.style.display = "flex";
         workspace.style.display = "none";
         return;
