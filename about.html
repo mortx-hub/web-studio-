@@ -41,11 +41,15 @@
       overflow-x: hidden;
     }
 
-    /* ================= HERO & SUNLIT STUDIO SCENE ================= */
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
     .hero-stage {
       position: relative;
       width: 100%;
-      min-height: 760px;
+      min-height: 680px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -93,7 +97,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 29%;
+      height: 28%;
       z-index: 2;
       background:
         linear-gradient(180deg, rgba(22, 16, 11, 0.55) 0%, rgba(36, 26, 18, 0.15) 28%, rgba(16, 11, 8, 0.72) 100%),
@@ -125,7 +129,6 @@
       display: none;
     }
 
-    /* ================= FLOATING GLASS NAVBAR ================= */
     .floating-nav {
       position: relative;
       z-index: 10;
@@ -149,7 +152,6 @@
       align-items: center;
       gap: 10px;
       color: #ffffff;
-      text-decoration: none;
       font-weight: 500;
       font-size: 14px;
       letter-spacing: -0.02em;
@@ -164,15 +166,13 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 24px;
     }
 
     .nav-links a {
       color: rgba(255, 255, 255, 0.84);
-      text-decoration: none;
       font-size: 13px;
       font-weight: 400;
-      letter-spacing: -0.01em;
       transition: color 0.2s ease;
     }
 
@@ -188,41 +188,33 @@
       padding: 10px 18px;
       background: #ffffff;
       color: var(--ink-dark);
-      text-decoration: none;
       font-size: 13px;
       font-weight: 500;
       border-radius: 9px;
-      transition: transform 0.2s ease, background 0.2s ease;
       white-space: nowrap;
     }
 
-    .nav-cta:hover {
-      background: #f2efe9;
-      transform: translateY(-1px);
-    }
-
-    /* ================= HERO COPY & COMPUTER WORKSTATION ================= */
     .hero-copy-wrap {
       position: relative;
       z-index: 8;
       text-align: center;
-      max-width: 700px;
-      margin-top: 34px;
+      max-width: 680px;
+      margin-top: 28px;
       padding: 0 12px;
     }
 
     .hero-title {
-      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      font-size: clamp(2.35rem, 5vw, 4.05rem);
       font-weight: 400;
       line-height: 1.07;
       letter-spacing: -0.035em;
       color: #ffffff;
-      text-shadow: 0 4px 28px rgba(24, 18, 12, 0.24);
+      text-shadow: 0 2px 24px rgba(15, 11, 7, 0.22);
     }
 
     .hero-subtitle {
-      margin: 16px auto 22px;
-      max-width: 540px;
+      margin: 14px auto 0;
+      max-width: 550px;
       font-size: 14.5px;
       line-height: 1.6;
       font-weight: 300;
@@ -234,7 +226,7 @@
       z-index: 7;
       width: 100%;
       max-width: 540px;
-      margin: 10px auto 6px;
+      margin: 16px auto 6px;
       display: flex;
       justify-content: center;
       align-items: flex-end;
@@ -242,9 +234,9 @@
 
     .workstation-svg {
       width: 100%;
-      max-width: 470px;
+      max-width: 460px;
       height: auto;
-      filter: drop-shadow(0 24px 30px rgba(14, 10, 6, 0.58));
+      filter: drop-shadow(0 26px 32px rgba(14, 10, 6, 0.56));
     }
 
     .hero-metrics {
@@ -266,7 +258,7 @@
     }
 
     .metric-value {
-      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-size: clamp(1.7rem, 2.8vw, 2.25rem);
       font-weight: 400;
       letter-spacing: -0.03em;
       color: #ffffff;
@@ -278,26 +270,14 @@
       padding-top: 8px;
       border-top: 1px solid rgba(255, 255, 255, 0.28);
       font-size: 12px;
-      font-weight: 400;
       color: rgba(255, 255, 255, 0.85);
       min-width: 130px;
     }
 
-    /* ================= EDITORIAL ABOUT & CONTACT SECTIONS ================= */
     .editorial-container {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 84px 40px 96px;
-    }
-
-    .editorial-section {
-      border-top: 1px solid var(--border-subtle);
-      padding-top: 44px;
-      margin-bottom: 84px;
-    }
-
-    .editorial-section:last-child {
-      margin-bottom: 0;
+      padding: 84px 40px 92px;
     }
 
     .editorial-top-row {
@@ -305,6 +285,9 @@
       grid-template-columns: 240px 1fr 290px;
       gap: 32px;
       align-items: start;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 40px;
+      margin-bottom: 44px;
     }
 
     .section-index-wrap {
@@ -329,12 +312,12 @@
     }
 
     .editorial-headline {
-      font-size: clamp(2.05rem, 3.6vw, 3.2rem);
+      font-size: clamp(2rem, 3.4vw, 3rem);
       font-weight: 400;
       line-height: 1.08;
       letter-spacing: -0.035em;
       color: var(--ink-dark);
-      max-width: 500px;
+      max-width: 480px;
     }
 
     .editorial-side-note {
@@ -344,136 +327,96 @@
       padding-top: 6px;
     }
 
-    .editorial-bottom-cols {
+    .about-grid {
       display: grid;
-      grid-template-columns: 240px 1fr 1fr;
-      gap: 32px;
-      margin-top: 52px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
     }
 
-    .editorial-body-col p {
-      font-size: 13.5px;
-      line-height: 1.68;
-      color: var(--ink-muted);
-      max-width: 360px;
-    }
-
-    .contact-card {
-      margin-top: 44px;
+    .about-card {
       background: var(--bg-card);
-      border: 1px solid rgba(24, 23, 21, 0.08);
       border-radius: var(--radius-card);
       padding: 28px;
+      border: 1px solid rgba(24, 23, 21, 0.08);
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      gap: 20px;
+      gap: 18px;
     }
 
-    .contact-card h3 {
-      font-size: 18px;
+    .about-card h2 {
+      font-size: 20px;
       font-weight: 500;
       letter-spacing: -0.02em;
-      margin-bottom: 6px;
+      color: var(--ink-dark);
+      margin-bottom: 10px;
     }
 
-    .contact-card p {
+    .about-card p {
       font-size: 13.5px;
+      line-height: 1.65;
       color: var(--ink-muted);
     }
 
-    .contact-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn-dark {
+    .contact-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 20px;
+      padding: 11px 18px;
       border-radius: 9px;
       background: var(--ink-dark);
       color: #ffffff;
-      text-decoration: none;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
-    }
-
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 20px;
-      border-radius: 9px;
-      background: #f7f6f2;
-      color: var(--ink-dark);
-      border: 1px solid rgba(24, 23, 21, 0.16);
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 500;
+      width: fit-content;
     }
 
     .studio-footer {
-      border-top: 1px solid var(--border-subtle);
-      padding: 40px;
       max-width: 1180px;
       margin: 0 auto;
+      padding: 26px 40px 56px;
+      border-top: 1px solid var(--border-subtle);
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 20px;
+      justify-content: space-between;
+      gap: 16px;
       font-size: 13px;
       color: var(--ink-muted);
     }
 
     .footer-links {
       display: flex;
-      gap: 24px;
-    }
-
-    .footer-links a {
-      color: var(--ink-dark);
-      text-decoration: none;
+      flex-wrap: wrap;
+      gap: 18px;
     }
 
     @media (max-width: 960px) {
       .editorial-top-row,
-      .editorial-bottom-cols {
+      .about-grid {
         grid-template-columns: 1fr;
-        gap: 24px;
-      }
-      .editorial-bottom-cols .spacer-col {
-        display: none;
       }
     }
 
     @media (max-width: 680px) {
       .floating-nav {
-        padding: 10px 14px;
+        padding: 8px 8px 8px 14px;
       }
+
       .nav-links {
         display: none;
       }
-      .hero-metrics {
-        gap: 10px;
-      }
-      .metric-label {
-        min-width: auto;
-        font-size: 11px;
-      }
-      .editorial-container {
-        padding: 64px 22px;
+
+      .editorial-container,
+      .studio-footer {
+        padding-left: 20px;
+        padding-right: 20px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- ================= HERO SECTION ================= -->
   <header class="hero-stage">
     <div class="sunlight-beams"></div>
     <div class="wood-slats"></div>
@@ -482,7 +425,6 @@
     <img id="heroCustomImg" class="hero-custom-bg" alt="Mortx Web Studio Workstation" />
     <div id="heroCustomOverlay" class="hero-custom-overlay"></div>
 
-    <!-- Floating Glass Navigation -->
     <nav class="floating-nav" aria-label="Primary Navigation">
       <a class="brand-mark" href="index.html">
         <svg class="brand-icon" viewBox="0 0 32 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -493,160 +435,119 @@
 
       <div class="nav-links">
         <a href="index.html">Home</a>
+        <a href="order.html">Order Yours</a>
+        <a href="description.html">How It Works</a>
         <a class="active" href="about.html">About</a>
-        <a href="index.html#projects">Projects</a>
-        <a href="description.html">Services</a>
-        <a href="#contact">Contact</a>
       </div>
 
       <a class="nav-cta" href="order.html">Order Yours</a>
     </nav>
 
-    <!-- Hero Headline -->
     <div class="hero-copy-wrap">
-      <h1 class="hero-title" id="aboutHeroTitle">About Mortx<br />Web Studio.</h1>
+      <h1 class="hero-title" id="aboutHeroTitle">About Mortx<br />Web Studio</h1>
       <p class="hero-subtitle" id="aboutHeroLead">
-        We build clean, responsive websites with live content controls so creators, founders, and small brands can launch fast and update their work anytime.
+        We craft clean, functional websites and live digital showcases with clear pricing, easy content editing, and direct studio support.
       </p>
     </div>
 
-    <!-- Compact Studio Computer Workstation -->
     <div class="workstation-stage" id="defaultWorkstation">
-      <svg class="workstation-svg" viewBox="0 0 760 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Studio computer workstation on warm wood desk">
+      <svg class="workstation-svg" viewBox="0 0 760 430" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Studio computer workstation on wooden desk">
         <defs>
-          <linearGradient id="deskTopA" x1="0" y1="245" x2="760" y2="285" gradientUnits="userSpaceOnUse">
+          <linearGradient id="deskTopAbt" x1="0" y1="290" x2="760" y2="335" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#8b6645"/>
             <stop offset="45%" stop-color="#a87e58"/>
             <stop offset="100%" stop-color="#5d422b"/>
           </linearGradient>
-          <linearGradient id="standA" x1="340" y1="180" x2="420" y2="252" gradientUnits="userSpaceOnUse">
+          <linearGradient id="standAbt" x1="340" y1="220" x2="420" y2="296" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#a9a59e"/>
-            <stop offset="50%" stop-color="#e8e5df"/>
+            <stop offset="45%" stop-color="#e8e5df"/>
             <stop offset="100%" stop-color="#8c877f"/>
           </linearGradient>
-          <linearGradient id="screenA" x1="195" y1="24" x2="565" y2="195" gradientUnits="userSpaceOnUse">
+          <linearGradient id="screenAbt" x1="195" y1="34" x2="565" y2="232" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#27231f"/>
-            <stop offset="100%" stop-color="#12100e"/>
+            <stop offset="100%" stop-color="#110f0d"/>
           </linearGradient>
         </defs>
-
-        <rect x="135" y="280" width="16" height="76" rx="3" fill="#2c1e13"/>
-        <rect x="609" y="280" width="16" height="76" rx="3" fill="#23170e"/>
-
-        <polygon points="95,248 665,248 705,270 55,270" fill="url(#deskTopA)"/>
-        <rect x="55" y="270" width="650" height="14" rx="3" fill="#47311f"/>
-
-        <path d="M352 186 L408 186 L416 250 L344 250 Z" fill="url(#standA)"/>
-        <ellipse cx="380" cy="252" rx="66" ry="5.5" fill="#d7d3cb"/>
-
-        <rect x="184" y="16" width="392" height="184" rx="13" fill="#141312" stroke="#c9c4bc" stroke-width="3.5"/>
-        <rect x="195" y="27" width="370" height="162" rx="7" fill="url(#screenA)"/>
-
-        <rect x="214" y="42" width="332" height="14" rx="7" fill="#ffffff" fill-opacity="0.1"/>
-        <rect x="214" y="66" width="188" height="106" rx="7" fill="#2c251e"/>
-        <rect x="228" y="82" width="120" height="9" rx="3" fill="#f9f8f5"/>
-        <rect x="228" y="98" width="150" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.6"/>
-        <rect x="228" y="110" width="128" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.6"/>
-        <rect x="228" y="132" width="76" height="20" rx="5" fill="#f7f6f2"/>
-
-        <rect x="412" y="66" width="134" height="106" rx="7" fill="#3a3026"/>
-        <rect x="426" y="82" width="90" height="8" rx="3" fill="#e6c896"/>
-        <rect x="426" y="100" width="104" height="5" rx="2.5" fill="#f9f8f5" fill-opacity="0.7"/>
-        <rect x="426" y="112" width="84" height="5" rx="2.5" fill="#f9f8f5" fill-opacity="0.7"/>
-        <rect x="426" y="138" width="96" height="20" rx="5" fill="#ffffff" fill-opacity="0.14"/>
-
-        <polygon points="278,256 452,256 458,263 272,263" fill="#e8e5df"/>
-        <polygon points="472,256 516,256 520,263 468,263" fill="#dcd8d0"/>
+        <rect x="135" y="332" width="16" height="92" rx="3" fill="#2c1e13"/>
+        <rect x="609" y="332" width="16" height="92" rx="3" fill="#23170e"/>
+        <polygon points="95,294 665,294 705,318 55,318" fill="url(#deskTopAbt)"/>
+        <rect x="55" y="318" width="650" height="16" rx="3" fill="#47311f"/>
+        <path d="M352 228 L408 228 L416 298 L344 298 Z" fill="url(#standAbt)"/>
+        <ellipse cx="380" cy="300" rx="68" ry="6" fill="#d7d3cb"/>
+        <rect x="182" y="22" width="396" height="222" rx="14" fill="#141312" stroke="#c9c4bc" stroke-width="3.5"/>
+        <rect x="193" y="33" width="374" height="196" rx="7" fill="url(#screenAbt)"/>
+        <rect x="212" y="48" width="336" height="16" rx="8" fill="#ffffff" fill-opacity="0.09"/>
+        <rect x="212" y="74" width="196" height="136" rx="8" fill="#2c251e"/>
+        <rect x="226" y="92" width="128" height="10" rx="3" fill="#f9f8f5"/>
+        <rect x="226" y="128" width="154" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.55"/>
+        <rect x="226" y="156" width="66" height="18" rx="5" fill="#f7f6f2"/>
+        <rect x="418" y="74" width="130" height="64" rx="8" fill="#3a3026"/>
+        <rect x="418" y="146" width="130" height="64" rx="8" fill="#25211d"/>
+        <polygon points="278,304 452,304 458,312 272,312" fill="#e8e5df"/>
+        <polygon points="472,304 516,304 520,312 468,312" fill="#dcd8d0"/>
       </svg>
     </div>
 
-    <!-- Overlaid Metrics -->
     <div class="hero-metrics">
       <div class="metric-item">
-        <span class="metric-value">Fast</span>
-        <span class="metric-label">Clean Builds</span>
+        <span class="metric-value" id="abtM1Val">$50+</span>
+        <span class="metric-label" id="abtM1Lbl">Transparent Start</span>
       </div>
       <div class="metric-item">
-        <span class="metric-value">Live</span>
-        <span class="metric-label">Firestore Sync</span>
+        <span class="metric-value" id="abtM2Val">Direct</span>
+        <span class="metric-label" id="abtM2Lbl">WhatsApp Support</span>
       </div>
       <div class="metric-item">
-        <span class="metric-value">Direct</span>
-        <span class="metric-label">WhatsApp Support</span>
+        <span class="metric-value" id="abtM3Val">Live</span>
+        <span class="metric-label" id="abtM3Lbl">Admin Content Sync</span>
       </div>
     </div>
   </header>
-
-  <!-- ================= EDITORIAL CONTENT ================= -->
-  <main class="editorial-container">
-
-    <!-- 01 WHAT WE DO & HOW WE BUILD -->
-    <section class="editorial-section">
-      <div class="editorial-top-row">
-        <div class="section-index-wrap">
-          <span class="section-num">01</span>
-          <span class="section-tag">What We Do</span>
-        </div>
-
-        <h2 class="editorial-headline" id="whatWeDoTitle">
-          Crafted websites with real control.
-        </h2>
-
-        <p class="editorial-side-note">
-          Focused on clarity, speed, and easy day-to-day updates for real people.
-        </p>
+    <main class="editorial-container">
+    <div class="editorial-top-row">
+      <div class="section-index-wrap">
+        <span class="section-num" id="abtSecNum">01</span>
+        <span class="section-tag" id="abtSecTag">Studio Story</span>
       </div>
+      <h2 class="editorial-headline" id="aboutHeadline">What we do, how we build, and how to reach us.</h2>
+      <p class="editorial-side-note" id="aboutSideNote">
+        Built around clarity, speed, and practical ownership so your website works for you every day.
+      </p>
+    </div>
 
-      <div class="editorial-bottom-cols">
-        <div class="spacer-col"></div>
-        <div class="editorial-body-col">
-          <p id="whatWeDoBody">
-            Mortx Web Studio designs and builds dedicated websites for projects, portfolios, and growing brands—paired with an admin panel so you can update content yourself.
-          </p>
-        </div>
-        <div class="editorial-body-col">
-          <p id="howWeBuildBody">
-            We keep front-end code lightweight and structured, connect editable slots and pages to Cloud Firestore, and test layouts across mobile and desktop screens before handoff.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02 DIRECT WHATSAPP CONTACT -->
-    <section class="editorial-section" id="contact">
-      <div class="editorial-top-row">
-        <div class="section-index-wrap">
-          <span class="section-num">02</span>
-          <span class="section-tag">Contact</span>
-        </div>
-
-        <h2 class="editorial-headline" id="contactTitle">
-          Start a conversation directly.
-        </h2>
-
-        <p class="editorial-side-note">
-          Have a question or ready to map out your website? Reach out directly on WhatsApp.
-        </p>
-      </div>
-
-      <div class="contact-card">
+    <div class="about-grid">
+      <article class="about-card">
         <div>
-          <h3>WhatsApp Direct Line</h3>
-          <p>Message <strong>+92 331 3544552</strong> (<code>03313544552</code>) for custom builds, edits, or questions.</p>
+          <h2 id="whatWeDoTitle">What We Do</h2>
+          <p id="whatWeDoBody">
+            Mortx Web Studio designs and builds modern websites, portfolio showcases, and custom web experiences tailored to what you want online—starting from a $50 base build with optional backend scale (+50% or 2x).
+          </p>
         </div>
-        <div class="contact-actions">
-          <a class="btn-dark" href="https://wa.me/923313544552?text=Hello%20Mortx%20Web%20Studio%2C%20I%20would%20like%20to%20connect%20about%20a%20website." target="_blank" rel="noopener noreferrer">
-            Message on WhatsApp
-          </a>
-          <a class="btn-outline" href="order.html">
-            Open Order Configurator
-          </a>
-        </div>
-      </div>
-    </section>
+      </article>
 
+      <article class="about-card">
+        <div>
+          <h2 id="howWeBuildTitle">How We Build</h2>
+          <p id="howWeBuildBody">
+            We keep structure clean, responsive, and easy to update—connecting your site to an admin editor and live data store so you can manage text, slots, and visuals without getting stuck behind complicated tools.
+          </p>
+        </div>
+      </article>
+
+      <article class="about-card">
+        <div>
+          <h2 id="contactTitle">Contact Us</h2>
+          <p id="contactBody">
+            Have a question, custom idea, or website order? Reach Mortx Web Studio directly on WhatsApp at <strong>03313544552</strong>.
+          </p>
+        </div>
+        <a id="whatsappContactLink" class="contact-btn" href="https://wa.me/923313544552" target="_blank" rel="noopener noreferrer">
+          Chat on WhatsApp (03313544552)
+        </a>
+      </article>
+    </div>
   </main>
-    <!-- ================= FOOTER ================= -->
+
   <footer class="studio-footer">
     <div>
       <strong id="footerBrand" style="color: var(--ink-dark); font-weight: 500;">Mortx Web Studio</strong>
@@ -660,7 +561,6 @@
     </div>
   </footer>
 
-  <!-- ================= FIREBASE LIVE SYNC ================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -682,6 +582,14 @@
       }
     };
 
+    const nl2br = (str) =>
+      String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/\n/g, "<br />");
+
     try {
       const app = initializeApp(firebaseConfig);
       const db = getFirestore(app);
@@ -689,16 +597,45 @@
 
       if (snap.exists()) {
         const d = snap.data();
-        const about = d.about || d;
+        const abt = d.aboutPage || d.about || {};
 
-        setText("navBrandName", about.brandName || d.brandName);
-        setText("footerBrand", about.brandName || d.brandName);
-        setText("aboutHeroTitle", about.aboutHeroTitle);
-        setText("aboutHeroLead", about.aboutHeroLead);
-        setText("whatWeDoTitle", about.whatWeDoTitle);
-        setText("whatWeDoBody", about.whatWeDoBody);
-        setText("howWeBuildBody", about.howWeBuildBody);
-        setText("contactTitle", about.contactTitle);
+        setText("navBrandName", d.brandName || abt.brandName);
+        setText("footerBrand", d.brandName || abt.brandName);
+
+        if (abt.aboutHeroTitle) {
+          document.getElementById("aboutHeroTitle").innerHTML = nl2br(abt.aboutHeroTitle);
+        }
+        setText("aboutHeroLead", abt.aboutHeroLead);
+        setText("abtM1Val", abt.m1Val);
+        setText("abtM1Lbl", abt.m1Lbl);
+        setText("abtM2Val", abt.m2Val);
+        setText("abtM2Lbl", abt.m2Lbl);
+        setText("abtM3Val", abt.m3Val);
+        setText("abtM3Lbl", abt.m3Lbl);
+        setText("abtSecNum", abt.secNum);
+        setText("abtSecTag", abt.secTag);
+        setText("aboutHeadline", abt.aboutHeadline);
+        setText("aboutSideNote", abt.aboutSideNote);
+
+        setText("whatWeDoTitle", abt.whatWeDoTitle);
+        setText("whatWeDoBody", abt.whatWeDoBody || abt.whatWeDoText);
+        setText("howWeBuildTitle", abt.howWeBuildTitle || abt.howWeDoTitle);
+        setText("howWeBuildBody", abt.howWeBuildBody || abt.howWeDoText);
+        setText("contactTitle", abt.contactTitle);
+        if (abt.contactBody || abt.contactText) {
+          document.getElementById("contactBody").textContent = abt.contactBody || abt.contactText;
+        }
+
+        const rawWa = abt.whatsapp || d.whatsapp || "";
+        if (rawWa.trim()) {
+          const digits = rawWa.replace(/\D/g, "");
+          const waIntl = digits.startsWith("0") && digits.length === 11 ? "92" + digits.slice(1) : digits;
+          if (waIntl.length >= 8) {
+            const linkEl = document.getElementById("whatsappContactLink");
+            linkEl.href = `https://wa.me/${waIntl}`;
+            linkEl.textContent = `Chat on WhatsApp (${rawWa.trim()})`;
+          }
+        }
 
         if (d.heroImage && /^(https?:\/\/|data:image\/)/i.test(d.heroImage.trim())) {
           const heroImg = document.getElementById("heroCustomImg");
