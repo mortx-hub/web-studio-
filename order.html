@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Order Your Website — Mortx Web Studio</title>
+  <title>Order Yours — Mortx Web Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -41,11 +41,15 @@
       overflow-x: hidden;
     }
 
-    /* ================= HERO & SUNLIT STUDIO SCENE ================= */
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
     .hero-stage {
       position: relative;
       width: 100%;
-      min-height: 760px;
+      min-height: 690px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -93,7 +97,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 29%;
+      height: 28%;
       z-index: 2;
       background:
         linear-gradient(180deg, rgba(22, 16, 11, 0.55) 0%, rgba(36, 26, 18, 0.15) 28%, rgba(16, 11, 8, 0.72) 100%),
@@ -125,7 +129,6 @@
       display: none;
     }
 
-    /* ================= FLOATING GLASS NAVBAR ================= */
     .floating-nav {
       position: relative;
       z-index: 10;
@@ -149,7 +152,6 @@
       align-items: center;
       gap: 10px;
       color: #ffffff;
-      text-decoration: none;
       font-weight: 500;
       font-size: 14px;
       letter-spacing: -0.02em;
@@ -164,15 +166,13 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 24px;
     }
 
     .nav-links a {
       color: rgba(255, 255, 255, 0.84);
-      text-decoration: none;
       font-size: 13px;
       font-weight: 400;
-      letter-spacing: -0.01em;
       transition: color 0.2s ease;
     }
 
@@ -188,41 +188,33 @@
       padding: 10px 18px;
       background: #ffffff;
       color: var(--ink-dark);
-      text-decoration: none;
       font-size: 13px;
       font-weight: 500;
       border-radius: 9px;
-      transition: transform 0.2s ease, background 0.2s ease;
       white-space: nowrap;
     }
 
-    .nav-cta:hover {
-      background: #f2efe9;
-      transform: translateY(-1px);
-    }
-
-    /* ================= HERO COPY & COMPUTER WORKSTATION ================= */
     .hero-copy-wrap {
       position: relative;
       z-index: 8;
       text-align: center;
       max-width: 680px;
-      margin-top: 34px;
+      margin-top: 28px;
       padding: 0 12px;
     }
 
     .hero-title {
-      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      font-size: clamp(2.35rem, 5vw, 4.05rem);
       font-weight: 400;
       line-height: 1.07;
       letter-spacing: -0.035em;
       color: #ffffff;
-      text-shadow: 0 4px 28px rgba(24, 18, 12, 0.24);
+      text-shadow: 0 2px 24px rgba(15, 11, 7, 0.22);
     }
 
     .hero-subtitle {
-      margin: 16px auto 22px;
-      max-width: 520px;
+      margin: 14px auto 0;
+      max-width: 540px;
       font-size: 14.5px;
       line-height: 1.6;
       font-weight: 300;
@@ -234,7 +226,7 @@
       z-index: 7;
       width: 100%;
       max-width: 540px;
-      margin: 10px auto 6px;
+      margin: 16px auto 6px;
       display: flex;
       justify-content: center;
       align-items: flex-end;
@@ -242,9 +234,9 @@
 
     .workstation-svg {
       width: 100%;
-      max-width: 470px;
+      max-width: 460px;
       height: auto;
-      filter: drop-shadow(0 24px 30px rgba(14, 10, 6, 0.58));
+      filter: drop-shadow(0 26px 32px rgba(14, 10, 6, 0.56));
     }
 
     .hero-metrics {
@@ -266,7 +258,7 @@
     }
 
     .metric-value {
-      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-size: clamp(1.7rem, 2.8vw, 2.25rem);
       font-weight: 400;
       letter-spacing: -0.03em;
       color: #ffffff;
@@ -278,21 +270,14 @@
       padding-top: 8px;
       border-top: 1px solid rgba(255, 255, 255, 0.28);
       font-size: 12px;
-      font-weight: 400;
       color: rgba(255, 255, 255, 0.85);
       min-width: 130px;
     }
 
-    /* ================= CONFIGURATOR LAYOUT ================= */
     .editorial-container {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 84px 40px 96px;
-    }
-
-    .editorial-section {
-      border-top: 1px solid var(--border-subtle);
-      padding-top: 44px;
+      padding: 80px 40px 88px;
     }
 
     .editorial-top-row {
@@ -300,7 +285,9 @@
       grid-template-columns: 240px 1fr 290px;
       gap: 32px;
       align-items: start;
-      margin-bottom: 48px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 40px;
+      margin-bottom: 44px;
     }
 
     .section-index-wrap {
@@ -325,7 +312,7 @@
     }
 
     .editorial-headline {
-      font-size: clamp(2.05rem, 3.6vw, 3.2rem);
+      font-size: clamp(2rem, 3.4vw, 3rem);
       font-weight: 400;
       line-height: 1.08;
       letter-spacing: -0.035em;
@@ -347,63 +334,82 @@
       align-items: start;
     }
 
-    .config-panel {
+    .config-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .config-card {
       background: var(--bg-card);
-      border: 1px solid rgba(24, 23, 21, 0.08);
       border-radius: var(--radius-card);
-      padding: 28px;
+      padding: 26px;
+      border: 1px solid rgba(24, 23, 21, 0.08);
     }
 
-    .config-group {
-      margin-bottom: 28px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .config-group:last-child {
-      margin-bottom: 0;
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .group-title {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin-bottom: 14px;
+    .config-card h2 {
+      font-size: 18px;
       font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      color: var(--ink-dark);
     }
 
-    .choice-row {
+    .config-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    .form-row-2 {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-dark);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(24, 23, 21, 0.16);
+      background: var(--bg-paper);
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+
+    .field textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .choice-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
 
     .choice-btn {
-      background: #f7f6f2;
-      border: 1px solid rgba(24, 23, 21, 0.14);
-      border-radius: 10px;
       padding: 13px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(24, 23, 21, 0.14);
+      background: var(--bg-paper);
+      color: var(--ink-dark);
       text-align: left;
       cursor: pointer;
-      color: var(--ink-dark);
-      transition: all 0.18s ease;
       font-family: inherit;
-    }
-
-    .choice-btn strong {
-      display: block;
-      font-size: 13.5px;
-      font-weight: 500;
-      margin-bottom: 3px;
-    }
-
-    .choice-btn span {
-      display: block;
-      font-size: 12px;
-      color: var(--ink-muted);
+      transition: all 0.15s ease;
     }
 
     .choice-btn.active {
@@ -412,13 +418,22 @@
       border-color: var(--ink-dark);
     }
 
-    .choice-btn.active span {
-      color: rgba(255, 255, 255, 0.76);
+    .choice-title {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .choice-meta {
+      display: block;
+      font-size: 11.5px;
+      opacity: 0.75;
+      margin-top: 2px;
     }
 
     .toggle-list {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
 
@@ -426,188 +441,125 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      background: #f7f6f2;
-      border: 1px solid rgba(24, 23, 21, 0.12);
-      border-radius: 10px;
-      padding: 12px 15px;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(24, 23, 21, 0.14);
+      background: var(--bg-paper);
       cursor: pointer;
-      transition: border-color 0.18s ease, background 0.18s ease;
-    }
-
-    .toggle-item input {
-      accent-color: var(--ink-dark);
-      width: 16px;
-      height: 16px;
-      cursor: pointer;
-    }
-
-    .toggle-info {
-      flex: 1;
-    }
-
-    .toggle-name {
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--ink-dark);
-    }
-
-    .toggle-desc {
-      font-size: 12px;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
-
-    .toggle-price {
       font-size: 13px;
+    }
+
+    .toggle-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .toggle-delta {
+      font-size: 12px;
       font-weight: 500;
-      color: var(--ink-dark);
+      color: var(--ink-muted);
       white-space: nowrap;
     }
 
-    .field-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .field-box {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field-box.full {
-      grid-column: 1 / -1;
-    }
-
-    .field-box label {
-      font-size: 12px;
-      color: var(--ink-muted);
-      font-weight: 500;
-    }
-
-    .field-box input,
-    .field-box textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 9px;
-      border: 1px solid rgba(24, 23, 21, 0.16);
-      background: #f7f6f2;
-      color: var(--ink-dark);
-      font-family: inherit;
-      font-size: 13.5px;
-    }
-
-    .field-box textarea {
-      min-height: 82px;
-      resize: vertical;
-    }
-
-    /* ================= ORDER SUMMARY CARD ================= */
     .summary-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(24, 23, 21, 0.1);
-      border-radius: var(--radius-card);
-      padding: 28px;
       position: sticky;
-      top: 24px;
+      top: 20px;
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 26px;
+      border: 1px solid rgba(24, 23, 21, 0.1);
     }
 
-    .summary-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 18px;
-    }
-
-    .summary-header h3 {
-      font-size: 18px;
-      font-weight: 500;
-      letter-spacing: -0.02em;
+    .summary-kicker {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
     }
 
     .summary-total {
-      font-size: 28px;
-      font-weight: 500;
-      letter-spacing: -0.03em;
+      font-size: 42px;
+      font-weight: 400;
+      letter-spacing: -0.04em;
       color: var(--ink-dark);
+      margin: 6px 0 4px;
     }
 
-    .summary-lines {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .summary-range {
       font-size: 13px;
       color: var(--ink-muted);
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border-subtle);
       margin-bottom: 18px;
     }
 
-    .summary-lines li {
+    .summary-rows {
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 0;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13px;
+    }
+
+    .summary-row {
       display: flex;
       justify-content: space-between;
       gap: 12px;
+      color: var(--ink-muted);
     }
 
-    .summary-lines strong {
+    .summary-row strong {
       color: var(--ink-dark);
       font-weight: 500;
+      text-align: right;
     }
 
     .whatsapp-btn {
       width: 100%;
-      padding: 14px 20px;
+      padding: 14px 18px;
       border: none;
       border-radius: 10px;
       background: var(--ink-dark);
       color: #ffffff;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
       cursor: pointer;
-      transition: transform 0.18s ease, opacity 0.18s ease;
+      transition: opacity 0.15s ease;
     }
 
     .whatsapp-btn:hover {
       opacity: 0.9;
-      transform: translateY(-1px);
     }
 
     .summary-note {
-      margin-top: 12px;
+      margin-top: 10px;
       font-size: 12px;
-      line-height: 1.55;
+      line-height: 1.5;
       color: var(--ink-muted);
     }
 
-    /* ================= FOOTER ================= */
     .studio-footer {
-      border-top: 1px solid var(--border-subtle);
-      padding: 40px;
       max-width: 1180px;
       margin: 0 auto;
+      padding: 26px 40px 56px;
+      border-top: 1px solid var(--border-subtle);
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 20px;
+      justify-content: space-between;
+      gap: 16px;
       font-size: 13px;
       color: var(--ink-muted);
     }
 
     .footer-links {
       display: flex;
-      gap: 24px;
-    }
-
-    .footer-links a {
-      color: var(--ink-dark);
-      text-decoration: none;
+      flex-wrap: wrap;
+      gap: 18px;
     }
 
     @media (max-width: 960px) {
@@ -615,6 +567,7 @@
       .config-grid {
         grid-template-columns: 1fr;
       }
+
       .summary-card {
         position: static;
       }
@@ -622,31 +575,29 @@
 
     @media (max-width: 680px) {
       .floating-nav {
-        padding: 10px 14px;
+        padding: 8px 8px 8px 14px;
       }
+
       .nav-links {
         display: none;
       }
-      .choice-row,
-      .field-grid {
+
+      .form-row-2,
+      .choice-group,
+      .toggle-list {
         grid-template-columns: 1fr;
       }
-      .hero-metrics {
-        gap: 10px;
-      }
-      .metric-label {
-        min-width: auto;
-        font-size: 11px;
-      }
-      .editorial-container {
-        padding: 64px 22px;
+
+      .editorial-container,
+      .studio-footer {
+        padding-left: 20px;
+        padding-right: 20px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- ================= HERO SECTION ================= -->
   <header class="hero-stage">
     <div class="sunlight-beams"></div>
     <div class="wood-slats"></div>
@@ -655,7 +606,6 @@
     <img id="heroCustomImg" class="hero-custom-bg" alt="Mortx Web Studio Workstation" />
     <div id="heroCustomOverlay" class="hero-custom-overlay"></div>
 
-    <!-- Floating Glass Navigation -->
     <nav class="floating-nav" aria-label="Primary Navigation">
       <a class="brand-mark" href="index.html">
         <svg class="brand-icon" viewBox="0 0 32 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -666,227 +616,217 @@
 
       <div class="nav-links">
         <a href="index.html">Home</a>
+        <a class="active" href="order.html">Order Yours</a>
+        <a href="description.html">How It Works</a>
         <a href="about.html">About</a>
-        <a href="index.html#projects">Projects</a>
-        <a href="description.html">Services</a>
-        <a class="active" href="order.html">Order</a>
       </div>
 
-      <a class="nav-cta" href="order.html">Order Yours</a>
+      <a class="nav-cta" href="#configurator">Configure</a>
     </nav>
 
-    <!-- Hero Headline -->
     <div class="hero-copy-wrap">
       <h1 class="hero-title" id="orderHeroTitle">Configure your<br />custom build</h1>
       <p class="hero-subtitle" id="orderHeroSub">
-        Start at $50 base, pick your design feel, add or deduct options, choose backend scale, and send your order straight to WhatsApp.
+        Start at a $50 base price, pick your design feel and lighting mood, toggle add-ons or deductions, choose backend scale (+50% or 2x), and send your order straight to WhatsApp.
       </p>
     </div>
 
-    <!-- Compact Studio Computer Workstation -->
     <div class="workstation-stage" id="defaultWorkstation">
-      <svg class="workstation-svg" viewBox="0 0 760 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Studio computer workstation on warm wood desk">
+      <svg class="workstation-svg" viewBox="0 0 760 430" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Studio computer workstation on wooden desk">
         <defs>
-          <linearGradient id="deskTopO" x1="0" y1="245" x2="760" y2="285" gradientUnits="userSpaceOnUse">
+          <linearGradient id="deskTopOrd" x1="0" y1="290" x2="760" y2="335" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#8b6645"/>
             <stop offset="45%" stop-color="#a87e58"/>
             <stop offset="100%" stop-color="#5d422b"/>
           </linearGradient>
-          <linearGradient id="standO" x1="340" y1="180" x2="420" y2="252" gradientUnits="userSpaceOnUse">
+          <linearGradient id="standOrd" x1="340" y1="220" x2="420" y2="296" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#a9a59e"/>
-            <stop offset="50%" stop-color="#e8e5df"/>
+            <stop offset="45%" stop-color="#e8e5df"/>
             <stop offset="100%" stop-color="#8c877f"/>
           </linearGradient>
-          <linearGradient id="screenO" x1="195" y1="24" x2="565" y2="195" gradientUnits="userSpaceOnUse">
+          <linearGradient id="screenOrd" x1="195" y1="34" x2="565" y2="232" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stop-color="#27231f"/>
-            <stop offset="100%" stop-color="#12100e"/>
+            <stop offset="100%" stop-color="#110f0d"/>
           </linearGradient>
         </defs>
-
-        <rect x="135" y="280" width="16" height="76" rx="3" fill="#2c1e13"/>
-        <rect x="609" y="280" width="16" height="76" rx="3" fill="#23170e"/>
-
-        <polygon points="95,248 665,248 705,270 55,270" fill="url(#deskTopO)"/>
-        <rect x="55" y="270" width="650" height="14" rx="3" fill="#47311f"/>
-
-        <path d="M352 186 L408 186 L416 250 L344 250 Z" fill="url(#standO)"/>
-        <ellipse cx="380" cy="252" rx="66" ry="5.5" fill="#d7d3cb"/>
-
-        <rect x="184" y="16" width="392" height="184" rx="13" fill="#141312" stroke="#c9c4bc" stroke-width="3.5"/>
-        <rect x="195" y="27" width="370" height="162" rx="7" fill="url(#screenO)"/>
-
-        <rect x="214" y="42" width="332" height="14" rx="7" fill="#ffffff" fill-opacity="0.1"/>
-        <rect x="214" y="66" width="188" height="106" rx="7" fill="#2c251e"/>
-        <rect x="228" y="82" width="120" height="9" rx="3" fill="#f9f8f5"/>
-        <rect x="228" y="98" width="150" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.6"/>
-        <rect x="228" y="110" width="128" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.6"/>
-        <rect x="228" y="132" width="76" height="20" rx="5" fill="#f7f6f2"/>
-
-        <rect x="412" y="66" width="134" height="106" rx="7" fill="#3a3026"/>
-        <rect x="426" y="82" width="90" height="8" rx="3" fill="#e6c896"/>
-        <rect x="426" y="100" width="104" height="5" rx="2.5" fill="#f9f8f5" fill-opacity="0.7"/>
-        <rect x="426" y="112" width="84" height="5" rx="2.5" fill="#f9f8f5" fill-opacity="0.7"/>
-        <rect x="426" y="138" width="96" height="20" rx="5" fill="#ffffff" fill-opacity="0.14"/>
-
-        <polygon points="278,256 452,256 458,263 272,263" fill="#e8e5df"/>
-        <polygon points="472,256 516,256 520,263 468,263" fill="#dcd8d0"/>
+        <rect x="135" y="332" width="16" height="92" rx="3" fill="#2c1e13"/>
+        <rect x="609" y="332" width="16" height="92" rx="3" fill="#23170e"/>
+        <polygon points="95,294 665,294 705,318 55,318" fill="url(#deskTopOrd)"/>
+        <rect x="55" y="318" width="650" height="16" rx="3" fill="#47311f"/>
+        <path d="M352 228 L408 228 L416 298 L344 298 Z" fill="url(#standOrd)"/>
+        <ellipse cx="380" cy="300" rx="68" ry="6" fill="#d7d3cb"/>
+        <rect x="182" y="22" width="396" height="222" rx="14" fill="#141312" stroke="#c9c4bc" stroke-width="3.5"/>
+        <rect x="193" y="33" width="374" height="196" rx="7" fill="url(#screenOrd)"/>
+        <rect x="212" y="48" width="336" height="16" rx="8" fill="#ffffff" fill-opacity="0.09"/>
+        <rect x="212" y="74" width="196" height="136" rx="8" fill="#2c251e"/>
+        <rect x="226" y="92" width="128" height="10" rx="3" fill="#f9f8f5"/>
+        <rect x="226" y="128" width="154" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.55"/>
+        <rect x="226" y="156" width="66" height="18" rx="5" fill="#f7f6f2"/>
+        <rect x="418" y="74" width="130" height="64" rx="8" fill="#3a3026"/>
+        <rect x="418" y="146" width="130" height="64" rx="8" fill="#25211d"/>
+        <polygon points="278,304 452,304 458,312 272,312" fill="#e8e5df"/>
+        <polygon points="472,304 516,304 520,312 468,312" fill="#dcd8d0"/>
       </svg>
     </div>
 
-    <!-- Overlaid Metrics -->
     <div class="hero-metrics">
       <div class="metric-item">
-        <span class="metric-value">$50</span>
-        <span class="metric-label">Base Website</span>
+        <span class="metric-value" id="ordM1Val">$50</span>
+        <span class="metric-label" id="ordM1Lbl">Base Website</span>
       </div>
       <div class="metric-item">
-        <span class="metric-value">+50% / 2x</span>
-        <span class="metric-label">Backend Tiers</span>
+        <span class="metric-value" id="ordM2Val">+50% / 2x</span>
+        <span class="metric-label" id="ordM2Lbl">Backend Tiers</span>
       </div>
       <div class="metric-item">
-        <span class="metric-value">$0/mo</span>
-        <span class="metric-label">Default Hosting</span>
+        <span class="metric-value" id="ordM3Val">$0/mo</span>
+        <span class="metric-label" id="ordM3Lbl">Default Hosting</span>
       </div>
     </div>
   </header>
 
-  <!-- ================= ORDER CONFIGURATOR ================= -->
-  <main class="editorial-container">
-    <section class="editorial-section">
-      <div class="editorial-top-row">
-        <div class="section-index-wrap">
-          <span class="section-num">01</span>
-          <span class="section-tag">Configurator</span>
-        </div>
-
-        <h2 class="editorial-headline">Tailor every detail before you send.</h2>
-
-        <p class="editorial-side-note">
-          Your live summary calculates the exact build estimate and prepares a ready-to-send WhatsApp brief to 03313544552.
-        </p>
+  <main class="editorial-container" id="configurator">
+    <div class="editorial-top-row">
+      <div class="section-index-wrap">
+        <span class="section-num" id="ordSecNum">01</span>
+        <span class="section-tag" id="ordSecTag">Configurator</span>
       </div>
+      <h2 class="editorial-headline" id="orderSectionHeadline">Tailor every detail before you send.</h2>
+      <p class="editorial-side-note" id="orderSideNote">
+        Your live summary calculates the build estimate and prepares a ready-to-send WhatsApp brief to 03313544552.
+      </p>
+    </div>
 
-      <div class="config-grid">
-        <div class="config-panel">
+    <div class="config-grid">
+      <div class="config-stack">
+        <div class="config-card">
+          <h2>1. Project Details &amp; Lighting Mood</h2>
+          <p class="config-sub">Tell us what you want in the website and the lighting feel you prefer.</p>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="clientName">Your Name</label>
+              <input id="clientName" type="text" placeholder="Your name" />
+            </div>
+            <div class="field">
+              <label for="brandNameInput">Brand / Website Name</label>
+              <input id="brandNameInput" type="text" placeholder="e.g. Mortx Client Site" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="lightingSelect">Lighting Mood</label>
+            <select id="lightingSelect">
+              <option value="Warm Sunlit Studio">Warm Sunlit Studio</option>
+              <option value="Bright Daylight Timber">Bright Daylight Timber</option>
+              <option value="Golden Lamp Glow">Golden Lamp Glow</option>
+              <option value="Soft Evening Amber">Soft Evening Amber</option>
+            </select>
+          </div>
+          <div class="field" style="margin-top: 14px;">
+            <label for="projectNotes">What Do You Want Built?</label>
+            <textarea id="projectNotes" placeholder="Describe pages, sections, copy, images, features, or layout details..."></textarea>
+          </div>
+        </div>
+                <div class="config-card">
+          <h2>2. Design Style &amp; Backend Tier</h2>
+          <p class="config-sub">Pick a style adjustment and choose whether your build needs +50% or 2x backend scale.</p>
 
-          <!-- Style / Atmosphere Choice -->
-          <div class="config-group">
-            <div class="group-title">1. Design Style &amp; Lighting</div>
-            <div class="choice-row" id="styleChoices">
+          <div class="field" style="margin-bottom: 16px;">
+            <label>Design Style</label>
+            <div class="choice-group" id="styleChoices">
               <button type="button" class="choice-btn active" data-style="Sunlit Editorial" data-delta="0">
-                <strong>Sunlit Editorial</strong>
-                <span>Included ($0)</span>
+                <span class="choice-title">Sunlit Editorial</span>
+                <span class="choice-meta">Included ($0)</span>
               </button>
-              <button type="button" class="choice-btn" data-style="Warm Minimalist" data-delta="10">
-                <strong>Warm Minimalist</strong>
-                <span>+$10</span>
+              <button type="button" class="choice-btn" data-style="Custom Visual Layout" data-delta="10">
+                <span class="choice-title">Custom Visual Layout</span>
+                <span class="choice-meta">+$10</span>
               </button>
-              <button type="button" class="choice-btn" data-style="Bold Studio" data-delta="15">
-                <strong>Bold Studio</strong>
-                <span>+$15</span>
+              <button type="button" class="choice-btn" data-style="Multi-Page Showcase" data-delta="15">
+                <span class="choice-title">Multi-Page Showcase</span>
+                <span class="choice-meta">+$15</span>
               </button>
-            </div>
-          </div>
-
-          <!-- Backend / Admin Multiplier -->
-          <div class="config-group">
-            <div class="group-title">2. Backend &amp; Admin Scale</div>
-            <div class="choice-row" id="backendChoices">
-              <button type="button" class="choice-btn active" data-backend="Static + Admin (1x)" data-mult="1">
-                <strong>Standard (1x)</strong>
-                <span>Base + add-ons</span>
-              </button>
-              <button type="button" class="choice-btn" data-backend="Enhanced CMS (+50%)" data-mult="1.5">
-                <strong>Plus (+50%)</strong>
-                <span>1.5x subtotal</span>
-              </button>
-              <button type="button" class="choice-btn" data-backend="Full Custom Backend (2x)" data-mult="2">
-                <strong>Pro (2x)</strong>
-                <span>2x subtotal</span>
+              <button type="button" class="choice-btn" data-style="Clean Minimal Trim" data-delta="-10">
+                <span class="choice-title">Clean Minimal Trim</span>
+                <span class="choice-meta">-$10</span>
               </button>
             </div>
           </div>
 
-          <!-- Add & Deduct Options -->
-          <div class="config-group">
-            <div class="group-title">3. Add-Ons &amp; Deductions</div>
-            <div class="toggle-list">
-              <label class="toggle-item">
-                <input type="checkbox" class="addon-toggle" data-name="Gallery Image Compression Setup" data-delta="10" checked />
-                <div class="toggle-info">
-                  <div class="toggle-name">Gallery Image Compression Setup</div>
-                  <div class="toggle-desc">Upload &amp; compress photos directly from your device</div>
-                </div>
-                <span class="toggle-price">+$10</span>
-              </label>
-
-              <label class="toggle-item">
-                <input type="checkbox" class="addon-toggle" data-name="Extra Custom Subpage" data-delta="15" />
-                <div class="toggle-info">
-                  <div class="toggle-name">Extra Custom Subpage</div>
-                  <div class="toggle-desc">Additional dedicated page in matching layout</div>
-                </div>
-                <span class="toggle-price">+$15</span>
-              </label>
-
-              <label class="toggle-item">
-                <input type="checkbox" class="addon-toggle" data-name="Simple Single-View Trim" data-delta="-10" />
-                <div class="toggle-info">
-                  <div class="toggle-name">Simple Single-View Trim</div>
-                  <div class="toggle-desc">Streamlined section layout for faster launch</div>
-                </div>
-                <span class="toggle-price">-$10</span>
-              </label>
+          <div class="field">
+            <label>Backend Option</label>
+            <div class="choice-group" id="backendChoices">
+              <button type="button" class="choice-btn active" data-backend="No Backend (1x)" data-mult="1">
+                <span class="choice-title">No Backend</span>
+                <span class="choice-meta">1x Base Price</span>
+              </button>
+              <button type="button" class="choice-btn" data-backend="Backend +50% (1.5x)" data-mult="1.5">
+                <span class="choice-title">Backend (+50%)</span>
+                <span class="choice-meta">1.5x Price</span>
+              </button>
+              <button type="button" class="choice-btn" data-backend="Full Backend 2x (2x)" data-mult="2">
+                <span class="choice-title">Full Backend (2x)</span>
+                <span class="choice-meta">Double Price</span>
+              </button>
             </div>
           </div>
-
-          <!-- Client Brief Fields -->
-          <div class="config-group">
-            <div class="group-title">4. Your Brand &amp; Notes</div>
-            <div class="field-grid">
-              <div class="field-box">
-                <label for="clientName">Your Name</label>
-                <input id="clientName" type="text" placeholder="e.g. Tariq" />
-              </div>
-              <div class="field-box">
-                <label for="brandNameInput">Website / Brand Name</label>
-                <input id="brandNameInput" type="text" placeholder="e.g. Rix Studio" />
-              </div>
-              <div class="field-box full">
-                <label for="projectNotes">Pages, Links or Special Requests</label>
-                <textarea id="projectNotes" placeholder="Tell us what pages, sections, or links you want on your site..."></textarea>
-              </div>
-            </div>
-          </div>
-
         </div>
 
-        <!-- Sticky Summary Panel -->
-        <aside class="summary-card">
-          <div class="summary-header">
-            <h3>Estimated Build</h3>
-            <span class="summary-total" id="totalPrice">$60</span>
+        <div class="config-card">
+          <h2>3. Add or Deduct Options</h2>
+          <p class="config-sub">Add extra sections or deduct items to adjust your live estimate.</p>
+          <div class="toggle-list" id="addonsList">
+            <label class="toggle-item">
+              <span class="toggle-left">
+                <input type="checkbox" class="addon-toggle" data-name="Admin Self-Editing Panel" data-delta="20" />
+                <span>Admin Self-Editing</span>
+              </span>
+              <span class="toggle-delta">+$20</span>
+            </label>
+            <label class="toggle-item">
+              <span class="toggle-left">
+                <input type="checkbox" class="addon-toggle" data-name="Extra Project / Gallery Slots" data-delta="15" />
+                <span>Extra Gallery Slots</span>
+              </span>
+              <span class="toggle-delta">+$15</span>
+            </label>
+            <label class="toggle-item">
+              <span class="toggle-left">
+                <input type="checkbox" class="addon-toggle" data-name="Custom Domain Setup" data-delta="15" />
+                <span>Custom Domain Setup</span>
+              </span>
+              <span class="toggle-delta">+$15</span>
+            </label>
+            <label class="toggle-item">
+              <span class="toggle-left">
+                <input type="checkbox" class="addon-toggle" data-name="Client Supplies All Text & Photos" data-delta="-10" />
+                <span>Client Supplies Assets</span>
+              </span>
+              <span class="toggle-delta">-$10</span>
+            </label>
           </div>
-
-          <ul class="summary-lines">
-            <li><span>Base Build</span><strong id="sumBase">$50</strong></li>
-            <li><span>Style</span><strong id="sumStyle">Sunlit Editorial ($0)</strong></li>
-            <li><span>Add / Deduct</span><strong id="sumAddons">+$10</strong></li>
-            <li><span>Backend Scale</span><strong id="sumBackend">Standard (1x)</strong></li>
-          </ul>
-
-          <button type="button" class="whatsapp-btn" id="sendWhatsappBtn">
-            Order Now via WhatsApp
-          </button>
-
-          <p class="summary-note">
-            No monthly hosting fees by default—free hosting included unless you pick a personal custom domain. Opens WhatsApp to <strong>03313544552</strong>.
-          </p>
-        </aside>
+        </div>
       </div>
-    </section>
+
+      <aside class="summary-card" aria-label="Estimated Build Summary">
+        <div class="summary-kicker">Estimated Total</div>
+        <div class="summary-total" id="totalPrice">$50</div>
+        <div class="summary-range" id="priceRange">Estimated range: $48 – $58</div>
+
+        <div class="summary-rows">
+          <div class="summary-row"><span>Base Price</span><strong id="sumBase">$50</strong></div>
+          <div class="summary-row"><span>Style Choice</span><strong id="sumStyle">Sunlit Editorial ($0)</strong></div>
+          <div class="summary-row"><span>Add / Deduct</span><strong id="sumAddons">$0</strong></div>
+          <div class="summary-row"><span>Backend Scale</span><strong id="sumBackend">No Backend (1x)</strong></div>
+        </div>
+
+        <button type="button" class="whatsapp-btn" id="sendWhatsappBtn">Order Now on WhatsApp</button>
+        <p class="summary-note" id="waHelperNote">
+          Opens WhatsApp to 03313544552 with your selected options, backend tier, and price range.
+        </p>
+      </aside>
+    </div>
   </main>
-    <!-- ================= FOOTER ================= -->
+
   <footer class="studio-footer">
     <div>
       <strong id="footerBrand" style="color: var(--ink-dark); font-weight: 500;">Mortx Web Studio</strong>
@@ -899,9 +839,7 @@
       <a href="about.html">About</a>
     </div>
   </footer>
-
-  <!-- ================= CONFIGURATOR & FIRESTORE SYNC ================= -->
-  <script type="module">
+    <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -915,33 +853,52 @@
       measurementId: "G-78YGE7CVVX"
     };
 
-    const WHATSAPP_NUMBER = "923313544552";
-    const BASE_PRICE = 50;
-
+    let basePrice = 50;
+    let whatsappNumber = "923313544552";
     let selectedStyle = { name: "Sunlit Editorial", delta: 0 };
-    let selectedBackend = { name: "Static + Admin (1x)", mult: 1 };
+    let selectedBackend = { name: "No Backend (1x)", mult: 1 };
+
+    const escapeHtml = (str) =>
+      String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+    const nl2br = (str) => escapeHtml(str).replace(/\n/g, "<br />");
+
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el && typeof val === "string" && val.trim() !== "") {
+        el.textContent = val;
+      }
+    };
+
+    const fmtMoney = (n) => "$" + Math.max(0, Math.round(n)).toLocaleString("en-US");
 
     function calculateEstimate() {
       let addonsDelta = 0;
       const activeAddons = [];
-      document.querySelectorAll(".addon-toggle").forEach((cb) => {
-        if (cb.checked) {
-          const d = Number(cb.dataset.delta || 0);
-          addonsDelta += d;
-          activeAddons.push(`${cb.dataset.name} (${d >= 0 ? `+$${d}` : `-$${Math.abs(d)}`})`);
-        }
+
+      document.querySelectorAll(".addon-toggle:checked").forEach((cb) => {
+        const delta = Number(cb.dataset.delta || 0);
+        addonsDelta += delta;
+        activeAddons.push(`${cb.dataset.name} (${delta >= 0 ? `+$${delta}` : `-$${Math.abs(delta)}`})`);
       });
 
-      const subtotal = Math.max(0, BASE_PRICE + selectedStyle.delta + addonsDelta);
-      const finalTotal = Math.round(subtotal * selectedBackend.mult);
+      const subtotal = Math.max(25, basePrice + selectedStyle.delta + addonsDelta);
+      const finalTotal = Math.max(25, Math.round(subtotal * selectedBackend.mult));
+      const lowRange = Math.max(25, Math.round(finalTotal * 0.95));
+      const highRange = Math.max(lowRange, Math.round(finalTotal * 1.15));
 
-      document.getElementById("sumBase").textContent = `$${BASE_PRICE}`;
+      document.getElementById("sumBase").textContent = fmtMoney(basePrice);
       document.getElementById("sumStyle").textContent = `${selectedStyle.name} (${selectedStyle.delta >= 0 ? `+$${selectedStyle.delta}` : `-$${Math.abs(selectedStyle.delta)}`})`;
-      document.getElementById("sumAddons").textContent = addonsDelta >= 0 ? `+$${addonsDelta}` : `-$${Math.abs(addonsDelta)}`;
+      document.getElementById("sumAddons").textContent = addonsDelta >= 0 ? `+${fmtMoney(addonsDelta)}` : `-${fmtMoney(Math.abs(addonsDelta))}`;
       document.getElementById("sumBackend").textContent = selectedBackend.name;
-      document.getElementById("totalPrice").textContent = `$${finalTotal}`;
+      document.getElementById("totalPrice").textContent = fmtMoney(finalTotal);
+      document.getElementById("priceRange").textContent = `Estimated range: ${fmtMoney(lowRange)} – ${fmtMoney(highRange)}`;
 
-      return { finalTotal, activeAddons };
+      return { finalTotal, lowRange, highRange, activeAddons };
     }
 
     document.querySelectorAll("#styleChoices .choice-btn").forEach((btn) => {
@@ -967,24 +924,26 @@
     });
 
     document.getElementById("sendWhatsappBtn").addEventListener("click", () => {
-      const { finalTotal, activeAddons } = calculateEstimate();
-      const name = document.getElementById("clientName").value.trim() || "Not specified";
-      const brand = document.getElementById("brandNameInput").value.trim() || "Not specified";
-      const notes = document.getElementById("projectNotes").value.trim() || "None";
+      const { finalTotal, lowRange, highRange, activeAddons } = calculateEstimate();
+      const clientName = document.getElementById("clientName").value.trim() || "Not specified";
+      const brandNameInput = document.getElementById("brandNameInput").value.trim() || "Not specified";
+      const lightingMood = document.getElementById("lightingSelect").value;
+      const projectNotes = document.getElementById("projectNotes").value.trim() || "Not specified";
 
       const message = [
-        "Hello Mortx Web Studio, I would like to order a website:",
-        `- Name: ${name}`,
-        `- Brand/Site: ${brand}`,
-        `- Base Price: $${BASE_PRICE}`,
-        `- Style: ${selectedStyle.name} (${selectedStyle.delta >= 0 ? `+$${selectedStyle.delta}` : `-$${Math.abs(selectedStyle.delta)}`})`,
-        `- Backend Scale: ${selectedBackend.name}`,
-        `- Options: ${activeAddons.length ? activeAddons.join(", ") : "None"}`,
-        `- Estimated Total: $${finalTotal}`,
-        `- Notes: ${notes}`
+        "Hello Mortx Web Studio — New Website Order",
+        `Name: ${clientName}`,
+        `Brand / Website: ${brandNameInput}`,
+        `Lighting Mood: ${lightingMood}`,
+        `Style: ${selectedStyle.name} (${selectedStyle.delta >= 0 ? `+$${selectedStyle.delta}` : `-$${Math.abs(selectedStyle.delta)}`})`,
+        `Backend Tier: ${selectedBackend.name}`,
+        `Add / Deduct Items: ${activeAddons.length ? activeAddons.join(", ") : "None"}`,
+        `Estimated Total: ${fmtMoney(finalTotal)}`,
+        `Price Range: ${fmtMoney(lowRange)} – ${fmtMoney(highRange)}`,
+        `What They Want Built: ${projectNotes}`
       ].join("\n");
 
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
       window.open(url, "_blank", "noopener,noreferrer");
     });
 
@@ -994,12 +953,42 @@
       const app = initializeApp(firebaseConfig);
       const db = getFirestore(app);
       const snap = await getDoc(doc(db, "studio_content", "mortx-webstudio"));
+
       if (snap.exists()) {
         const d = snap.data();
-        if (d.brandName) {
-          document.getElementById("navBrandName").textContent = d.brandName;
-          document.getElementById("footerBrand").textContent = d.brandName;
+        const ord = d.orderPage || d.order || {};
+
+        if (typeof ord.basePrice === "number" && ord.basePrice > 0) {
+          basePrice = ord.basePrice;
         }
+        if (typeof ord.whatsapp === "string" && ord.whatsapp.trim()) {
+          const digits = ord.whatsapp.replace(/\D/g, "");
+          if (digits.startsWith("0") && digits.length === 11) {
+            whatsappNumber = "92" + digits.slice(1);
+          } else if (digits.length >= 8) {
+            whatsappNumber = digits;
+          }
+        }
+
+        setText("navBrandName", d.brandName || ord.brandName);
+        setText("footerBrand", d.brandName || ord.brandName);
+
+        if (ord.orderHeroTitle) {
+          document.getElementById("orderHeroTitle").innerHTML = nl2br(ord.orderHeroTitle);
+        }
+        setText("orderHeroSub", ord.orderHeroSub);
+        setText("ordM1Val", ord.m1Val);
+        setText("ordM1Lbl", ord.m1Lbl);
+        setText("ordM2Val", ord.m2Val);
+        setText("ordM2Lbl", ord.m2Lbl);
+        setText("ordM3Val", ord.m3Val);
+        setText("ordM3Lbl", ord.m3Lbl);
+        setText("ordSecNum", ord.secNum);
+        setText("ordSecTag", ord.secTag);
+        setText("orderSectionHeadline", ord.orderSectionHeadline);
+        setText("orderSideNote", ord.orderSideNote);
+        setText("sendWhatsappBtn", ord.orderCtaLabel);
+
         if (d.heroImage && /^(https?:\/\/|data:image\/)/i.test(d.heroImage.trim())) {
           const heroImg = document.getElementById("heroCustomImg");
           heroImg.src = d.heroImage.trim();
@@ -1007,9 +996,11 @@
           document.getElementById("heroCustomOverlay").style.display = "block";
           document.getElementById("defaultWorkstation").style.visibility = "hidden";
         }
+
+        calculateEstimate();
       }
     } catch (err) {
-      console.warn("Firestore read skipped on Order:", err);
+      console.warn("Firestore read skipped on Order page:", err);
     }
   </script>
 </body>
