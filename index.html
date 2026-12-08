@@ -6,208 +6,754 @@
   <title>Mortx Web Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f1110;
-      --surface: #171a18;
-      --surface-2: #1f2421;
-      --ink: #f4f2ed;
-      --muted: #a6a39b;
-      --line: rgba(244, 242, 237, 0.12);
-      --accent: #e09f3e;
-      --accent-ink: #12110e;
-      --max: 1160px;
-      --radius: 20px;
+      --bg-paper: #f7f6f2;
+      --bg-card: #efede7;
+      --ink-dark: #181715;
+      --ink-muted: #6e6a63;
+      --ink-light: #f9f8f5;
+      --ink-light-muted: rgba(249, 248, 245, 0.78);
+      --border-subtle: rgba(24, 23, 21, 0.12);
+      --glass-nav: rgba(58, 49, 39, 0.56);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --radius-card: 16px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(circle at 86% 8%, rgba(224, 159, 62, 0.15), transparent 36%),
-        radial-gradient(circle at 12% 24%, rgba(244, 242, 237, 0.05), transparent 42%),
-        var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
       -webkit-font-smoothing: antialiased;
     }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 1.35rem; }
 
-    header {
-      position: sticky; top: 0; z-index: 30;
-      background: rgba(15, 17, 16, 0.85);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
+      overflow-x: hidden;
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 70px; gap: 1rem; }
-    .brand { display: inline-flex; align-items: center; gap: 0.65rem; font-weight: 700; letter-spacing: -0.02em; }
-    .brand-mark { width: 12px; height: 12px; border-radius: 4px; background: var(--accent); transform: rotate(12deg); }
-    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.35rem; font-size: 0.92rem; color: var(--muted); }
-    .nav-links a:hover { color: var(--ink); }
-    .nav-links a.active { color: var(--accent); font-weight: 600; }
 
-    .hero { padding: 4.5rem 0 3.5rem; border-bottom: 1px solid var(--line); }
-    .hero-grid { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 2rem; align-items: end; }
-    .eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.9rem; }
-    h1 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: clamp(2.25rem, 5.2vw, 4rem); line-height: 1.06; letter-spacing: -0.03em; margin-bottom: 1.1rem; }
-    .hero-sub { color: var(--muted); font-size: 1.04rem; max-width: 56ch; margin-bottom: 1.8rem; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 0.8rem 1.35rem; border-radius: 999px;
-      font-weight: 600; font-size: 0.92rem; border: 1px solid var(--line); cursor: pointer;
-      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+    /* ================= HERO & SUNLIT STUDIO SCENE ================= */
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      min-height: 920px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 26px 24px 54px;
+      overflow: hidden;
+      background: linear-gradient(112deg, #746654 0%, #9b8b76 34%, #6a5a48 68%, #2e241b 100%);
+      color: var(--ink-light);
     }
-    .btn:active { transform: scale(0.98); }
-    .btn-accent { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-    .btn-ghost { background: var(--surface); color: var(--ink); }
-    .btn-ghost:hover { border-color: rgba(244, 242, 237, 0.3); }
 
-    .hero-panel {
-      background: linear-gradient(160deg, var(--surface-2), var(--surface));
-      border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem;
+    .sunlight-beams {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(122deg, rgba(255, 244, 224, 0.24) 0%, rgba(255, 244, 224, 0.08) 26%, transparent 44%),
+        linear-gradient(122deg, transparent 36%, rgba(255, 241, 218, 0.16) 46%, transparent 62%),
+        radial-gradient(circle at 36% 24%, rgba(255, 245, 228, 0.22), transparent 55%);
+      z-index: 1;
     }
-    .hero-panel-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.45rem; }
-    .hero-panel-val { font-family: "Fraunces", serif; font-size: 1.9rem; color: var(--accent); margin-bottom: 0.45rem; }
-    .hero-panel p { color: var(--muted); font-size: 0.9rem; }
 
-    section.sec { padding: 3.75rem 0; border-bottom: 1px solid var(--line); }
-    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.85rem; }
-    h2 { font-family: "Fraunces", serif; font-weight: 500; font-size: clamp(1.6rem, 3.2vw, 2.35rem); letter-spacing: -0.025em; line-height: 1.14; }
-    .sec-desc { color: var(--muted); max-width: 52ch; font-size: 0.95rem; }
-
-    .slots-track { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 1.25rem; }
-    .slot-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-      overflow: hidden; display: flex; flex-direction: column;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+    .wood-slats {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 28%;
+      min-width: 180px;
+      height: 76%;
+      pointer-events: none;
+      z-index: 2;
+      background: repeating-linear-gradient(
+        90deg,
+        #1e160f 0px,
+        #1e160f 12px,
+        #5b432d 12px,
+        #73563b 24px,
+        #3a291b 28px
+      );
+      box-shadow: -24px 0 48px rgba(18, 13, 9, 0.45);
+      opacity: 0.96;
     }
-    .slot-card:hover { transform: translateY(-3px); border-color: rgba(224, 159, 62, 0.45); }
-    .slot-media {
-      aspect-ratio: 16 / 10; background: var(--surface-2); border-bottom: 1px solid var(--line);
-      overflow: hidden; display: flex; align-items: center; justify-content: center;
-      color: var(--muted); font-size: 0.84rem;
+
+    .studio-floor {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 29%;
+      z-index: 2;
+      background:
+        linear-gradient(180deg, rgba(22, 16, 11, 0.55) 0%, rgba(36, 26, 18, 0.15) 28%, rgba(16, 11, 8, 0.72) 100%),
+        repeating-linear-gradient(
+          0deg,
+          #4b3726 0px,
+          #58412d 18px,
+          #3d2c1e 19px,
+          #4f3a28 38px
+        );
+      border-top: 1px solid rgba(255, 236, 210, 0.12);
     }
-    .slot-media.hidden { display: none; }
-    .slot-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .slot-body { padding: 1.3rem; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 1rem; }
-    .slot-tag { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-    .slot-body h3 { font-size: 1.15rem; margin-top: 0.3rem; margin-bottom: 0.4rem; }
-    .slot-body p { color: var(--muted); font-size: 0.92rem; }
-    .slot-btn {
-      align-self: flex-start; padding: 0.56rem 1rem; border-radius: 999px;
-      background: var(--surface-2); border: 1px solid var(--line); font-size: 0.86rem; font-weight: 600;
+
+    .hero-custom-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+      display: none;
     }
-    .slot-btn:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
-    .overview-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.65rem; }
-    .overview-box p { color: var(--muted); max-width: 68ch; font-size: 0.98rem; }
-
-    .page-nav-line {
-      padding: 1.75rem 0; border-bottom: 1px solid var(--line);
-      display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem;
-      font-size: 0.92rem; color: var(--muted);
+    .hero-custom-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(22, 18, 14, 0.48) 0%, rgba(22, 18, 14, 0.25) 50%, rgba(18, 14, 11, 0.78) 100%);
+      z-index: 2;
+      display: none;
     }
-    .page-nav-line a { color: var(--accent); font-weight: 600; }
-    .page-nav-line a:hover { text-decoration: underline; }
 
-    footer { padding: 2rem 0; color: var(--muted); font-size: 0.88rem; }
-    .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    /* ================= FLOATING GLASS NAVBAR ================= */
+    .floating-nav {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 10px 8px 22px;
+      background: var(--glass-nav);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      box-shadow: 0 16px 40px rgba(15, 11, 8, 0.25);
+    }
 
-    @media (max-width: 840px) { .hero-grid { grid-template-columns: 1fr; } }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 24px;
+      height: 18px;
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.84);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffffff;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      background: #ffffff;
+      color: var(--ink-dark);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 9px;
+      transition: transform 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      background: #f2efe9;
+      transform: translateY(-1px);
+    }
+
+    /* ================= HERO COPY & COMPUTER WORKSTATION ================= */
+    .hero-copy-wrap {
+      position: relative;
+      z-index: 8;
+      text-align: center;
+      max-width: 680px;
+      margin-top: 46px;
+      padding: 0 12px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.55rem, 5.4vw, 4.35rem);
+      font-weight: 400;
+      line-height: 1.07;
+      letter-spacing: -0.035em;
+      color: #ffffff;
+      text-shadow: 0 4px 28px rgba(24, 18, 12, 0.24);
+    }
+
+    .hero-subtitle {
+      margin: 18px auto 26px;
+      max-width: 500px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      font-weight: 300;
+      color: var(--ink-light-muted);
+    }
+
+    .hero-primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 26px;
+      background: #ffffff;
+      color: var(--ink-dark);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      border-radius: 9px;
+      box-shadow: 0 12px 30px rgba(18, 14, 10, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hero-primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(18, 14, 10, 0.34);
+    }
+
+    .workstation-stage {
+      position: relative;
+      z-index: 7;
+      width: 100%;
+      max-width: 640px;
+      margin: 24px auto 12px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .workstation-svg {
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      filter: drop-shadow(0 28px 34px rgba(14, 10, 6, 0.58));
+    }
+
+    .hero-metrics {
+      position: relative;
+      z-index: 9;
+      width: 100%;
+      max-width: 780px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      text-align: center;
+      padding-top: 12px;
+    }
+
+    .metric-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .metric-value {
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .metric-label {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 12px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.85);
+      min-width: 130px;
+    }
+
+    /* ================= EDITORIAL SECTIONS & PROJECTS ================= */
+    .editorial-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 96px 40px;
+    }
+
+    .editorial-section {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 44px;
+      margin-bottom: 96px;
+    }
+
+    .editorial-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .editorial-top-row {
+      display: grid;
+      grid-template-columns: 240px 1fr 290px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .section-index-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .section-num {
+      font-size: clamp(2.8rem, 4.5vw, 3.9rem);
+      font-weight: 400;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      color: var(--ink-dark);
+    }
+
+    .section-tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-dark);
+      padding-top: 4px;
+    }
+
+    .editorial-headline {
+      font-size: clamp(2.1rem, 3.8vw, 3.35rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: var(--ink-dark);
+      max-width: 480px;
+    }
+
+    .editorial-side-note {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      padding-top: 6px;
+    }
+
+    .editorial-bottom-cols {
+      display: grid;
+      grid-template-columns: 240px 1fr 1fr;
+      gap: 32px;
+      margin-top: 64px;
+    }
+
+    .editorial-body-col p {
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--ink-muted);
+      max-width: 340px;
+    }
+
+    .projects-grid {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(24, 23, 21, 0.07);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(24, 23, 21, 0.08);
+    }
+
+    .project-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, #d8d2c5 0%, #c4baa8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .project-thumb-placeholder {
+      text-align: center;
+      padding: 20px;
+      color: #5b5449;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .project-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .project-meta {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .project-title {
+      font-size: 19px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink-dark);
+      margin-bottom: 8px;
+    }
+
+    .project-desc {
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 16px;
+      border-radius: 9px;
+      background: var(--ink-dark);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: opacity 0.2s ease;
+    }
+
+    .project-link:hover {
+      opacity: 0.88;
+    }
+
+    .project-link.is-empty {
+      background: rgba(24, 23, 21, 0.08);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .studio-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 40px;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      color: var(--ink-dark);
+      text-decoration: none;
+      font-weight: 400;
+    }
+
+    @media (max-width: 960px) {
+      .editorial-top-row,
+      .editorial-bottom-cols {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .editorial-bottom-cols .spacer-col {
+        display: none;
+      }
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 680px) {
-      .slots-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.5rem; }
-      .slot-card { min-width: 82%; scroll-snap-align: start; }
+      .floating-nav {
+        padding: 10px 14px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero-stage {
+        min-height: 780px;
+        padding-bottom: 36px;
+      }
+      .hero-metrics {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .metric-label {
+        min-width: auto;
+        font-size: 11px;
+      }
+      .editorial-container {
+        padding: 64px 22px;
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <a href="index.html" class="brand">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span id="brandName">Mortx Web Studio</span>
+
+  <!-- ================= HERO SECTION ================= -->
+  <header class="hero-stage">
+    <div class="sunlight-beams"></div>
+    <div class="wood-slats"></div>
+    <div class="studio-floor"></div>
+
+    <img id="heroCustomImg" class="hero-custom-bg" alt="Mortx Web Studio Workstation" />
+    <div id="heroCustomOverlay" class="hero-custom-overlay"></div>
+
+    <!-- Floating Glass Navigation -->
+    <nav class="floating-nav" aria-label="Primary Navigation">
+      <a class="brand-mark" href="index.html">
+        <svg class="brand-icon" viewBox="0 0 32 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M2 20L9.5 3L16 15.5L22.5 3L30 20H24.5L22 13.5L16 20L10 13.5L7.5 20H2Z" fill="white"/>
+        </svg>
+        <span id="navBrandName">Mortx Web Studio</span>
       </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="index.html" class="active">Home</a>
-        <a href="order.html">Order Yours</a>
-        <a href="description.html">How It Works</a>
+
+      <div class="nav-links">
+        <a class="active" href="index.html">Home</a>
         <a href="about.html">About</a>
-      </nav>
+        <a href="#projects">Projects</a>
+        <a href="description.html">Services</a>
+        <a href="about.html#contact">Contact</a>
+      </div>
+
+      <a class="nav-cta" id="navCtaBtn" href="order.html">Order Yours</a>
+    </nav>
+
+    <!-- Main Hero Headline -->
+    <div class="hero-copy-wrap">
+      <h1 class="hero-title" id="heroTitle">We are experts<br />building websites</h1>
+      <p class="hero-subtitle" id="heroCopy">
+        Build your website with us and join the live internet—crafted with clean code, visual editing, and zero monthly hosting lock-in.
+      </p>
+      <a class="hero-primary-btn" id="heroPrimaryBtn" href="order.html">Order Yours</a>
+    </div>
+
+    <!-- Centerpiece Studio Computer Workstation -->
+    <div class="workstation-stage" id="defaultWorkstation">
+      <svg class="workstation-svg" viewBox="0 0 760 430" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minimalist studio computer workstation on warm wood desk">
+        <defs>
+          <linearGradient id="deskTop" x1="0" y1="290" x2="760" y2="335" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#8b6645"/>
+            <stop offset="45%" stop-color="#a87e58"/>
+            <stop offset="100%" stop-color="#5d422b"/>
+          </linearGradient>
+          <linearGradient id="deskFront" x1="0" y1="315" x2="760" y2="345" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#47311f"/>
+            <stop offset="50%" stop-color="#5e422b"/>
+            <stop offset="100%" stop-color="#2c1d12"/>
+          </linearGradient>
+          <linearGradient id="aluminumStand" x1="340" y1="220" x2="420" y2="296" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#a9a59e"/>
+            <stop offset="45%" stop-color="#e8e5df"/>
+            <stop offset="100%" stop-color="#8c877f"/>
+          </linearGradient>
+          <linearGradient id="screenGlow" x1="195" y1="34" x2="565" y2="232" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#27231f"/>
+            <stop offset="55%" stop-color="#1a1714"/>
+            <stop offset="100%" stop-color="#110f0d"/>
+          </linearGradient>
+          <linearGradient id="sunReflection" x1="190" y1="30" x2="420" y2="220" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fff4e0" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#fff4e0" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <rect x="135" y="332" width="16" height="92" rx="3" fill="#2c1e13"/>
+        <rect x="609" y="332" width="16" height="92" rx="3" fill="#23170e"/>
+
+        <polygon points="95,294 665,294 705,318 55,318" fill="url(#deskTop)"/>
+        <rect x="55" y="318" width="650" height="16" rx="3" fill="url(#deskFront)"/>
+
+        <ellipse cx="145" cy="303" rx="26" ry="5" fill="#2a211b"/>
+        <path d="M145 301 L136 226 L162 195" stroke="#362c24" stroke-width="5" stroke-linecap="round"/>
+        <path d="M142 198 C142 182, 184 182, 184 198 Z" fill="#d9cbb8"/>
+        <ellipse cx="163" cy="200" rx="20" ry="4" fill="#ffefc7" opacity="0.85"/>
+
+        <path d="M352 228 L408 228 L416 298 L344 298 Z" fill="url(#aluminumStand)"/>
+        <ellipse cx="380" cy="300" rx="68" ry="6" fill="#d7d3cb"/>
+        <ellipse cx="380" cy="302" rx="70" ry="3" fill="#7c776f"/>
+
+        <rect x="182" y="22" width="396" height="222" rx="14" fill="#141312" stroke="#c9c4bc" stroke-width="3.5"/>
+        <rect x="193" y="33" width="374" height="196" rx="7" fill="url(#screenGlow)"/>
+
+        <rect x="212" y="48" width="336" height="16" rx="8" fill="#ffffff" fill-opacity="0.09"/>
+        <circle cx="225" cy="56" r="3" fill="#e6c896"/>
+        <rect x="236" y="54" width="44" height="4" rx="2" fill="#ffffff" fill-opacity="0.7"/>
+        <rect x="498" y="52" width="42" height="8" rx="4" fill="#f7f6f2"/>
+
+        <rect x="212" y="74" width="196" height="136" rx="8" fill="#2c251e" stroke="#ffffff" stroke-opacity="0.08"/>
+        <rect x="226" y="92" width="128" height="10" rx="3" fill="#f9f8f5"/>
+        <rect x="226" y="108" width="96" height="10" rx="3" fill="#f9f8f5" fill-opacity="0.85"/>
+        <rect x="226" y="128" width="154" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.55"/>
+        <rect x="226" y="138" width="132" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.55"/>
+        <rect x="226" y="156" width="66" height="18" rx="5" fill="#f7f6f2"/>
+
+        <rect x="418" y="74" width="130" height="64" rx="8" fill="#3a3026"/>
+        <circle cx="438" cy="96" r="9" fill="#e6c896" fill-opacity="0.85"/>
+        <rect x="454" y="91" width="74" height="6" rx="3" fill="#f9f8f5"/>
+        <rect x="454" y="102" width="52" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.6"/>
+
+        <rect x="418" y="146" width="130" height="64" rx="8" fill="#25211d" stroke="#ffffff" stroke-opacity="0.08"/>
+        <rect x="432" y="162" width="64" height="6" rx="3" fill="#e6c896"/>
+        <rect x="432" y="174" width="96" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.55"/>
+        <rect x="432" y="185" width="76" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.55"/>
+
+        <polygon points="193,33 385,33 285,229 193,229" fill="url(#sunReflection)"/>
+
+        <polygon points="278,304 452,304 458,312 272,312" fill="#e8e5df"/>
+        <polygon points="472,304 516,304 520,312 468,312" fill="#dcd8d0"/>
+
+        <rect x="576" y="276" width="24" height="27" rx="4" fill="#ebe7df"/>
+        <path d="M600 282 C608 282, 608 296, 600 296" stroke="#ebe7df" stroke-width="3" fill="none"/>
+      </svg>
+    </div>
+
+    <!-- Overlaid 3-Column Metrics -->
+    <div class="hero-metrics">
+      <div class="metric-item">
+        <span class="metric-value" id="stat1Value">25+</span>
+        <span class="metric-label" id="stat1Label">Websites Launched</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-value" id="stat2Value">100%</span>
+        <span class="metric-label" id="stat2Label">Admin Ownership</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-value" id="stat3Value">$50</span>
+        <span class="metric-label" id="stat3Label">Starting Build Price</span>
+      </div>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <span id="heroKicker" class="eyebrow">Mortx Web Studio</span>
-          <h1 id="heroTitle">Build your website with us and join the live internet.</h1>
-          <p id="heroCopy" class="hero-sub">
-            Explore published websites, test live builds, and launch your own site with Mortx Web Studio.
-          </p>
-          <div class="cta-row">
-            <a href="#showcase" id="primaryCta" class="btn btn-accent">Explore Showcase</a>
-            <a href="order.html" id="secondaryCta" class="btn btn-ghost">Order Yours</a>
-          </div>
+  <!-- ================= EDITORIAL CONTENT ================= -->
+  <main class="editorial-container">
+
+    <!-- 01 ABOUT US SECTION -->
+    <section class="editorial-section" id="about">
+      <div class="editorial-top-row">
+        <div class="section-index-wrap">
+          <span class="section-num">01</span>
+          <span class="section-tag" id="overviewLabel">About us</span>
         </div>
 
-        <aside class="hero-panel" aria-label="Studio status">
-          <div class="hero-panel-label">Studio Flow</div>
-          <div id="heroStat" class="hero-panel-val">Live &amp; Editable</div>
-          <p id="heroStatNote">Content and showcase slots sync cleanly from Cloud Firestore.</p>
-        </aside>
+        <h2 class="editorial-headline" id="overviewTitle">
+          Build with purpose. Design with heart.
+        </h2>
+
+        <p class="editorial-side-note" id="overviewSideNote">
+          Let's create a website that's not just clean—but built for your brand and editable anytime.
+        </p>
       </div>
-    </section>
 
-    <section id="showcase" class="sec">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <span id="sectionLabel" class="eyebrow" style="margin-bottom: 0.35rem;">Published Builds</span>
-            <h2 id="sectionTitle">Project Slots</h2>
-          </div>
-          <p id="sectionSub" class="sec-desc">Open any live website slot or update slots from the admin panel.</p>
-        </div>
-        <div id="slotsGrid" class="slots-track"></div>
-      </div>
-    </section>
-
-    <section id="overview" class="sec">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <span id="overviewLabel" class="eyebrow" style="margin-bottom: 0.35rem;">About the Studio</span>
-            <h2 id="overviewTitle">What Mortx Web Studio Does</h2>
-          </div>
-        </div>
-        <div class="overview-box">
+      <div class="editorial-bottom-cols">
+        <div class="spacer-col"></div>
+        <div class="editorial-body-col">
           <p id="overviewCopy">
-            Mortx Web Studio builds clean, responsive websites and live showcases with simple content management.
+            At Mortx Web Studio, we believe a great website goes beyond templates—it should tell your story, showcase your work, and work seamlessly across every device.
+          </p>
+        </div>
+        <div class="editorial-body-col">
+          <p id="overviewCopySecondary">
+            Every site includes admin access so you can update text, swap gallery photos, and manage project links with no monthly hosting fees unless you choose a personal custom domain.
           </p>
         </div>
       </div>
     </section>
 
-    <div class="wrap page-nav-line" aria-label="Page links">
-      <span>Pages:</span>
+    <!-- 02 PUBLISHED BUILDS / PROJECTS SECTION -->
+    <section class="editorial-section" id="projects">
+      <div class="editorial-top-row">
+        <div class="section-index-wrap">
+          <span class="section-num">02</span>
+          <span class="section-tag" id="sectionLabel">Projects</span>
+        </div>
+
+        <h2 class="editorial-headline" id="sectionTitle">
+          Selected studio builds.
+        </h2>
+
+        <p class="editorial-side-note" id="sectionSub">
+          Scroll through live project slots synced directly from Cloud Firestore.
+        </p>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+  </main>
+    <!-- ================= FOOTER ================= -->
+  <footer class="studio-footer">
+    <div>
+      <strong id="footerBrand" style="color: var(--ink-dark); font-weight: 500;">Mortx Web Studio</strong>
+      <span> — </span>
+      <span id="footerSub">Custom Websites &amp; Live Admin Systems</span>
+    </div>
+    <div class="footer-links">
       <a href="index.html">Home</a>
       <a href="order.html">Order Yours</a>
       <a href="description.html">How It Works</a>
       <a href="about.html">About</a>
     </div>
-  </main>
-
-  <footer>
-    <div class="wrap foot-inner">
-      <span id="footerBrand">Mortx Web Studio</span>
-      <span id="footerSub">ClearWave studio layout</span>
-    </div>
   </footer>
 
+  <!-- ================= FIREBASE LIVE SYNC ================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -222,144 +768,110 @@
       measurementId: "G-78YGE7CVVX"
     };
 
-    const DEFAULT_CONTENT = {
-      brandName: "Mortx Web Studio",
-      heroKicker: "Mortx Web Studio",
-      heroTitle: "Build your website with us and join the live internet.",
-      heroCopy: "Explore published websites, test live builds, and launch your own site with Mortx Web Studio.",
-      primaryCtaLabel: "Explore Showcase",
-      primaryCtaHref: "#showcase",
-      secondaryCtaLabel: "Order Yours",
-      secondaryCtaHref: "order.html",
-      heroStat: "Live & Editable",
-      heroStatNote: "Content and showcase slots sync cleanly from Cloud Firestore.",
-      sectionLabel: "Published Builds",
-      sectionTitle: "Project Slots",
-      sectionSub: "Open any live website slot or update slots from the admin panel.",
-      overviewLabel: "About the Studio",
-      overviewTitle: "What Mortx Web Studio Does",
-      overviewCopy: "Mortx Web Studio builds clean, responsive websites and live showcases with simple content management.",
-      footerBrand: "Mortx Web Studio",
-      footerSub: "ClearWave studio layout",
-      slots: [
-        { meta: "Slot 01", title: "Website Slot 01", desc: "Ready for your first published site link.", image: "", alt: "", url: "" },
-        { meta: "Slot 02", title: "Website Slot 02", desc: "Open slot for an upcoming build or demo.", image: "", alt: "", url: "" },
-        { meta: "Slot 03", title: "Website Slot 03", desc: "Update title, link, or gallery photo from admin.", image: "", alt: "", url: "" }
-      ]
-    };
+    const defaultSlots = [
+      { meta: "Slot 01", title: "Website Slot 01", desc: "Ready for your first published site link.", image: "", url: "" },
+      { meta: "Slot 02", title: "Website Slot 02", desc: "Open slot for an upcoming build or demo.", image: "", url: "" },
+      { meta: "Slot 03", title: "Website Slot 03", desc: "Update title, link, or gallery photo from admin.", image: "", url: "" }
+    ];
 
-    function setText(id, val, fallback) {
-      const el = document.getElementById(id);
-      if (el) el.textContent = (val ?? "").trim() || fallback;
+    const escapeHtml = (str) =>
+      String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+    function renderProjects(list) {
+      const grid = document.getElementById("projectsGrid");
+      const items = Array.isArray(list) && list.length ? list : defaultSlots;
+      grid.innerHTML = items.map((slot, idx) => {
+        const meta = escapeHtml(slot.meta || `Slot ${String(idx + 1).padStart(2, "0")}`);
+        const title = escapeHtml(slot.title || `Website Slot ${idx + 1}`);
+        const desc = escapeHtml(slot.desc || "Open slot ready for a live website.");
+        const img = (slot.image || "").trim();
+        const url = (slot.url || "").trim();
+        const safeImg = img && /^(https?:\/\/|data:image\/)/i.test(img) ? escapeHtml(img) : "";
+        const safeUrl = url && /^https?:\/\//i.test(url) ? escapeHtml(url) : "";
+
+        const thumbHtml = safeImg
+          ? `<img src="${safeImg}" alt="${title}" loading="lazy" />`
+          : `<div class="project-thumb-placeholder">Slot ${String(idx + 1).padStart(2, "0")} • Ready for Preview</div>`;
+
+        const actionHtml = safeUrl
+          ? `<a class="project-link" href="${safeUrl}" target="_blank" rel="noopener noreferrer"><span>Visit Live Site</span><span>↗</span></a>`
+          : `<span class="project-link is-empty"><span>Awaiting Launch</span><span>—</span></span>`;
+
+        return `
+          <article class="project-card">
+            <div class="project-thumb">${thumbHtml}</div>
+            <div class="project-body">
+              <div>
+                <div class="project-meta">${meta}</div>
+                <h3 class="project-title">${title}</h3>
+                <p class="project-desc">${desc}</p>
+              </div>
+              ${actionHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
-    function isSafeUrl(raw) {
-      const u = String(raw || "").trim();
-      if (!u) return false;
-      return /^(https?:\/\/|\/|\.\/|\.\.\/|#|[a-zA-Z0-9_-]+\.html)/i.test(u);
-    }
-
-    function isSafeImage(raw) {
-      const u = String(raw || "").trim();
-      if (!u) return false;
-      return /^(https?:\/\/|\/|\.\/|\.\.\/|data:image\/(png|jpe?g|webp|gif);base64,)/i.test(u);
-    }
-
-    function renderSlots(slots) {
-      const grid = document.getElementById("slotsGrid");
-      if (!grid) return;
-      const list = Array.isArray(slots) && slots.length ? slots : DEFAULT_CONTENT.slots;
-      grid.innerHTML = "";
-
-      list.forEach((slot, i) => {
-        const card = document.createElement("article");
-        card.className = "slot-card";
-
-        const media = document.createElement("div");
-        media.className = "slot-media";
-        if (isSafeImage(slot?.image)) {
-          const img = document.createElement("img");
-          img.src = slot.image.trim();
-          img.alt = (slot.alt || slot.title || `Slot ${i + 1}`).trim();
-          img.loading = "lazy";
-          media.appendChild(img);
-        } else {
-          media.classList.add("hidden");
-        }
-
-        const body = document.createElement("div");
-        body.className = "slot-body";
-
-        const top = document.createElement("div");
-        const tag = document.createElement("span");
-        tag.className = "slot-tag";
-        tag.textContent = (slot?.meta || `Slot ${String(i + 1).padStart(2, "0")}`).trim();
-
-        const title = document.createElement("h3");
-        title.textContent = (slot?.title || `Website Slot ${i + 1}`).trim();
-
-        const desc = document.createElement("p");
-        desc.textContent = (slot?.desc || "Empty showcase slot ready for your next website.").trim();
-
-        top.appendChild(tag);
-        top.appendChild(title);
-        top.appendChild(desc);
-
-        const link = document.createElement("a");
-        link.className = "slot-btn";
-        const safeHref = isSafeUrl(slot?.url) ? slot.url.trim() : "#showcase";
-        link.href = safeHref;
-        link.textContent = isSafeUrl(slot?.url) ? "Open Website →" : "Awaiting Link";
-        if (/^https?:\/\//i.test(safeHref)) {
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-        }
-
-        body.appendChild(top);
-        body.appendChild(link);
-
-        card.appendChild(media);
-        card.appendChild(body);
-        grid.appendChild(card);
-      });
-    }
-
-    function applyContent(raw) {
-      const d = { ...DEFAULT_CONTENT, ...(raw || {}) };
-      setText("brandName", d.brandName, DEFAULT_CONTENT.brandName);
-      setText("heroKicker", d.heroKicker, DEFAULT_CONTENT.heroKicker);
-      setText("heroTitle", d.heroTitle, DEFAULT_CONTENT.heroTitle);
-      setText("heroCopy", d.heroCopy, DEFAULT_CONTENT.heroCopy);
-      setText("primaryCta", d.primaryCtaLabel, DEFAULT_CONTENT.primaryCtaLabel);
-      setText("secondaryCta", d.secondaryCtaLabel, DEFAULT_CONTENT.secondaryCtaLabel);
-      setText("heroStat", d.heroStat, DEFAULT_CONTENT.heroStat);
-      setText("heroStatNote", d.heroStatNote, DEFAULT_CONTENT.heroStatNote);
-      setText("sectionLabel", d.sectionLabel, DEFAULT_CONTENT.sectionLabel);
-      setText("sectionTitle", d.sectionTitle, DEFAULT_CONTENT.sectionTitle);
-      setText("sectionSub", d.sectionSub, DEFAULT_CONTENT.sectionSub);
-      setText("overviewLabel", d.overviewLabel, DEFAULT_CONTENT.overviewLabel);
-      setText("overviewTitle", d.overviewTitle, DEFAULT_CONTENT.overviewTitle);
-      setText("overviewCopy", d.overviewCopy, DEFAULT_CONTENT.overviewCopy);
-      setText("footerBrand", d.footerBrand, DEFAULT_CONTENT.footerBrand);
-      setText("footerSub", d.footerSub, DEFAULT_CONTENT.footerSub);
-
-      const pCta = document.getElementById("primaryCta");
-      if (pCta && isSafeUrl(d.primaryCtaHref)) pCta.href = d.primaryCtaHref.trim();
-
-      const sCta = document.getElementById("secondaryCta");
-      if (sCta && isSafeUrl(d.secondaryCtaHref)) sCta.href = d.secondaryCtaHref.trim();
-
-      renderSlots(d.slots);
-    }
-
-    applyContent(DEFAULT_CONTENT);
+    renderProjects(defaultSlots);
 
     try {
       const app = initializeApp(firebaseConfig);
       const db = getFirestore(app);
       const snap = await getDoc(doc(db, "studio_content", "mortx-webstudio"));
-      if (snap.exists()) applyContent(snap.data());
-    } catch (_) {}
+
+      if (snap.exists()) {
+        const d = snap.data();
+
+        if (d.brandName) {
+          document.getElementById("navBrandName").textContent = d.brandName;
+          document.getElementById("footerBrand").textContent = d.brandName;
+          document.title = d.brandName;
+        }
+        if (d.heroTitle) document.getElementById("heroTitle").innerHTML = escapeHtml(d.heroTitle).replace(/\n/g, "<br />");
+        if (d.heroCopy) document.getElementById("heroCopy").textContent = d.heroCopy;
+        if (d.primaryCtaLabel) document.getElementById("heroPrimaryBtn").textContent = d.primaryCtaLabel;
+        if (d.primaryCtaHref) document.getElementById("heroPrimaryBtn").setAttribute("href", d.primaryCtaHref);
+        if (d.secondaryCtaLabel) document.getElementById("navCtaBtn").textContent = d.secondaryCtaLabel;
+        if (d.secondaryCtaHref) document.getElementById("navCtaBtn").setAttribute("href", d.secondaryCtaHref);
+
+        if (d.stat1Value) document.getElementById("stat1Value").textContent = d.stat1Value;
+        if (d.stat1Label) document.getElementById("stat1Label").textContent = d.stat1Label;
+        if (d.stat2Value) document.getElementById("stat2Value").textContent = d.stat2Value;
+        if (d.stat2Label) document.getElementById("stat2Label").textContent = d.stat2Label;
+        if (d.stat3Value) document.getElementById("stat3Value").textContent = d.stat3Value;
+        if (d.stat3Label) document.getElementById("stat3Label").textContent = d.stat3Label;
+
+        if (d.heroImage && /^(https?:\/\/|data:image\/)/i.test(d.heroImage.trim())) {
+          const heroImg = document.getElementById("heroCustomImg");
+          heroImg.src = d.heroImage.trim();
+          heroImg.style.display = "block";
+          document.getElementById("heroCustomOverlay").style.display = "block";
+          document.getElementById("defaultWorkstation").style.visibility = "hidden";
+        }
+
+        if (d.overviewLabel) document.getElementById("overviewLabel").textContent = d.overviewLabel;
+        if (d.overviewTitle) document.getElementById("overviewTitle").textContent = d.overviewTitle;
+        if (d.overviewSideNote) document.getElementById("overviewSideNote").textContent = d.overviewSideNote;
+        if (d.overviewCopy) document.getElementById("overviewCopy").textContent = d.overviewCopy;
+        if (d.overviewCopySecondary) document.getElementById("overviewCopySecondary").textContent = d.overviewCopySecondary;
+
+        if (d.sectionLabel) document.getElementById("sectionLabel").textContent = d.sectionLabel;
+        if (d.sectionTitle) document.getElementById("sectionTitle").textContent = d.sectionTitle;
+        if (d.sectionSub) document.getElementById("sectionSub").textContent = d.sectionSub;
+        if (d.footerSub) document.getElementById("footerSub").textContent = d.footerSub;
+
+        if (Array.isArray(d.slots) && d.slots.length) {
+          renderProjects(d.slots);
+        }
+      }
+    } catch (err) {
+      console.warn("Firestore read skipped on Home:", err);
+    }
   </script>
 </body>
 </html>
