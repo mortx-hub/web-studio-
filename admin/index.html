@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Visual Editor — Mortx Web Studio</title>
+  <title>Mortx Web Studio — Visual Admin Editor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -21,7 +21,11 @@
       --radius-card: 16px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     html {
       scroll-behavior: smooth;
@@ -35,6 +39,11 @@
       background-color: var(--bg-paper);
       color: var(--ink-dark);
       overflow-x: hidden;
+      padding-bottom: 240px;
+    }
+
+    #editorWorkspace {
+      display: none;
     }
 
     .login-gate {
@@ -42,100 +51,106 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      background: linear-gradient(112deg, #746654 0%, #9b8b76 34%, #6a5a48 68%, #2e241b 100%);
+      padding: 28px 20px;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(214, 182, 138, 0.25), transparent 50%),
+        linear-gradient(145deg, #2d241c 0%, #191512 100%);
     }
 
     .login-card {
       width: 100%;
-      max-width: 400px;
+      max-width: 410px;
       background: #f7f6f2;
       color: #181715;
       border-radius: 18px;
       padding: 32px 28px;
-      box-shadow: 0 24px 60px rgba(15, 11, 8, 0.38);
-      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
     .login-eyebrow {
       font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
       color: #6e6a63;
       margin-bottom: 8px;
-      font-weight: 500;
     }
 
     .login-card h1 {
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 500;
-      letter-spacing: -0.025em;
-      margin-bottom: 6px;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
     }
 
     .login-card p {
       font-size: 13px;
+      line-height: 1.55;
       color: #6e6a63;
       margin-bottom: 22px;
-      line-height: 1.5;
     }
 
-    .login-field { margin-bottom: 14px; }
+    .login-field {
+      margin-bottom: 14px;
+    }
 
     .login-field label {
       display: block;
       font-size: 12px;
       font-weight: 500;
-      color: #4a4640;
       margin-bottom: 6px;
+      color: #181715;
     }
 
     .login-field input {
       width: 100%;
       padding: 11px 13px;
-      border-radius: 9px;
+      border-radius: 10px;
       border: 1px solid rgba(24, 23, 21, 0.18);
       background: #ffffff;
       color: #181715;
-      font-family: inherit;
       font-size: 14px;
+      font-family: inherit;
     }
 
     .login-submit {
       width: 100%;
       margin-top: 6px;
-      padding: 12px 18px;
+      padding: 12px 16px;
       border: none;
-      border-radius: 9px;
+      border-radius: 10px;
       background: #181715;
       color: #ffffff;
-      font-family: inherit;
       font-size: 14px;
       font-weight: 500;
+      font-family: inherit;
       cursor: pointer;
+    }
+
+    .login-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .login-error {
       margin-top: 12px;
       font-size: 12.5px;
-      color: #9e2a2b;
+      color: #b42318;
       min-height: 18px;
     }
-
-    #editorWorkspace { display: none; }
-
-    .admin-topbar {
+        .admin-topbar {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: #181715;
-      color: #f9f8f5;
-      padding: 10px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      padding: 10px 20px;
+      background: #181715;
+      color: #f9f8f5;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
@@ -144,105 +159,96 @@
       align-items: center;
       gap: 10px;
       font-size: 12.5px;
+      color: rgba(249, 248, 245, 0.84);
     }
 
     .admin-pill {
-      background: rgba(230, 200, 150, 0.18);
-      color: #f3d9a8;
-      padding: 4px 10px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .admin-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-save {
+      padding: 8px 15px;
+      border-radius: 8px;
+      border: none;
+      background: #ffffff;
+      color: #181715;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-logout {
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: transparent;
+      color: #ffffff;
+      font-size: 12.5px;
+      cursor: pointer;
     }
 
     .page-switcher-bar {
-      background: #23211e;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 8px 20px;
+      position: relative;
+      z-index: 45;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      padding: 10px 20px;
+      background: #e9e5dc;
+      border-bottom: 1px solid rgba(24, 23, 21, 0.12);
     }
 
-    .page-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .page-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
     .page-tab {
       padding: 7px 14px;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.05);
-      color: rgba(255, 255, 255, 0.82);
-      font-family: inherit;
+      border: 1px solid rgba(24, 23, 21, 0.16);
+      background: #f7f6f2;
+      color: #181715;
       font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
     }
 
     .page-tab.active {
-      background: #f7f6f2;
-      color: #181715;
-      border-color: #f7f6f2;
+      background: #181715;
+      color: #ffffff;
+      border-color: #181715;
     }
 
-    .page-hint { font-size: 12px; color: rgba(249, 248, 245, 0.72); }
-
-    .admin-actions { display: flex; align-items: center; gap: 10px; }
-
-    .btn-save {
-      padding: 8px 16px;
-      border: none;
-      border-radius: 8px;
-      background: #ffffff;
-      color: #181715;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
+    .page-hint {
+      font-size: 12px;
+      color: #6e6a63;
     }
 
-    .btn-logout {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: transparent;
-      color: #f9f8f5;
-      font-family: inherit;
-      font-size: 12.5px;
-      cursor: pointer;
-    }
-
-    .editable-target {
-      cursor: pointer;
-      outline: 1px dashed transparent;
-      border-radius: 6px;
-      transition: outline-color 0.16s ease, background-color 0.16s ease;
-    }
-
-    .editable-target:hover {
-      outline: 1px dashed rgba(255, 224, 168, 0.85);
-      background-color: rgba(255, 224, 168, 0.08);
-    }
-
-    .editorial-container .editable-target:hover {
-      outline: 1px dashed rgba(24, 23, 21, 0.45);
-      background-color: rgba(24, 23, 21, 0.04);
-    }
-
-    .editable-target.is-selected {
-      outline: 2px solid #e6c896 !important;
-      background-color: rgba(230, 200, 150, 0.16) !important;
-    }
-      .hero-stage {
+    .hero-stage {
       position: relative;
       width: 100%;
-      min-height: 820px;
+      min-height: 760px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 26px 24px 48px;
+      padding: 24px 24px 44px;
       overflow: hidden;
       background: linear-gradient(112deg, #746654 0%, #9b8b76 34%, #6a5a48 68%, #2e241b 100%);
       color: var(--ink-light);
@@ -345,10 +351,23 @@
       letter-spacing: -0.02em;
     }
 
-    .brand-icon { width: 24px; height: 18px; display: inline-block; }
+    .brand-icon {
+      width: 24px;
+      height: 18px;
+      display: inline-block;
+    }
 
-    .nav-links { display: flex; align-items: center; gap: 24px; }
-    .nav-links span { color: rgba(255, 255, 255, 0.84); font-size: 13px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links span {
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 13px;
+      font-weight: 400;
+    }
 
     .nav-cta {
       display: inline-flex;
@@ -368,21 +387,22 @@
       z-index: 8;
       text-align: center;
       max-width: 680px;
-      margin-top: 38px;
+      margin-top: 32px;
       padding: 0 12px;
     }
 
     .hero-title {
-      font-size: clamp(2.45rem, 5.2vw, 4.25rem);
+      font-size: clamp(2.35rem, 5vw, 4.15rem);
       font-weight: 400;
       line-height: 1.07;
       letter-spacing: -0.035em;
       color: #ffffff;
+      text-shadow: 0 2px 24px rgba(15, 11, 7, 0.22);
     }
 
     .hero-subtitle {
-      margin: 16px auto 24px;
-      max-width: 520px;
+      margin: 14px auto 22px;
+      max-width: 530px;
       font-size: 14.5px;
       line-height: 1.6;
       font-weight: 300;
@@ -393,29 +413,29 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 13px 26px;
+      padding: 12px 24px;
       background: #ffffff;
       color: var(--ink-dark);
       font-size: 13.5px;
       font-weight: 500;
       border-radius: 9px;
+      box-shadow: 0 12px 28px rgba(15, 11, 7, 0.25);
     }
 
     .workstation-stage {
       position: relative;
       z-index: 7;
       width: 100%;
-      max-width: 600px;
-      margin: 18px auto 8px;
+      max-width: 560px;
+      margin: 16px auto 8px;
       display: flex;
       justify-content: center;
       align-items: flex-end;
-      padding: 6px;
     }
 
     .workstation-svg {
       width: 100%;
-      max-width: 510px;
+      max-width: 480px;
       height: auto;
       filter: drop-shadow(0 28px 34px rgba(14, 10, 6, 0.58));
     }
@@ -432,10 +452,14 @@
       padding-top: 10px;
     }
 
-    .metric-item { display: flex; flex-direction: column; align-items: center; padding: 6px; }
+    .metric-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
 
     .metric-value {
-      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-size: clamp(1.75rem, 2.8vw, 2.3rem);
       font-weight: 400;
       letter-spacing: -0.03em;
       color: #ffffff;
@@ -448,22 +472,23 @@
       border-top: 1px solid rgba(255, 255, 255, 0.28);
       font-size: 12px;
       color: rgba(255, 255, 255, 0.85);
-      min-width: 130px;
+      min-width: 125px;
     }
-
-    .editorial-container {
+        .editorial-container {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 86px 40px 135px;
+      padding: 80px 40px 80px;
     }
 
     .editorial-section {
       border-top: 1px solid var(--border-subtle);
-      padding-top: 44px;
-      margin-bottom: 84px;
+      padding-top: 40px;
+      margin-bottom: 76px;
     }
 
-    .editorial-section:last-child { margin-bottom: 0; }
+    .editorial-section:last-child {
+      margin-bottom: 0;
+    }
 
     .editorial-top-row {
       display: grid;
@@ -472,7 +497,11 @@
       align-items: start;
     }
 
-    .section-index-wrap { display: flex; align-items: flex-start; gap: 14px; }
+    .section-index-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
 
     .section-num {
       font-size: clamp(2.8rem, 4.5vw, 3.9rem);
@@ -482,10 +511,15 @@
       color: var(--ink-dark);
     }
 
-    .section-tag { font-size: 12px; font-weight: 500; color: var(--ink-dark); padding-top: 4px; }
+    .section-tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-dark);
+      padding-top: 4px;
+    }
 
     .editorial-headline {
-      font-size: clamp(2.05rem, 3.6vw, 3.2rem);
+      font-size: clamp(2rem, 3.5vw, 3.1rem);
       font-weight: 400;
       line-height: 1.08;
       letter-spacing: -0.035em;
@@ -493,27 +527,49 @@
       max-width: 500px;
     }
 
-    .editorial-side-note { font-size: 13px; line-height: 1.6; color: var(--ink-muted); padding-top: 6px; }
+    .editorial-side-note {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      padding-top: 6px;
+    }
 
     .editorial-bottom-cols {
       display: grid;
       grid-template-columns: 240px 1fr 1fr;
       gap: 32px;
-      margin-top: 52px;
+      margin-top: 46px;
     }
 
-    .editorial-body-col p { font-size: 13.5px; line-height: 1.68; color: var(--ink-muted); max-width: 360px; }
+    .editorial-body-col p {
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--ink-muted);
+      max-width: 360px;
+    }
 
-    .projects-grid { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .projects-grid,
+    .cards-grid-3 {
+      margin-top: 42px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
 
     .project-card,
-    .preview-card,
-    .config-block,
-    .summary-box {
+    .info-card {
       background: var(--bg-card);
       border-radius: var(--radius-card);
       overflow: hidden;
       border: 1px solid rgba(24, 23, 21, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .info-card {
+      padding: 26px;
+      gap: 14px;
     }
 
     .project-thumb {
@@ -526,14 +582,23 @@
       overflow: hidden;
     }
 
-    .project-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
-    .project-thumb-placeholder { padding: 18px; font-size: 12px; color: #5b5449; text-align: center; }
+    .project-thumb-placeholder {
+      padding: 18px;
+      font-size: 12px;
+      color: #5b5449;
+      text-align: center;
+    }
 
-    .project-body,
-    .preview-card,
-    .config-block,
-    .summary-box { padding: 22px; }
+    .project-body {
+      padding: 20px;
+    }
 
     .project-meta {
       font-size: 11px;
@@ -543,202 +608,363 @@
       margin-bottom: 6px;
     }
 
-    .project-title { font-size: 18px; font-weight: 500; color: var(--ink-dark); margin-bottom: 6px; }
-
-    .project-desc { font-size: 13px; line-height: 1.55; color: var(--ink-muted); margin-bottom: 14px; }
-
-    .project-badge {
-      display: inline-block;
-      padding: 7px 12px;
-      border-radius: 7px;
-      background: rgba(24, 23, 21, 0.08);
-      font-size: 12px;
+    .project-title {
+      font-size: 18px;
+      font-weight: 500;
       color: var(--ink-dark);
+      margin-bottom: 6px;
     }
 
-    .order-layout {
-      margin-top: 40px;
+    .project-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .project-link,
+    .preview-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--ink-dark);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .config-grid {
+      margin-top: 38px;
       display: grid;
       grid-template-columns: 1.35fr 0.85fr;
-      gap: 24px;
+      gap: 28px;
       align-items: start;
     }
 
-    .config-stack { display: flex; flex-direction: column; gap: 20px; }
-
-    .config-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 14px;
+    .config-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
     }
 
-    .mock-field {
-      background: #f7f6f2;
-      border: 1px solid rgba(24, 23, 21, 0.12);
-      border-radius: 10px;
-      padding: 10px 12px;
+    .config-card,
+    .summary-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      border: 1px solid rgba(24, 23, 21, 0.08);
     }
 
-    .mock-field-lbl {
-      display: block;
-      font-size: 11px;
-      color: var(--ink-muted);
-      margin-bottom: 4px;
-    }
-
-    .mock-field-val {
-      font-size: 13px;
+    .config-card h3 {
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 6px;
       color: var(--ink-dark);
+    }
+
+    .config-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .mock-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-dark);
+      margin-bottom: 6px;
+    }
+
+    .mock-box {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(24, 23, 21, 0.16);
+      background: var(--bg-paper);
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+
+    .choice-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .choice-tile {
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(24, 23, 21, 0.14);
+      background: var(--bg-paper);
+      color: var(--ink-dark);
+      text-align: left;
+    }
+
+    .choice-tile.active {
+      background: var(--ink-dark);
+      color: #ffffff;
+      border-color: var(--ink-dark);
+    }
+
+    .choice-title {
+      display: block;
+      font-size: 13.5px;
       font-weight: 500;
     }
 
-    .choice-rows { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .choice-meta {
+      display: block;
+      font-size: 11.5px;
+      opacity: 0.78;
+      margin-top: 2px;
+    }
 
-    .choice-row {
+    .toggle-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .toggle-tile {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      background: #f7f6f2;
-      border: 1px solid rgba(24, 23, 21, 0.12);
-      border-radius: 11px;
+      gap: 10px;
       padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(24, 23, 21, 0.14);
+      background: var(--bg-paper);
+      font-size: 13px;
     }
 
-    .choice-row small { display: block; color: var(--ink-muted); font-size: 12px; margin-top: 2px; }
-
-    .delta-pill {
-      font-size: 12px;
-      font-weight: 500;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(24, 23, 21, 0.08);
+    .summary-total {
+      font-size: 40px;
+      font-weight: 400;
+      letter-spacing: -0.04em;
       color: var(--ink-dark);
-      white-space: nowrap;
+      margin: 6px 0 4px;
     }
 
-    .delta-pill.minus { background: rgba(158, 42, 43, 0.12); color: #9e2a2b; }
-
-    .summary-big {
-      font-size: 32px;
-      font-weight: 500;
-      letter-spacing: -0.03em;
-      color: var(--ink-dark);
-      margin: 6px 0;
-    }
-
-    .summary-lines {
-      list-style: none;
+    .summary-rows {
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 0;
       margin: 16px 0;
-      border-top: 1px solid rgba(24, 23, 21, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13px;
     }
 
-    .summary-lines li {
+    .summary-row {
       display: flex;
       justify-content: space-between;
-      gap: 10px;
-      padding: 9px 0;
-      border-bottom: 1px solid rgba(24, 23, 21, 0.08);
-      font-size: 12.5px;
+      gap: 12px;
+      color: var(--ink-muted);
     }
 
-    .mock-submit-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      padding: 12px 16px;
-      border-radius: 10px;
-      background: #181715;
-      color: #ffffff;
-      font-size: 13px;
+    .summary-row strong {
+      color: var(--ink-dark);
       font-weight: 500;
-      margin-bottom: 10px;
+      text-align: right;
+    }
+
+    .slot-toolbar {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .slot-toolbar-btn {
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(24, 23, 21, 0.2);
+      background: #ffffff;
+      color: #181715;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .slot-toolbar-btn.danger {
+      color: #b42318;
+      border-color: rgba(180, 35, 24, 0.3);
+    }
+
+    .editable-target {
+      position: relative;
+      cursor: pointer;
+      outline: 1.5px dashed transparent;
+      border-radius: 6px;
+      transition: outline-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .editable-target:hover {
+      outline-color: rgba(214, 158, 72, 0.85);
+      background-color: rgba(214, 158, 72, 0.08);
+    }
+
+    .editable-target.selected-target {
+      outline: 2px solid #e09f3e !important;
+      background-color: rgba(224, 159, 62, 0.14) !important;
     }
 
     .inspector-bar {
       position: fixed;
-      left: 16px;
-      right: 16px;
-      bottom: 16px;
+      left: 0;
+      right: 0;
+      bottom: 0;
       z-index: 70;
-      max-width: 960px;
-      margin: 0 auto;
       background: #181715;
       color: #f9f8f5;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 16px;
-      padding: 18px 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 14px 22px 18px;
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.35);
       display: none;
     }
 
-    .inspector-bar.open { display: block; }
-
-    .inspector-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
+    .inspector-bar.open {
+      display: block;
     }
 
-    .inspector-tag { font-size: 12px; color: #f3d9a8; font-weight: 500; }
+    .inspector-head {
+      max-width: 1180px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .inspector-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: #f2c882;
+    }
 
     .inspector-close {
-      background: rgba(255, 255, 255, 0.12);
+      padding: 5px 12px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
       color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      padding: 5px 10px;
       font-size: 12px;
       cursor: pointer;
     }
 
     .inspector-fields {
+      max-width: 1180px;
+      margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
+      align-items: end;
     }
 
-    .inspector-field label {
+    .insp-field label {
       display: block;
       font-size: 11px;
-      color: rgba(249, 248, 245, 0.72);
+      color: rgba(249, 248, 245, 0.75);
       margin-bottom: 5px;
     }
 
-    .inspector-field input,
-    .inspector-field textarea {
+    .insp-field input,
+    .insp-field textarea {
       width: 100%;
       padding: 9px 11px;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       background: #262421;
       color: #ffffff;
       font-family: inherit;
       font-size: 13px;
     }
 
+    .insp-field textarea {
+      min-height: 62px;
+      resize: vertical;
+    }
+
+    .insp-gallery-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .insp-gallery-btn {
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: none;
+      background: #f2c882;
+      color: #181715;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .insp-note {
+      font-size: 11.5px;
+      color: rgba(249, 248, 245, 0.75);
+    }
+
     @media (max-width: 960px) {
       .editorial-top-row,
-      .editorial-bottom-cols,
+      .config-grid,
       .projects-grid,
-      .order-layout,
-      .config-grid-3 { grid-template-columns: 1fr; }
-      .editorial-bottom-cols .spacer-col { display: none; }
+      .cards-grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .editorial-bottom-cols {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-top: 24px;
+      }
+
+      .editorial-bottom-cols .spacer-col {
+        display: none;
+      }
     }
 
     @media (max-width: 680px) {
-      .nav-links { display: none; }
-      .editorial-container { padding: 64px 20px 155px; }
+      .hero-stage {
+        min-height: 700px;
+        padding: 18px 14px 36px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .form-row-2,
+      .choice-group,
+      .toggle-list {
+        grid-template-columns: 1fr;
+      }
+
+      .editorial-container {
+        padding: 56px 18px 72px;
+      }
     }
   </style>
 </head>
 <body>
 
+  <!-- ================= SIGNED-OUT LOGIN SCREEN ONLY ================= -->
   <section class="login-gate" id="loginGate">
-    <form class="login-card" id="adminLoginForm" action="javascript:void(0)" novalidate>
+    <form class="login-card" id="adminLoginForm">
       <div class="login-eyebrow">Mortx Web Studio • Admin</div>
       <h1>Sign in to edit</h1>
       <p>Enter your Firebase email and password to open the visual editor for all pages of your live website.</p>
@@ -755,14 +981,16 @@
     </form>
   </section>
 
+  <!-- ================= SIGNED-IN MULTI-PAGE VISUAL EDITOR ================= -->
   <div id="editorWorkspace">
+
     <div class="admin-topbar">
       <div class="admin-status">
-        <span class="admin-pill">All Pages Visual Editor</span>
+        <span class="admin-pill">Visual Admin Mirror</span>
         <span>Buttons, order actions &amp; links do not trigger here—tapping any item shows that you can change it.</span>
       </div>
       <div class="admin-actions">
-        <span id="saveFeedback" style="font-size: 12px; color: #e6c896;"></span>
+        <span id="saveFeedback" style="font-size: 12px; color: #f2c882;"></span>
         <button type="button" class="btn-save" id="publishChangesBtn">Publish Changes</button>
         <button type="button" class="btn-logout" id="logoutBtn">Sign Out</button>
       </div>
@@ -771,13 +999,14 @@
     <div class="page-switcher-bar">
       <div class="page-tabs" id="pageTabs">
         <button type="button" class="page-tab active" data-page="home">Home (index.html)</button>
-        <button type="button" class="page-tab" data-page="order">Order (order.html)</button>
-        <button type="button" class="page-tab" data-page="services">Services (description.html)</button>
+        <button type="button" class="page-tab" data-page="order">Order &amp; Calculator (order.html)</button>
+        <button type="button" class="page-tab" data-page="services">How It Works (description.html)</button>
         <button type="button" class="page-tab" data-page="about">About (about.html)</button>
       </div>
       <div class="page-hint" id="activePageHint">Editing: Home Page</div>
     </div>
-        <header class="hero-stage">
+
+    <header class="hero-stage">
       <div class="sunlight-beams"></div>
       <div class="wood-slats"></div>
       <div class="studio-floor"></div>
@@ -795,20 +1024,19 @@
 
         <div class="nav-links">
           <span>Home</span>
+          <span>Order Yours</span>
+          <span>How It Works</span>
           <span>About</span>
-          <span>Projects</span>
-          <span>Services</span>
-          <span>Order</span>
         </div>
 
-        <div class="nav-cta editable-target" id="previewNavCta" data-path="secondaryCtaLabel" data-href-path="secondaryCtaHref" data-label="Top Order Button (You can change this — doesn't navigate or submit)">
+        <div class="nav-cta editable-target" id="previewNavCta" data-path="secondaryCtaLabel" data-href-path="secondaryCtaHref" data-label="Top Button (You can change this — doesn't navigate)">
           Order Yours
         </div>
       </nav>
 
       <div class="hero-copy-wrap" id="heroPageCopy"></div>
 
-      <div class="workstation-stage editable-target" id="previewWorkstation" data-image-field="heroImage" data-label="Hero Computer Workstation Image (You can change this)">
+      <div class="workstation-stage editable-target" id="previewWorkstation" data-image-path="heroImage" data-label="Hero Computer Workstation Image (You can change this)">
         <svg class="workstation-svg" viewBox="0 0 760 430" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Studio computer workstation">
           <defs>
             <linearGradient id="deskTopAdm" x1="0" y1="290" x2="760" y2="335" gradientUnits="userSpaceOnUse">
@@ -858,6 +1086,7 @@
       </div>
       <div class="inspector-fields" id="inspectorFields"></div>
     </aside>
+
   </div>
     <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -869,7 +1098,12 @@
       setPersistence,
       browserLocalPersistence
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBs1y10xce6o7zOwlVGe2GIAQbfhOUpEAI",
@@ -884,27 +1118,24 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
-    const docRef = doc(db, "studio_content", "mortx-webstudio");
+    const DOC_REF = doc(db, "studio_content", "mortx-webstudio");
 
-    const defaultState = {
+    const DEFAULT_STATE = {
       brandName: "Mortx Web Studio",
+      heroImage: "",
       heroTitle: "We are experts\nbuilding websites",
       heroCopy: "Build your website with us and join the live internet—crafted with clean code, visual editing, and zero monthly hosting lock-in.",
       primaryCtaLabel: "Order Yours",
       primaryCtaHref: "order.html",
       secondaryCtaLabel: "Order Yours",
       secondaryCtaHref: "order.html",
-      heroImage: "",
       stat1Value: "25+",
       stat1Label: "Websites Launched",
       stat2Value: "100%",
       stat2Label: "Admin Ownership",
       stat3Value: "$50",
       stat3Label: "Starting Build Price",
-      homeLabels: {
-        sec01Num: "01",
-        sec02Num: "02"
-      },
+      homeLabels: { sec01Num: "01", sec02Num: "02" },
       overviewLabel: "About us",
       overviewTitle: "Build with purpose. Design with heart.",
       overviewSideNote: "Let's create a website that's not just clean—but built for your brand and editable anytime.",
@@ -919,8 +1150,10 @@
         { meta: "Slot 03", title: "Website Slot 03", desc: "Update title, link, or gallery photo from admin.", image: "", url: "" }
       ],
       orderPage: {
-        orderHeroTitle: "Order Yours —\nStart at $50",
-        orderHeroSub: "Pick what you want in your website, the lighting mood, the design style, and any add-ons or deductions. Your full instructions and calculated price range go straight to WhatsApp.",
+        basePrice: 50,
+        whatsapp: "923313544552",
+        orderHeroTitle: "Configure your\ncustom build",
+        orderHeroSub: "Start at a $50 base price, pick your design feel and lighting mood, toggle add-ons or deductions, choose backend scale (+50% or 2x), and send your order straight to WhatsApp.",
         m1Val: "$50",
         m1Lbl: "Base Website",
         m2Val: "+50% / 2x",
@@ -929,108 +1162,97 @@
         m3Lbl: "Default Hosting",
         secNum: "01",
         secTag: "Configurator",
-        orderSectionHeadline: "Configure every detail before sending to WhatsApp.",
-        orderSideNote: "All controls below are displayed in non-triggering admin preview mode—tap any text or option label to edit.",
-        b1Title: "1. What You Want & Look / Lighting",
-        b1Sub: "Set your project name, lighting feel, and layout direction.",
-        lblClient: "Your Name / Brand",
-        valClient: "e.g. Rix Studio",
-        lblLighting: "Lighting Mood",
-        valLighting: "Bright Daylight Timber (Default)",
-        lblDesign: "Way & Design Style",
-        valDesign: "Bright Timber & Protruding Beams",
-        lblWant: "What Do You Want in the Website?",
-        valWant: "Describe pages, sections, text, images, buttons, or anything specific you want built...",
-        b2Title: "2. Backend Option (50% Up or Double)",
-        b2Sub: "Choose whether your website needs a backend—raising the price by 50% or doubling it.",
-        optBe1Title: "No Backend",
-        optBe1Sub: "Front-end / static setup",
-        optBe1Badge: "Base (1x)",
-        optBe2Title: "Backend (+50%)",
-        optBe2Sub: "Standard dynamic features",
-        optBe2Badge: "+50%",
-        optBe3Title: "Full Backend (2x)",
-        optBe3Sub: "Double price for full backend",
-        optBe3Badge: "2x Price",
-        b3Title: "3. Add or Deduct Features",
-        b3Sub: "Toggle add-ons that raise the price or deductions that lower it.",
-        adj1Title: "Extra Showcase / Gallery",
-        adj1Badge: "+$15",
-        adj2Title: "Admin Panel Setup",
-        adj2Badge: "+$20",
-        adj3Title: "Custom Inquiry Flow",
-        adj3Badge: "+$10",
-        adj4Title: "Extra Custom Pages",
-        adj4Badge: "+$25",
-        adj5Title: "Minimal Trim (Deduct)",
-        adj5Badge: "-$10",
-        adj6Title: "Own Copy & Assets (Deduct)",
-        adj6Badge: "-$10",
-        sumHeading: "Estimated Build Price",
-        sumSub: "Starting Base + Adjustments",
-        sumPrice: "$50",
-        sumRange: "Price range: $50 – $65",
-        sumLine1Lbl: "Base Starting Price",
-        sumLine1Val: "$50",
-        sumLine2Lbl: "Add / Deduct Total",
-        sumLine2Val: "+$0",
-        sumLine3Lbl: "Backend Multiplier",
-        sumLine3Val: "1x (No Backend)",
+        orderSectionHeadline: "Tailor every detail before you send.",
+        orderSideNote: "Your live summary calculates the build estimate and prepares a ready-to-send WhatsApp brief to 03313544552.",
         orderCtaLabel: "Order Now on WhatsApp",
-        sumNote: "Sends all your selections and price range directly to WhatsApp (03313544552) — disabled in admin."
+        styles: [
+          { name: "Sunlit Editorial", delta: 0, metaText: "Included ($0)" },
+          { name: "Custom Visual Layout", delta: 10, metaText: "+$10" },
+          { name: "Multi-Page Showcase", delta: 15, metaText: "+$15" },
+          { name: "Clean Minimal Trim", delta: -10, metaText: "-$10" }
+        ],
+        backends: [
+          { name: "No Backend (1x)", mult: 1, metaText: "1x Base Price" },
+          { name: "Backend +50% (1.5x)", mult: 1.5, metaText: "1.5x Price" },
+          { name: "Full Backend 2x (2x)", mult: 2, metaText: "Double Price" }
+        ],
+        addons: [
+          { name: "Admin Self-Editing Panel", delta: 20, deltaText: "+$20" },
+          { name: "Extra Project / Gallery Slots", delta: 15, deltaText: "+$15" },
+          { name: "Custom Domain Setup", delta: 15, deltaText: "+$15" },
+          { name: "Client Supplies All Text & Photos", delta: -10, deltaText: "-$10" }
+        ]
       },
-      description: {
-        descTitle: "How it works.\nWhat you own.",
-        descLead: "A clear breakdown of how your website is built, how you edit your own content in the admin panel, and why there are no monthly hosting or domain charges unless you choose a personal custom domain.",
-        m1Val: "01",
-        m1Lbl: "Your Own Website",
-        m2Val: "02",
-        m2Lbl: "Admin Self-Editing",
-        m3Val: "$0/mo",
-        m3Lbl: "Hosting & Domain",
-        part1Num: "01",
-        part1Tag: "Your Website",
-        part1Title: "You get your own dedicated website.",
-        part1Note: "Responsive across desktop and mobile.",
-        part1BodyA: "When you build with Mortx Web Studio, you get your own dedicated website tailored to your brand, showcase, portfolio, or custom workflow.",
-        part1BodyB: "Every page loads fast and adapts cleanly across phones, tablets, and widescreen displays so visitors can explore effortlessly.",
-        part2Num: "02",
-        part2Tag: "Admin Panel",
-        part2Title: "Log in to edit your content yourself.",
-        part2Note: "Edit content directly without touching raw code.",
-        part2BodyA: "Your site pairs with an admin panel where you sign in with your account credentials to update editable text, slots, and visual settings directly.",
-        part2BodyB: "Changes save directly to Cloud Firestore so your live website reflects updates right away whenever you want to refresh something.",
-        part3Num: "03",
-        part3Tag: "Hosting & Domain",
-        part3Title: "No monthly hosting or domain bills.",
-        part3Note: "Free hosting unless you pick a personal domain.",
-        part3BodyA: "Your website runs on free hosting and database tiers with no recurring monthly hosting or domain fees required to stay live.",
-        part3BodyB: "You only pay for a domain if you specifically choose to buy and connect a personal custom domain name (such as your own .com)."
+      descriptionPage: {
+        descHeroTitle: "How your site\nworks & stays live",
+        descHeroSub: "Every build gives you a dedicated website, self-service content editing through the admin panel, and zero monthly hosting or domain bills unless you pick a personal domain.",
+        m1Val: "100%",
+        m1Lbl: "Dedicated Website",
+        m2Val: "Admin",
+        m2Lbl: "Self-Service Edits",
+        m3Val: "$0",
+        m3Lbl: "Monthly Hosting Fee",
+        secNum: "01",
+        secTag: "How It Works",
+        descHeadline: "Built for you, editable by you, with no recurring lock-in.",
+        descSideNote: "Everything is structured so you can launch cleanly, update content whenever needed, and avoid monthly hosting or domain charges unless you request a personal custom domain.",
+        guide1Step: "01 • Dedicated Build",
+        guide1Title: "You get your own dedicated website",
+        guide1BodyA: "Your project is set up as its own dedicated website tailored to what you want—whether you launch with a static site or add backend capabilities at +50% or 2x.",
+        guide1BodyB: "Layouts stay responsive, fast, and clear across desktop and mobile screens from day one.",
+        guide2Step: "02 • Admin Access",
+        guide2Title: "Log in to the admin panel and edit yourself",
+        guide2BodyA: "You can sign in to the admin panel to update text, headings, stats, project slots, and gallery photos directly—without editing raw HTML or code files every time something changes.",
+        guide2BodyB: "Changes save straight to your live content store so your website reflects updates right away.",
+        guide3Step: "03 • Hosting & Domains",
+        guide3Title: "No monthly hosting or domain charges unless chosen",
+        guide3BodyA: "Your website runs without monthly hosting or domain subscription fees required to stay live—there are no ongoing monthly hosting or domain charges unless you choose to purchase a personal custom domain.",
+        guide3BodyB: "If you ever decide you want your own custom domain name, you only pay for that personal domain choice."
       },
-      about: {
-        aboutHeroTitle: "About Mortx\nWeb Studio.",
-        aboutHeroLead: "We build clean, responsive websites with live content controls so creators, founders, and small brands can launch fast and update their work anytime.",
-        m1Val: "Fast",
-        m1Lbl: "Clean Builds",
-        m2Val: "Live",
-        m2Lbl: "Firestore Sync",
-        m3Val: "Direct",
-        m3Lbl: "WhatsApp Support",
-        sec1Num: "01",
-        sec1Tag: "What We Do",
-        whatWeDoTitle: "Crafted websites with real control.",
-        sec1Note: "Focused on clarity and easy updates.",
-        whatWeDoBody: "Mortx Web Studio designs and builds dedicated websites for projects, portfolios, and growing brands—paired with an admin panel so you can update content yourself.",
-        howWeBuildBody: "We keep front-end code lightweight and structured, connect editable slots and pages to Cloud Firestore, and test layouts across mobile and desktop screens before handoff.",
-        sec2Num: "02",
-        sec2Tag: "Contact",
-        contactTitle: "Start a conversation directly.",
-        sec2Note: "WhatsApp line: +92 331 3544552 (link disabled in editor)."
+      aboutPage: {
+        aboutHeroTitle: "About Mortx\nWeb Studio",
+        aboutHeroLead: "We craft clean, functional websites and live digital showcases with clear pricing, easy content editing, and direct studio support.",
+        m1Val: "$50+",
+        m1Lbl: "Transparent Start",
+        m2Val: "Direct",
+        m2Lbl: "WhatsApp Support",
+        m3Val: "Live",
+        m3Lbl: "Admin Content Sync",
+        secNum: "01",
+        secTag: "Studio Story",
+        aboutHeadline: "What we do, how we build, and how to reach us.",
+        aboutSideNote: "Built around clarity, speed, and practical ownership so your website works for you every day.",
+        whatWeDoTitle: "What We Do",
+        whatWeDoBody: "Mortx Web Studio designs and builds modern websites, portfolio showcases, and custom web experiences tailored to what you want online—starting from a $50 base build with optional backend scale (+50% or 2x).",
+        howWeBuildTitle: "How We Build",
+        howWeBuildBody: "We keep structure clean, responsive, and easy to update—connecting your site to an admin editor and live data store so you can manage text, slots, and visuals without getting stuck behind complicated tools.",
+        contactTitle: "Contact Us",
+        contactBody: "Have a question, custom idea, or website order? Reach Mortx Web Studio directly on WhatsApp at 03313544552.",
+        contactBtnLabel: "Chat on WhatsApp (03313544552)"
       }
     };
 
-    let state = structuredClone(defaultState);
-    let currentPage = "home";
+    let state = structuredClone(DEFAULT_STATE);
+    let activePage = "home";
+    let selectedSpec = null;
+
+    const getByPath = (obj, path) => {
+      if (!path) return undefined;
+      return path.split(".").reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : undefined), obj);
+    };
+
+    const setByPath = (obj, path, val) => {
+      if (!path) return;
+      const parts = path.split(".");
+      let curr = obj;
+      for (let i = 0; i < parts.length - 1; i++) {
+        if (typeof curr[parts[i]] !== "object" || curr[parts[i]] === null) {
+          curr[parts[i]] = {};
+        }
+        curr = curr[parts[i]];
+      }
+      curr[parts[parts.length - 1]] = val;
+    };
 
     const escapeHtml = (str) =>
       String(str ?? "")
@@ -1041,575 +1263,722 @@
 
     const nl2br = (str) => escapeHtml(str).replace(/\n/g, "<br />");
 
-    async function compressImageFile(file, maxBytes = 250000) {
-      const dataUrl = await new Promise((resolve, reject) => {
+    function compressGalleryImage(file, maxDim = 900, quality = 0.72) {
+      return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
+        reader.onerror = () => reject(new Error("Could not read gallery photo."));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Invalid image file."));
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = reader.result;
+        };
         reader.readAsDataURL(file);
       });
-      const img = await new Promise((resolve, reject) => {
-        const i = new Image();
-        i.onload = () => resolve(i);
-        i.onerror = reject;
-        i.src = dataUrl;
-      });
-      let width = img.width;
-      let height = img.height;
-      const maxDim = 1100;
-      if (width > maxDim || height > maxDim) {
-        const scale = Math.min(maxDim / width, maxDim / height);
-        width = Math.round(width * scale);
-        height = Math.round(height * scale);
-      }
-      const canvas = document.createElement("canvas");
-      canvas.width = width;
-      canvas.height = height;
-      canvas.getContext("2d").drawImage(img, 0, 0, width, height);
-      for (let q = 0.82; q >= 0.35; q -= 0.1) {
-        const out = canvas.toDataURL("image/jpeg", q);
-        if (out.length <= maxBytes) return out;
-      }
-      return canvas.toDataURL("image/jpeg", 0.35);
     }
+          function renderSharedHero() {
+      document.getElementById("previewBrandName").textContent = state.brandName || "Mortx Web Studio";
+      document.getElementById("previewNavCta").textContent = state.secondaryCtaLabel || "Order Yours";
 
-    function getFieldValue(path) {
-      return path.split(".").reduce((acc, k) => (acc ? acc[k] : ""), state);
-    }
+      const heroImg = document.getElementById("heroCustomImg");
+      const heroOverlay = document.getElementById("heroCustomOverlay");
+      const defaultWs = document.getElementById("defaultWorkstation");
 
-    function setFieldValue(path, val) {
-      const keys = path.split(".");
-      let obj = state;
-      for (let i = 0; i < keys.length - 1; i++) {
-        if (!obj[keys[i]] || typeof obj[keys[i]] !== "object") obj[keys[i]] = {};
-        obj = obj[keys[i]];
-      }
-      obj[keys[keys.length - 1]] = val;
-    }
-          function renderActivePage() {
-      document.getElementById("previewBrandName").textContent = state.brandName;
-      document.getElementById("previewNavCta").textContent = state.secondaryCtaLabel;
-
-      const heroImgEl = document.getElementById("heroCustomImg");
-      const heroOverlayEl = document.getElementById("heroCustomOverlay");
-      const defaultWsEl = document.getElementById("previewWorkstation");
       if (state.heroImage && /^(https?:\/\/|data:image\/)/i.test(state.heroImage.trim())) {
-        heroImgEl.src = state.heroImage.trim();
-        heroImgEl.style.display = "block";
-        heroOverlayEl.style.display = "block";
-        defaultWsEl.style.opacity = "0.18";
+        heroImg.src = state.heroImage.trim();
+        heroImg.style.display = "block";
+        heroOverlay.style.display = "block";
+        defaultWs.style.visibility = "hidden";
       } else {
-        heroImgEl.style.display = "none";
-        heroOverlayEl.style.display = "none";
-        defaultWsEl.style.opacity = "1";
+        heroImg.removeAttribute("src");
+        heroImg.style.display = "none";
+        heroOverlay.style.display = "none";
+        defaultWs.style.visibility = "visible";
       }
 
-      const heroCopy = document.getElementById("heroPageCopy");
-      const heroMetrics = document.getElementById("heroPageMetrics");
-      const bodyContainer = document.getElementById("pageBodyContainer");
+      const copyWrap = document.getElementById("heroPageCopy");
+      const metricsWrap = document.getElementById("heroPageMetrics");
 
-      if (currentPage === "home") {
-        document.getElementById("activePageHint").textContent = "Editing: Home Page (index.html) — Every text, stat & slot is editable";
-        heroCopy.innerHTML = `
-          <h1 class="hero-title editable-target" data-path="heroTitle" data-multiline="true" data-label="Home Hero Headline (You can change this)">${nl2br(state.heroTitle)}</h1>
-          <p class="hero-subtitle editable-target" data-path="heroCopy" data-multiline="true" data-label="Home Hero Subtitle (You can change this)">${escapeHtml(state.heroCopy)}</p>
-          <div class="hero-primary-btn editable-target" data-path="primaryCtaLabel" data-href-path="primaryCtaHref" data-label="Primary CTA Button (You can change this — doesn't navigate)">${escapeHtml(state.primaryCtaLabel)}</div>
+      if (activePage === "home") {
+        copyWrap.innerHTML = `
+          <h1 class="hero-title editable-target" data-path="heroTitle" data-multiline="1" data-label="Hero Title (You can change this)">${nl2br(state.heroTitle)}</h1>
+          <p class="hero-subtitle editable-target" data-path="heroCopy" data-multiline="1" data-label="Hero Subtitle (You can change this)">${escapeHtml(state.heroCopy)}</p>
+          <div class="hero-primary-btn editable-target" data-path="primaryCtaLabel" data-href-path="primaryCtaHref" data-label="Hero Button (You can change this — doesn't navigate)">${escapeHtml(state.primaryCtaLabel)}</div>
         `;
-        heroMetrics.innerHTML = `
-          <div class="metric-item editable-target" data-val-path="stat1Value" data-lbl-path="stat1Label" data-label="Metric 01 (You can change this)">
-            <span class="metric-value">${escapeHtml(state.stat1Value)}</span>
-            <span class="metric-label">${escapeHtml(state.stat1Label)}</span>
+        metricsWrap.innerHTML = `
+          <div class="metric-item">
+            <span class="metric-value editable-target" data-path="stat1Value" data-label="Metric 1 Value (You can change this)">${escapeHtml(state.stat1Value)}</span>
+            <span class="metric-label editable-target" data-path="stat1Label" data-label="Metric 1 Label (You can change this)">${escapeHtml(state.stat1Label)}</span>
           </div>
-          <div class="metric-item editable-target" data-val-path="stat2Value" data-lbl-path="stat2Label" data-label="Metric 02 (You can change this)">
-            <span class="metric-value">${escapeHtml(state.stat2Value)}</span>
-            <span class="metric-label">${escapeHtml(state.stat2Label)}</span>
+          <div class="metric-item">
+            <span class="metric-value editable-target" data-path="stat2Value" data-label="Metric 2 Value (You can change this)">${escapeHtml(state.stat2Value)}</span>
+            <span class="metric-label editable-target" data-path="stat2Label" data-label="Metric 2 Label (You can change this)">${escapeHtml(state.stat2Label)}</span>
           </div>
-          <div class="metric-item editable-target" data-val-path="stat3Value" data-lbl-path="stat3Label" data-label="Metric 03 (You can change this)">
-            <span class="metric-value">${escapeHtml(state.stat3Value)}</span>
-            <span class="metric-label">${escapeHtml(state.stat3Label)}</span>
+          <div class="metric-item">
+            <span class="metric-value editable-target" data-path="stat3Value" data-label="Metric 3 Value (You can change this)">${escapeHtml(state.stat3Value)}</span>
+            <span class="metric-label editable-target" data-path="stat3Label" data-label="Metric 3 Label (You can change this)">${escapeHtml(state.stat3Label)}</span>
           </div>
         `;
-        const cardsHtml = state.slots.map((slot, idx) => {
-          const safeImg = slot.image && /^(https?:\/\/|data:image\/)/i.test(slot.image.trim()) ? escapeHtml(slot.image.trim()) : "";
+      } else if (activePage === "order") {
+        const o = state.orderPage;
+        copyWrap.innerHTML = `
+          <h1 class="hero-title editable-target" data-path="orderPage.orderHeroTitle" data-multiline="1" data-label="Order Hero Title (You can change this)">${nl2br(o.orderHeroTitle)}</h1>
+          <p class="hero-subtitle editable-target" data-path="orderPage.orderHeroSub" data-multiline="1" data-label="Order Hero Subtitle (You can change this)">${escapeHtml(o.orderHeroSub)}</p>
+        `;
+        metricsWrap.innerHTML = `
+          <div class="metric-item">
+            <span class="metric-value editable-target" data-path="orderPage.m1Val" data-label="Order Metric 1 Value (You can change this)">${escapeHtml(o.m1Val)}</span>
+            <span class="metric-label editable-target" data-path="orderPage.m1Lbl" data-label="Order Metric 1 Label (You can change this)">${escapeHtml(o.m1Lbl)}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value editable-target" data-path="orderPage.m2Val" data-label="Order Metric 2 Value (You can change this)">${escapeHtml(o.m2Val)}</span>
+            <span class="metric-label editable-target" data-path="orderPage.m2Lbl" data-label="Order Metric 2 Label (You can change this)">${escapeHtml(o.m2Lbl)}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value editable-target" data-path="orderPage.m3Val" data-label="Order Metric 3 Value (You can change this)">${escapeHtml(o.m3Val)}</span>
+            <span class="metric-label editable-target" data-path="orderPage.m3Lbl" data-label="Order Metric 3 Label (You can change this)">${escapeHtml(o.m3Lbl)}</span>
+          </div>
+        `;
+      } else if (activePage === "services") {
+        const s = state.descriptionPage;
+        copyWrap.innerHTML = `
+          <h1 class="hero-title editable-target" data-path="descriptionPage.descHeroTitle" data-multiline="1" data-label="How It Works Title (You can change this)">${nl2br(s.descHeroTitle)}</h1>
+          <p class="hero-subtitle editable-target" data-path="descriptionPage.descHeroSub" data-multiline="1" data-label="How It Works Subtitle (You can change this)">${escapeHtml(s.descHeroSub)}</p>
+        `;
+        metricsWrap.innerHTML = `
+          <div class="metric-item">
+            <span class="metric-value editable-target" data-path="descriptionPage.m1Val" data-label="Services Metric 1 Value (You can change this)">${escapeHtml(s.m1Val)}</span>
+            <span class="metric-label editable-target" data-path="descriptionPage.m1Lbl" data-label="Services Metric 1 Label (You can change this)">${escapeHtml(s.m1Lbl)}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value editable-target" data-path="descriptionPage.m2Val" data-label="Services Metric 2 Value (You can change this)">${escapeHtml(s.m2Val)}</span>
+            <span class="metric-label editable-target" data-path="descriptionPage.m2Lbl" data-label="Services Metric 2 Label (You can change this)">${escapeHtml(s.m2Lbl)}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value editable-target" data-path="descriptionPage.m3Val" data-label="Services Metric 3 Value (You can change this)">${escapeHtml(s.m3Val)}</span>
+            <span class="metric-label editable-target" data-path="descriptionPage.m3Lbl" data-label="Services Metric 3 Label (You can change this)">${escapeHtml(s.m3Lbl)}</span>
+          </div>
+        `;
+      } else {
+        const a = state.aboutPage;
+        copyWrap.innerHTML = `
+          <h1 class="hero-title editable-target" data-path="aboutPage.aboutHeroTitle" data-multiline="1" data-label="About Hero Title (You can change this)">${nl2br(a.aboutHeroTitle)}</h1>
+          <p class="hero-subtitle editable-target" data-path="aboutPage.aboutHeroLead" data-multiline="1" data-label="About Hero Lead (You can change this)">${escapeHtml(a.aboutHeroLead)}</p>
+        `;
+        metricsWrap.innerHTML = `
+          <div class="metric-item">
+            <span class="metric-value editable-target" data-path="aboutPage.m1Val" data-label="About Metric 1 Value (You can change this)">${escapeHtml(a.m1Val)}</span>
+            <span class="metric-label editable-target" data-path="aboutPage.m1Lbl" data-label="About Metric 1 Label (You can change this)">${escapeHtml(a.m1Lbl)}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value editable-target" data-path="aboutPage.m2Val" data-label="About Metric 2 Value (You can change this)">${escapeHtml(a.m2Val)}</span>
+            <span class="metric-label editable-target" data-path="aboutPage.m2Lbl" data-label="About Metric 2 Label (You can change this)">${escapeHtml(a.m2Lbl)}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value editable-target" data-path="aboutPage.m3Val" data-label="About Metric 3 Value (You can change this)">${escapeHtml(a.m3Val)}</span>
+            <span class="metric-label editable-target" data-path="aboutPage.m3Lbl" data-label="About Metric 3 Label (You can change this)">${escapeHtml(a.m3Lbl)}</span>
+          </div>
+        `;
+      }
+    }
+
+    function renderPageBody() {
+      const bodyEl = document.getElementById("pageBodyContainer");
+
+      if (activePage === "home") {
+        const slotsHtml = (state.slots || []).map((slot, idx) => {
+          const safeImg = slot?.image && /^(https?:\/\/|data:image\/)/i.test(slot.image.trim())
+            ? escapeHtml(slot.image.trim())
+            : "";
           const thumbHtml = safeImg
-            ? `<img src="${safeImg}" alt="${escapeHtml(slot.title)}" />`
-            : `<div class="project-thumb-placeholder">Slot ${String(idx + 1).padStart(2, "0")} • Tap to change</div>`;
+            ? `<img src="${safeImg}" alt="${escapeHtml(slot.title || `Slot ${idx + 1}`)}" />`
+            : `<div class="project-thumb-placeholder">Slot ${String(idx + 1).padStart(2, "0")} • Tap to edit or pick from gallery</div>`;
+
           return `
-            <article class="project-card editable-target" data-slot-index="${idx}" data-label="Project Slot ${idx + 1} (You can change this — link disabled)">
-              <div class="project-thumb">${thumbHtml}</div>
+            <article class="project-card">
+              <div class="project-thumb editable-target" data-path="slots.${idx}.image" data-image-path="slots.${idx}.image" data-label="Slot ${idx + 1} Image (You can change this)">${thumbHtml}</div>
               <div class="project-body">
-                <div class="project-meta">${escapeHtml(slot.meta || `Slot ${idx + 1}`)}</div>
-                <h3 class="project-title">${escapeHtml(slot.title || `Website Slot ${idx + 1}`)}</h3>
-                <p class="project-desc">${escapeHtml(slot.desc || "")}</p>
-                <span class="project-badge">${slot.url ? escapeHtml(slot.url) : "No live link set yet (editable)"}</span>
+                <div class="project-meta editable-target" data-path="slots.${idx}.meta" data-label="Slot ${idx + 1} Tag (You can change this)">${escapeHtml(slot.meta || `Slot ${idx + 1}`)}</div>
+                <h3 class="project-title editable-target" data-path="slots.${idx}.title" data-label="Slot ${idx + 1} Title (You can change this)">${escapeHtml(slot.title || `Website Slot ${idx + 1}`)}</h3>
+                <p class="project-desc editable-target" data-path="slots.${idx}.desc" data-multiline="1" data-label="Slot ${idx + 1} Description (You can change this)">${escapeHtml(slot.desc || "")}</p>
+                <div class="project-link editable-target" data-path="slots.${idx}.url" data-label="Slot ${idx + 1} Website URL (You can change this — doesn't open)">${escapeHtml(slot.url ? "Open Website (Link set)" : "Coming Soon (Tap to set URL)")}</div>
               </div>
             </article>
           `;
         }).join("");
 
-        bodyContainer.innerHTML = `
+        bodyEl.innerHTML = `
           <section class="editorial-section">
             <div class="editorial-top-row">
               <div class="section-index-wrap">
                 <span class="section-num editable-target" data-path="homeLabels.sec01Num" data-label="Section 01 Number (You can change this)">${escapeHtml(state.homeLabels.sec01Num)}</span>
                 <span class="section-tag editable-target" data-path="overviewLabel" data-label="Section 01 Tag (You can change this)">${escapeHtml(state.overviewLabel)}</span>
               </div>
-              <h2 class="editorial-headline editable-target" data-path="overviewTitle" data-multiline="true" data-label="Section 01 Headline (You can change this)">${escapeHtml(state.overviewTitle)}</h2>
-              <p class="editorial-side-note editable-target" data-path="overviewSideNote" data-multiline="true" data-label="Section 01 Side Note (You can change this)">${escapeHtml(state.overviewSideNote)}</p>
+              <h2 class="editorial-headline editable-target" data-path="overviewTitle" data-multiline="1" data-label="Section 01 Headline (You can change this)">${escapeHtml(state.overviewTitle)}</h2>
+              <p class="editorial-side-note editable-target" data-path="overviewSideNote" data-multiline="1" data-label="Section 01 Side Note (You can change this)">${escapeHtml(state.overviewSideNote)}</p>
             </div>
             <div class="editorial-bottom-cols">
               <div class="spacer-col"></div>
-              <div class="editorial-body-col"><p class="editable-target" data-path="overviewCopy" data-multiline="true" data-label="Section 01 Left Paragraph (You can change this)">${escapeHtml(state.overviewCopy)}</p></div>
-              <div class="editorial-body-col"><p class="editable-target" data-path="overviewCopySecondary" data-multiline="true" data-label="Section 01 Right Paragraph (You can change this)">${escapeHtml(state.overviewCopySecondary)}</p></div>
+              <div class="editorial-body-col">
+                <p class="editable-target" data-path="overviewCopy" data-multiline="1" data-label="Section 01 Left Paragraph (You can change this)">${escapeHtml(state.overviewCopy)}</p>
+              </div>
+              <div class="editorial-body-col">
+                <p class="editable-target" data-path="overviewCopySecondary" data-multiline="1" data-label="Section 01 Right Paragraph (You can change this)">${escapeHtml(state.overviewCopySecondary)}</p>
+              </div>
             </div>
           </section>
+
           <section class="editorial-section">
             <div class="editorial-top-row">
               <div class="section-index-wrap">
                 <span class="section-num editable-target" data-path="homeLabels.sec02Num" data-label="Section 02 Number (You can change this)">${escapeHtml(state.homeLabels.sec02Num)}</span>
-                <span class="section-tag editable-target" data-path="sectionLabel" data-label="Section 02 Tag (You can change this)">${escapeHtml(state.sectionLabel)}</span>
+                <span class="section-tag editable-target" data-path="sectionLabel" data-label="Projects Tag (You can change this)">${escapeHtml(state.sectionLabel)}</span>
               </div>
-              <h2 class="editorial-headline editable-target" data-path="sectionTitle" data-label="Section 02 Headline (You can change this)">${escapeHtml(state.sectionTitle)}</h2>
-              <p class="editorial-side-note editable-target" data-path="sectionSub" data-multiline="true" data-label="Section 02 Subtitle (You can change this)">${escapeHtml(state.sectionSub)}</p>
+              <h2 class="editorial-headline editable-target" data-path="sectionTitle" data-label="Projects Headline (You can change this)">${escapeHtml(state.sectionTitle)}</h2>
+              <p class="editorial-side-note editable-target" data-path="sectionSub" data-multiline="1" data-label="Projects Subtext (You can change this)">${escapeHtml(state.sectionSub)}</p>
             </div>
-            <div class="projects-grid">${cardsHtml}</div>
+
+            <div class="projects-grid">${slotsHtml}</div>
+
+            <div class="slot-toolbar">
+              <button type="button" class="slot-toolbar-btn" id="addSlotBtn">+ Add Project Slot</button>
+              <button type="button" class="slot-toolbar-btn danger" id="removeLastSlotBtn">- Remove Last Slot</button>
+            </div>
           </section>
         `;
-      } else if (currentPage === "order") {
+      }
+            else if (activePage === "order") {
         const o = state.orderPage;
-        document.getElementById("activePageHint").textContent = "Editing: Order Page (order.html) — Full configurator preview & all labels editable";
-        heroCopy.innerHTML = `
-          <h1 class="hero-title editable-target" data-path="orderPage.orderHeroTitle" data-multiline="true" data-label="Order Hero Headline (You can change this)">${nl2br(o.orderHeroTitle)}</h1>
-          <p class="hero-subtitle editable-target" data-path="orderPage.orderHeroSub" data-multiline="true" data-label="Order Hero Subtitle (You can change this)">${escapeHtml(o.orderHeroSub)}</p>
-        `;
-        heroMetrics.innerHTML = `
-          <div class="metric-item editable-target" data-val-path="orderPage.m1Val" data-lbl-path="orderPage.m1Lbl" data-label="Order Stat 01 (You can change this)">
-            <span class="metric-value">${escapeHtml(o.m1Val)}</span>
-            <span class="metric-label">${escapeHtml(o.m1Lbl)}</span>
+        const stylesHtml = (o.styles || []).map((st, idx) => `
+          <div class="choice-tile ${idx === 0 ? "active" : ""}">
+            <span class="choice-title editable-target" data-path="orderPage.styles.${idx}.name" data-label="Style ${idx + 1} Name (You can change this)">${escapeHtml(st.name)}</span>
+            <span class="choice-meta editable-target" data-path="orderPage.styles.${idx}.delta" data-num="1" data-label="Style ${idx + 1} Price Delta $ (You can change this)">${escapeHtml(st.metaText || `${Number(st.delta) >= 0 ? `+$${st.delta}` : `-$${Math.abs(Number(st.delta))}`}`)}</span>
           </div>
-          <div class="metric-item editable-target" data-val-path="orderPage.m2Val" data-lbl-path="orderPage.m2Lbl" data-label="Order Stat 02 (You can change this)">
-            <span class="metric-value">${escapeHtml(o.m2Val)}</span>
-            <span class="metric-label">${escapeHtml(o.m2Lbl)}</span>
+        `).join("");
+
+        const backendsHtml = (o.backends || []).map((bk, idx) => `
+          <div class="choice-tile ${idx === 0 ? "active" : ""}">
+            <span class="choice-title editable-target" data-path="orderPage.backends.${idx}.name" data-label="Backend ${idx + 1} Name (You can change this)">${escapeHtml(bk.name)}</span>
+            <span class="choice-meta editable-target" data-path="orderPage.backends.${idx}.mult" data-num="1" data-label="Backend ${idx + 1} Multiplier (1, 1.5, or 2 — You can change this)">${escapeHtml(bk.metaText || `${bk.mult}x`)}</span>
           </div>
-          <div class="metric-item editable-target" data-val-path="orderPage.m3Val" data-lbl-path="orderPage.m3Lbl" data-label="Order Stat 03 (You can change this)">
-            <span class="metric-value">${escapeHtml(o.m3Val)}</span>
-            <span class="metric-label">${escapeHtml(o.m3Lbl)}</span>
+        `).join("");
+
+        const addonsHtml = (o.addons || []).map((ad, idx) => `
+          <div class="toggle-tile">
+            <span class="editable-target" data-path="orderPage.addons.${idx}.name" data-label="Option ${idx + 1} Name (You can change this)">${escapeHtml(ad.name)}</span>
+            <span class="editable-target" data-path="orderPage.addons.${idx}.delta" data-num="1" data-label="Option ${idx + 1} Price Delta $ (You can change this)">${escapeHtml(ad.deltaText || `${Number(ad.delta) >= 0 ? `+$${ad.delta}` : `-$${Math.abs(Number(ad.delta))}`}`)}</span>
           </div>
-        `;
-        bodyContainer.innerHTML = `
+        `).join("");
+
+        const sampleBase = Number(o.basePrice) || 50;
+        const sampleFirstStyle = Number(o.styles?.[0]?.delta) || 0;
+        const sampleFirstMult = Number(o.backends?.[0]?.mult) || 1;
+        const previewEst = Math.max(25, Math.round((sampleBase + sampleFirstStyle) * sampleFirstMult));
+
+        bodyEl.innerHTML = `
           <section class="editorial-section">
             <div class="editorial-top-row">
               <div class="section-index-wrap">
                 <span class="section-num editable-target" data-path="orderPage.secNum" data-label="Order Section Number (You can change this)">${escapeHtml(o.secNum)}</span>
                 <span class="section-tag editable-target" data-path="orderPage.secTag" data-label="Order Section Tag (You can change this)">${escapeHtml(o.secTag)}</span>
               </div>
-              <h2 class="editorial-headline editable-target" data-path="orderPage.orderSectionHeadline" data-label="Order Headline (You can change this)">${escapeHtml(o.orderSectionHeadline)}</h2>
-              <p class="editorial-side-note editable-target" data-path="orderPage.orderSideNote" data-multiline="true" data-label="Order Side Note (You can change this)">${escapeHtml(o.orderSideNote)}</p>
+              <h2 class="editorial-headline editable-target" data-path="orderPage.orderSectionHeadline" data-multiline="1" data-label="Order Headline (You can change this)">${escapeHtml(o.orderSectionHeadline)}</h2>
+              <p class="editorial-side-note editable-target" data-path="orderPage.orderSideNote" data-multiline="1" data-label="Order Side Note (You can change this)">${escapeHtml(o.orderSideNote)}</p>
             </div>
 
-            <div class="order-layout">
+            <div class="config-grid">
               <div class="config-stack">
-                <div class="config-block">
-                  <h3 class="project-title editable-target" data-path="orderPage.b1Title" data-label="Block 1 Heading (You can change this)">${escapeHtml(o.b1Title)}</h3>
-                  <p class="project-desc editable-target" data-path="orderPage.b1Sub" data-label="Block 1 Subheading (You can change this)">${escapeHtml(o.b1Sub)}</p>
-                  <div class="config-grid-3">
-                    <div class="mock-field">
-                      <span class="mock-field-lbl editable-target" data-path="orderPage.lblClient" data-label="Client Field Label (You can change this)">${escapeHtml(o.lblClient)}</span>
-                      <span class="mock-field-val editable-target" data-path="orderPage.valClient" data-label="Client Placeholder (You can change this)">${escapeHtml(o.valClient)}</span>
+                <div class="config-card">
+                  <h3>1. Project Details &amp; Lighting Mood</h3>
+                  <p class="config-sub">Client inputs stay non-submitting in preview; tap WhatsApp number in summary to edit target.</p>
+                  <div class="form-row-2">
+                    <div>
+                      <span class="mock-label">Your Name</span>
+                      <div class="mock-box">Client name input (Preview)</div>
                     </div>
-                    <div class="mock-field">
-                      <span class="mock-field-lbl editable-target" data-path="orderPage.lblLighting" data-label="Lighting Field Label (You can change this)">${escapeHtml(o.lblLighting)}</span>
-                      <span class="mock-field-val editable-target" data-path="orderPage.valLighting" data-label="Lighting Option (You can change this)">${escapeHtml(o.valLighting)}</span>
-                    </div>
-                    <div class="mock-field">
-                      <span class="mock-field-lbl editable-target" data-path="orderPage.lblDesign" data-label="Design Field Label (You can change this)">${escapeHtml(o.lblDesign)}</span>
-                      <span class="mock-field-val editable-target" data-path="orderPage.valDesign" data-label="Design Option (You can change this)">${escapeHtml(o.valDesign)}</span>
+                    <div>
+                      <span class="mock-label">Brand / Website Name</span>
+                      <div class="mock-box">Brand name input (Preview)</div>
                     </div>
                   </div>
-                  <div class="mock-field" style="margin-top: 12px;">
-                    <span class="mock-field-lbl editable-target" data-path="orderPage.lblWant" data-label="Project Brief Label (You can change this)">${escapeHtml(o.lblWant)}</span>
-                    <span class="mock-field-val editable-target" data-path="orderPage.valWant" data-multiline="true" data-label="Project Brief Sample Text (You can change this)">${escapeHtml(o.valWant)}</span>
+                  <div>
+                    <span class="mock-label">Lighting Mood</span>
+                    <div class="mock-box">Warm Sunlit Studio / Bright Daylight / Golden Glow / Soft Amber</div>
                   </div>
-                </div>
-
-                <div class="config-block">
-                  <h3 class="project-title editable-target" data-path="orderPage.b2Title" data-label="Block 2 Heading (You can change this)">${escapeHtml(o.b2Title)}</h3>
-                  <p class="project-desc editable-target" data-path="orderPage.b2Sub" data-label="Block 2 Subheading (You can change this)">${escapeHtml(o.b2Sub)}</p>
-                  <div class="choice-rows">
-                    <div class="choice-row">
-                      <div>
-                        <strong class="editable-target" data-path="orderPage.optBe1Title" data-label="Backend Tier 1 Title (You can change this)">${escapeHtml(o.optBe1Title)}</strong>
-                        <small class="editable-target" data-path="orderPage.optBe1Sub" data-label="Backend Tier 1 Subtext (You can change this)">${escapeHtml(o.optBe1Sub)}</small>
-                      </div>
-                      <span class="delta-pill editable-target" data-path="orderPage.optBe1Badge" data-label="Backend Tier 1 Badge (You can change this)">${escapeHtml(o.optBe1Badge)}</span>
-                    </div>
-                    <div class="choice-row">
-                      <div>
-                        <strong class="editable-target" data-path="orderPage.optBe2Title" data-label="Backend Tier 2 Title (You can change this)">${escapeHtml(o.optBe2Title)}</strong>
-                        <small class="editable-target" data-path="orderPage.optBe2Sub" data-label="Backend Tier 2 Subtext (You can change this)">${escapeHtml(o.optBe2Sub)}</small>
-                      </div>
-                      <span class="delta-pill editable-target" data-path="orderPage.optBe2Badge" data-label="Backend Tier 2 Badge (You can change this)">${escapeHtml(o.optBe2Badge)}</span>
-                    </div>
-                    <div class="choice-row">
-                      <div>
-                        <strong class="editable-target" data-path="orderPage.optBe3Title" data-label="Backend Tier 3 Title (You can change this)">${escapeHtml(o.optBe3Title)}</strong>
-                        <small class="editable-target" data-path="orderPage.optBe3Sub" data-label="Backend Tier 3 Subtext (You can change this)">${escapeHtml(o.optBe3Sub)}</small>
-                      </div>
-                      <span class="delta-pill editable-target" data-path="orderPage.optBe3Badge" data-label="Backend Tier 3 Badge (You can change this)">${escapeHtml(o.optBe3Badge)}</span>
-                    </div>
+                  <div style="margin-top: 12px;">
+                    <span class="mock-label">What Do You Want Built?</span>
+                    <div class="mock-box">Project requirements box (Preview)</div>
                   </div>
                 </div>
 
-                <div class="config-block">
-                  <h3 class="project-title editable-target" data-path="orderPage.b3Title" data-label="Block 3 Heading (You can change this)">${escapeHtml(o.b3Title)}</h3>
-                  <p class="project-desc editable-target" data-path="orderPage.b3Sub" data-label="Block 3 Subheading (You can change this)">${escapeHtml(o.b3Sub)}</p>
-                  <div class="choice-rows">
-                    <div class="choice-row">
-                      <span class="editable-target" data-path="orderPage.adj1Title" data-label="Adjustment 1 Name (You can change this)">${escapeHtml(o.adj1Title)}</span>
-                      <span class="delta-pill editable-target" data-path="orderPage.adj1Badge" data-label="Adjustment 1 Price (You can change this)">${escapeHtml(o.adj1Badge)}</span>
-                    </div>
-                    <div class="choice-row">
-                      <span class="editable-target" data-path="orderPage.adj2Title" data-label="Adjustment 2 Name (You can change this)">${escapeHtml(o.adj2Title)}</span>
-                      <span class="delta-pill editable-target" data-path="orderPage.adj2Badge" data-label="Adjustment 2 Price (You can change this)">${escapeHtml(o.adj2Badge)}</span>
-                    </div>
-                    <div class="choice-row">
-                      <span class="editable-target" data-path="orderPage.adj3Title" data-label="Adjustment 3 Name (You can change this)">${escapeHtml(o.adj3Title)}</span>
-                      <span class="delta-pill editable-target" data-path="orderPage.adj3Badge" data-label="Adjustment 3 Price (You can change this)">${escapeHtml(o.adj3Badge)}</span>
-                    </div>
-                    <div class="choice-row">
-                      <span class="editable-target" data-path="orderPage.adj4Title" data-label="Adjustment 4 Name (You can change this)">${escapeHtml(o.adj4Title)}</span>
-                      <span class="delta-pill editable-target" data-path="orderPage.adj4Badge" data-label="Adjustment 4 Price (You can change this)">${escapeHtml(o.adj4Badge)}</span>
-                    </div>
-                    <div class="choice-row">
-                      <span class="editable-target" data-path="orderPage.adj5Title" data-label="Deduction 1 Name (You can change this)">${escapeHtml(o.adj5Title)}</span>
-                      <span class="delta-pill minus editable-target" data-path="orderPage.adj5Badge" data-label="Deduction 1 Price (You can change this)">${escapeHtml(o.adj5Badge)}</span>
-                    </div>
-                    <div class="choice-row">
-                      <span class="editable-target" data-path="orderPage.adj6Title" data-label="Deduction 2 Name (You can change this)">${escapeHtml(o.adj6Title)}</span>
-                      <span class="delta-pill minus editable-target" data-path="orderPage.adj6Badge" data-label="Deduction 2 Price (You can change this)">${escapeHtml(o.adj6Badge)}</span>
-                    </div>
+                <div class="config-card">
+                  <h3>2. Design Style &amp; Backend Tier</h3>
+                  <p class="config-sub">Tap any style or backend name or price/multiplier badge to edit it.</p>
+                  <div style="margin-bottom: 16px;">
+                    <span class="mock-label">Design Style</span>
+                    <div class="choice-group">${stylesHtml}</div>
                   </div>
+                  <div>
+                    <span class="mock-label">Backend Option</span>
+                    <div class="choice-group">${backendsHtml}</div>
+                  </div>
+                </div>
+
+                <div class="config-card">
+                  <h3>3. Add or Deduct Options</h3>
+                  <p class="config-sub">Tap any add-on/deduction item or price delta to edit it.</p>
+                  <div class="toggle-list">${addonsHtml}</div>
                 </div>
               </div>
 
-              <aside class="summary-box">
-                <div class="project-meta editable-target" data-path="orderPage.sumHeading" data-label="Summary Heading (You can change this)">${escapeHtml(o.sumHeading)}</div>
-                <div class="project-desc editable-target" data-path="orderPage.sumSub" data-label="Summary Subheading (You can change this)">${escapeHtml(o.sumSub)}</div>
-                <div class="summary-big editable-target" data-path="orderPage.sumPrice" data-label="Summary Total Readout (You can change this)">${escapeHtml(o.sumPrice)}</div>
-                <div class="project-desc editable-target" data-path="orderPage.sumRange" data-label="Summary Price Range (You can change this)">${escapeHtml(o.sumRange)}</div>
-                <ul class="summary-lines">
-                  <li>
-                    <span class="editable-target" data-path="orderPage.sumLine1Lbl" data-label="Line 1 Label (You can change this)">${escapeHtml(o.sumLine1Lbl)}</span>
-                    <strong class="editable-target" data-path="orderPage.sumLine1Val" data-label="Line 1 Value (You can change this)">${escapeHtml(o.sumLine1Val)}</strong>
-                  </li>
-                  <li>
-                    <span class="editable-target" data-path="orderPage.sumLine2Lbl" data-label="Line 2 Label (You can change this)">${escapeHtml(o.sumLine2Lbl)}</span>
-                    <strong class="editable-target" data-path="orderPage.sumLine2Val" data-label="Line 2 Value (You can change this)">${escapeHtml(o.sumLine2Val)}</strong>
-                  </li>
-                  <li>
-                    <span class="editable-target" data-path="orderPage.sumLine3Lbl" data-label="Line 3 Label (You can change this)">${escapeHtml(o.sumLine3Lbl)}</span>
-                    <strong class="editable-target" data-path="orderPage.sumLine3Val" data-label="Line 3 Value (You can change this)">${escapeHtml(o.sumLine3Val)}</strong>
-                  </li>
-                </ul>
-                <div class="mock-submit-btn editable-target" data-path="orderPage.orderCtaLabel" data-label="Order Button Label (You can change this — doesn't open WhatsApp)">${escapeHtml(o.orderCtaLabel)}</div>
-                <p class="project-desc editable-target" data-path="orderPage.sumNote" data-multiline="true" data-label="Summary Footer Note (You can change this)">${escapeHtml(o.sumNote)}</p>
+              <aside class="summary-card">
+                <div class="mock-label">Estimated Total</div>
+                <div class="summary-total">$${sampleBase} → $${previewEst}</div>
+                <div class="config-sub">Tap Base Price or WhatsApp number below to edit calculator settings.</div>
+
+                <div class="summary-rows">
+                  <div class="summary-row">
+                    <span>Base Price ($)</span>
+                    <strong class="editable-target" data-path="orderPage.basePrice" data-num="1" data-label="Base Starting Price $ (You can change this)">$${escapeHtml(sampleBase)}</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span>WhatsApp Target</span>
+                    <strong class="editable-target" data-path="orderPage.whatsapp" data-label="WhatsApp Number (You can change this)">${escapeHtml(o.whatsapp)}</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span>Backend Scale</span>
+                    <strong>${escapeHtml(o.backends?.[0]?.name || "No Backend (1x)")}</strong>
+                  </div>
+                </div>
+
+                <div class="preview-btn editable-target" style="width: 100%; padding: 13px;" data-path="orderPage.orderCtaLabel" data-label="WhatsApp Button Text (You can change this — doesn't open WhatsApp)">${escapeHtml(o.orderCtaLabel)}</div>
               </aside>
             </div>
           </section>
         `;
-            } else if (currentPage === "services") {
-        document.getElementById("activePageHint").textContent = "Editing: Services / How It Works (description.html) — Every text & stat is editable";
-        heroCopy.innerHTML = `
-          <h1 class="hero-title editable-target" data-path="description.descTitle" data-multiline="true" data-label="Services Hero Headline (You can change this)">${nl2br(state.description.descTitle)}</h1>
-          <p class="hero-subtitle editable-target" data-path="description.descLead" data-multiline="true" data-label="Services Hero Lead (You can change this)">${escapeHtml(state.description.descLead)}</p>
-        `;
-        heroMetrics.innerHTML = `
-          <div class="metric-item editable-target" data-val-path="description.m1Val" data-lbl-path="description.m1Lbl" data-label="Services Stat 01 (You can change this)">
-            <span class="metric-value">${escapeHtml(state.description.m1Val)}</span>
-            <span class="metric-label">${escapeHtml(state.description.m1Lbl)}</span>
-          </div>
-          <div class="metric-item editable-target" data-val-path="description.m2Val" data-lbl-path="description.m2Lbl" data-label="Services Stat 02 (You can change this)">
-            <span class="metric-value">${escapeHtml(state.description.m2Val)}</span>
-            <span class="metric-label">${escapeHtml(state.description.m2Lbl)}</span>
-          </div>
-          <div class="metric-item editable-target" data-val-path="description.m3Val" data-lbl-path="description.m3Lbl" data-label="Services Stat 03 (You can change this)">
-            <span class="metric-value">${escapeHtml(state.description.m3Val)}</span>
-            <span class="metric-label">${escapeHtml(state.description.m3Lbl)}</span>
-          </div>
-        `;
-        bodyContainer.innerHTML = `
+      } else if (activePage === "services") {
+        const s = state.descriptionPage;
+        bodyEl.innerHTML = `
           <section class="editorial-section">
             <div class="editorial-top-row">
               <div class="section-index-wrap">
-                <span class="section-num editable-target" data-path="description.part1Num" data-label="Part 01 Number (You can change this)">${escapeHtml(state.description.part1Num)}</span>
-                <span class="section-tag editable-target" data-path="description.part1Tag" data-label="Part 01 Tag (You can change this)">${escapeHtml(state.description.part1Tag)}</span>
+                <span class="section-num editable-target" data-path="descriptionPage.secNum" data-label="Services Section Number (You can change this)">${escapeHtml(s.secNum)}</span>
+                <span class="section-tag editable-target" data-path="descriptionPage.secTag" data-label="Services Section Tag (You can change this)">${escapeHtml(s.secTag)}</span>
               </div>
-              <h2 class="editorial-headline editable-target" data-path="description.part1Title" data-label="Part 01 Headline (You can change this)">${escapeHtml(state.description.part1Title)}</h2>
-              <p class="editorial-side-note editable-target" data-path="description.part1Note" data-multiline="true" data-label="Part 01 Side Note (You can change this)">${escapeHtml(state.description.part1Note)}</p>
+              <h2 class="editorial-headline editable-target" data-path="descriptionPage.descHeadline" data-multiline="1" data-label="Services Headline (You can change this)">${escapeHtml(s.descHeadline)}</h2>
+              <p class="editorial-side-note editable-target" data-path="descriptionPage.descSideNote" data-multiline="1" data-label="Services Side Note (You can change this)">${escapeHtml(s.descSideNote)}</p>
             </div>
-            <div class="editorial-bottom-cols">
-              <div class="spacer-col"></div>
-              <div class="editorial-body-col"><p class="editable-target" data-path="description.part1BodyA" data-multiline="true" data-label="Part 01 Left Text (You can change this)">${escapeHtml(state.description.part1BodyA)}</p></div>
-              <div class="editorial-body-col"><p class="editable-target" data-path="description.part1BodyB" data-multiline="true" data-label="Part 01 Right Text (You can change this)">${escapeHtml(state.description.part1BodyB)}</p></div>
-            </div>
-          </section>
-          <section class="editorial-section">
-            <div class="editorial-top-row">
-              <div class="section-index-wrap">
-                <span class="section-num editable-target" data-path="description.part2Num" data-label="Part 02 Number (You can change this)">${escapeHtml(state.description.part2Num)}</span>
-                <span class="section-tag editable-target" data-path="description.part2Tag" data-label="Part 02 Tag (You can change this)">${escapeHtml(state.description.part2Tag)}</span>
-              </div>
-              <h2 class="editorial-headline editable-target" data-path="description.part2Title" data-label="Part 02 Headline (You can change this)">${escapeHtml(state.description.part2Title)}</h2>
-              <p class="editorial-side-note editable-target" data-path="description.part2Note" data-multiline="true" data-label="Part 02 Side Note (You can change this)">${escapeHtml(state.description.part2Note)}</p>
-            </div>
-            <div class="editorial-bottom-cols">
-              <div class="spacer-col"></div>
-              <div class="editorial-body-col"><p class="editable-target" data-path="description.part2BodyA" data-multiline="true" data-label="Part 02 Left Text (You can change this)">${escapeHtml(state.description.part2BodyA)}</p></div>
-              <div class="editorial-body-col"><p class="editable-target" data-path="description.part2BodyB" data-multiline="true" data-label="Part 02 Right Text (You can change this)">${escapeHtml(state.description.part2BodyB)}</p></div>
-            </div>
-          </section>
-          <section class="editorial-section">
-            <div class="editorial-top-row">
-              <div class="section-index-wrap">
-                <span class="section-num editable-target" data-path="description.part3Num" data-label="Part 03 Number (You can change this)">${escapeHtml(state.description.part3Num)}</span>
-                <span class="section-tag editable-target" data-path="description.part3Tag" data-label="Part 03 Tag (You can change this)">${escapeHtml(state.description.part3Tag)}</span>
-              </div>
-              <h2 class="editorial-headline editable-target" data-path="description.part3Title" data-label="Part 03 Headline (You can change this)">${escapeHtml(state.description.part3Title)}</h2>
-              <p class="editorial-side-note editable-target" data-path="description.part3Note" data-multiline="true" data-label="Part 03 Side Note (You can change this)">${escapeHtml(state.description.part3Note)}</p>
-            </div>
-            <div class="editorial-bottom-cols">
-              <div class="spacer-col"></div>
-              <div class="editorial-body-col"><p class="editable-target" data-path="description.part3BodyA" data-multiline="true" data-label="Part 03 Left Text (You can change this)">${escapeHtml(state.description.part3BodyA)}</p></div>
-              <div class="editorial-body-col"><p class="editable-target" data-path="description.part3BodyB" data-multiline="true" data-label="Part 03 Right Text (You can change this)">${escapeHtml(state.description.part3BodyB)}</p></div>
+
+            <div class="cards-grid-3">
+              <article class="info-card">
+                <div>
+                  <div class="project-meta editable-target" data-path="descriptionPage.guide1Step" data-label="Card 1 Step (You can change this)">${escapeHtml(s.guide1Step)}</div>
+                  <h3 class="project-title editable-target" data-path="descriptionPage.guide1Title" data-label="Card 1 Title (You can change this)">${escapeHtml(s.guide1Title)}</h3>
+                  <p class="project-desc editable-target" data-path="descriptionPage.guide1BodyA" data-multiline="1" data-label="Card 1 Paragraph 1 (You can change this)">${escapeHtml(s.guide1BodyA)}</p>
+                  <p class="project-desc editable-target" data-path="descriptionPage.guide1BodyB" data-multiline="1" data-label="Card 1 Paragraph 2 (You can change this)">${escapeHtml(s.guide1BodyB)}</p>
+                </div>
+              </article>
+
+              <article class="info-card">
+                <div>
+                  <div class="project-meta editable-target" data-path="descriptionPage.guide2Step" data-label="Card 2 Step (You can change this)">${escapeHtml(s.guide2Step)}</div>
+                  <h3 class="project-title editable-target" data-path="descriptionPage.guide2Title" data-label="Card 2 Title (You can change this)">${escapeHtml(s.guide2Title)}</h3>
+                  <p class="project-desc editable-target" data-path="descriptionPage.guide2BodyA" data-multiline="1" data-label="Card 2 Paragraph 1 (You can change this)">${escapeHtml(s.guide2BodyA)}</p>
+                  <p class="project-desc editable-target" data-path="descriptionPage.guide2BodyB" data-multiline="1" data-label="Card 2 Paragraph 2 (You can change this)">${escapeHtml(s.guide2BodyB)}</p>
+                </div>
+              </article>
+
+              <article class="info-card">
+                <div>
+                  <div class="project-meta editable-target" data-path="descriptionPage.guide3Step" data-label="Card 3 Step (You can change this)">${escapeHtml(s.guide3Step)}</div>
+                  <h3 class="project-title editable-target" data-path="descriptionPage.guide3Title" data-label="Card 3 Title (You can change this)">${escapeHtml(s.guide3Title)}</h3>
+                  <p class="project-desc editable-target" data-path="descriptionPage.guide3BodyA" data-multiline="1" data-label="Card 3 Paragraph 1 (You can change this)">${escapeHtml(s.guide3BodyA)}</p>
+                  <p class="project-desc editable-target" data-path="descriptionPage.guide3BodyB" data-multiline="1" data-label="Card 3 Paragraph 2 (You can change this)">${escapeHtml(s.guide3BodyB)}</p>
+                </div>
+              </article>
             </div>
           </section>
         `;
-      } else if (currentPage === "about") {
-        document.getElementById("activePageHint").textContent = "Editing: About Page (about.html) — Every text & stat is editable";
-        heroCopy.innerHTML = `
-          <h1 class="hero-title editable-target" data-path="about.aboutHeroTitle" data-multiline="true" data-label="About Hero Headline (You can change this)">${nl2br(state.about.aboutHeroTitle)}</h1>
-          <p class="hero-subtitle editable-target" data-path="about.aboutHeroLead" data-multiline="true" data-label="About Hero Lead (You can change this)">${escapeHtml(state.about.aboutHeroLead)}</p>
-        `;
-        heroMetrics.innerHTML = `
-          <div class="metric-item editable-target" data-val-path="about.m1Val" data-lbl-path="about.m1Lbl" data-label="About Stat 01 (You can change this)">
-            <span class="metric-value">${escapeHtml(state.about.m1Val)}</span>
-            <span class="metric-label">${escapeHtml(state.about.m1Lbl)}</span>
-          </div>
-          <div class="metric-item editable-target" data-val-path="about.m2Val" data-lbl-path="about.m2Lbl" data-label="About Stat 02 (You can change this)">
-            <span class="metric-value">${escapeHtml(state.about.m2Val)}</span>
-            <span class="metric-label">${escapeHtml(state.about.m2Lbl)}</span>
-          </div>
-          <div class="metric-item editable-target" data-val-path="about.m3Val" data-lbl-path="about.m3Lbl" data-label="About Stat 03 (You can change this)">
-            <span class="metric-value">${escapeHtml(state.about.m3Val)}</span>
-            <span class="metric-label">${escapeHtml(state.about.m3Lbl)}</span>
-          </div>
-        `;
-        bodyContainer.innerHTML = `
+      } else {
+        const a = state.aboutPage;
+        bodyEl.innerHTML = `
           <section class="editorial-section">
             <div class="editorial-top-row">
               <div class="section-index-wrap">
-                <span class="section-num editable-target" data-path="about.sec1Num" data-label="About Section 01 Number (You can change this)">${escapeHtml(state.about.sec1Num)}</span>
-                <span class="section-tag editable-target" data-path="about.sec1Tag" data-label="About Section 01 Tag (You can change this)">${escapeHtml(state.about.sec1Tag)}</span>
+                <span class="section-num editable-target" data-path="aboutPage.secNum" data-label="About Section Number (You can change this)">${escapeHtml(a.secNum)}</span>
+                <span class="section-tag editable-target" data-path="aboutPage.secTag" data-label="About Section Tag (You can change this)">${escapeHtml(a.secTag)}</span>
               </div>
-              <h2 class="editorial-headline editable-target" data-path="about.whatWeDoTitle" data-label="What We Do Headline (You can change this)">${escapeHtml(state.about.whatWeDoTitle)}</h2>
-              <p class="editorial-side-note editable-target" data-path="about.sec1Note" data-multiline="true" data-label="About Section 01 Note (You can change this)">${escapeHtml(state.about.sec1Note)}</p>
+              <h2 class="editorial-headline editable-target" data-path="aboutPage.aboutHeadline" data-multiline="1" data-label="About Headline (You can change this)">${escapeHtml(a.aboutHeadline)}</h2>
+              <p class="editorial-side-note editable-target" data-path="aboutPage.aboutSideNote" data-multiline="1" data-label="About Side Note (You can change this)">${escapeHtml(a.aboutSideNote)}</p>
             </div>
-            <div class="editorial-bottom-cols">
-              <div class="spacer-col"></div>
-              <div class="editorial-body-col"><p class="editable-target" data-path="about.whatWeDoBody" data-multiline="true" data-label="What We Do Text (You can change this)">${escapeHtml(state.about.whatWeDoBody)}</p></div>
-              <div class="editorial-body-col"><p class="editable-target" data-path="about.howWeBuildBody" data-multiline="true" data-label="How We Build Text (You can change this)">${escapeHtml(state.about.howWeBuildBody)}</p></div>
-            </div>
-          </section>
-          <section class="editorial-section">
-            <div class="editorial-top-row">
-              <div class="section-index-wrap">
-                <span class="section-num editable-target" data-path="about.sec2Num" data-label="About Section 02 Number (You can change this)">${escapeHtml(state.about.sec2Num)}</span>
-                <span class="section-tag editable-target" data-path="about.sec2Tag" data-label="About Section 02 Tag (You can change this)">${escapeHtml(state.about.sec2Tag)}</span>
-              </div>
-              <h2 class="editorial-headline editable-target" data-path="about.contactTitle" data-label="Contact Headline (You can change this)">${escapeHtml(state.about.contactTitle)}</h2>
-              <p class="editorial-side-note editable-target" data-path="about.sec2Note" data-multiline="true" data-label="Contact Note (You can change this)">${escapeHtml(state.about.sec2Note)}</p>
+
+            <div class="cards-grid-3">
+              <article class="info-card">
+                <div>
+                  <h3 class="project-title editable-target" data-path="aboutPage.whatWeDoTitle" data-label="What We Do Title (You can change this)">${escapeHtml(a.whatWeDoTitle)}</h3>
+                  <p class="project-desc editable-target" data-path="aboutPage.whatWeDoBody" data-multiline="1" data-label="What We Do Copy (You can change this)">${escapeHtml(a.whatWeDoBody)}</p>
+                </div>
+              </article>
+
+              <article class="info-card">
+                <div>
+                  <h3 class="project-title editable-target" data-path="aboutPage.howWeBuildTitle" data-label="How We Build Title (You can change this)">${escapeHtml(a.howWeBuildTitle)}</h3>
+                  <p class="project-desc editable-target" data-path="aboutPage.howWeBuildBody" data-multiline="1" data-label="How We Build Copy (You can change this)">${escapeHtml(a.howWeBuildBody)}</p>
+                </div>
+              </article>
+
+              <article class="info-card">
+                <div>
+                  <h3 class="project-title editable-target" data-path="aboutPage.contactTitle" data-label="Contact Title (You can change this)">${escapeHtml(a.contactTitle)}</h3>
+                  <p class="project-desc editable-target" data-path="aboutPage.contactBody" data-multiline="1" data-label="Contact Copy (You can change this)">${escapeHtml(a.contactBody)}</p>
+                </div>
+                <div class="preview-btn editable-target" data-path="aboutPage.contactBtnLabel" data-label="Contact Button Text (You can change this — doesn't open WhatsApp)">${escapeHtml(a.contactBtnLabel)}</div>
+              </article>
             </div>
           </section>
         `;
       }
 
-      bindEditableClicks();
-          }
+      bindSlotButtons();
+      bindEditableTargets();
+    }
           function openInspectorFor(el) {
-      document.querySelectorAll(".editable-target.is-selected").forEach((n) => n.classList.remove("is-selected"));
-      el.classList.add("is-selected");
+      document.querySelectorAll(".selected-target").forEach((n) => n.classList.remove("selected-target"));
+      el.classList.add("selected-target");
+
+      const path = el.dataset.path || "";
+      const imagePath = el.dataset.imagePath || "";
+      const hrefPath = el.dataset.hrefPath || "";
+      const multiline = el.dataset.multiline === "1";
+      const isNum = el.dataset.num === "1";
+      const label = el.dataset.label || "You can change this";
+
+      selectedSpec = { path, imagePath, hrefPath, multiline, isNum };
 
       const bar = document.getElementById("inspectorBar");
       const titleEl = document.getElementById("inspectorTitle");
       const fieldsEl = document.getElementById("inspectorFields");
 
-      titleEl.textContent = `You can change this — ${el.dataset.label || "Element"}`;
+      titleEl.textContent = label;
       fieldsEl.innerHTML = "";
 
-      if (el.dataset.slotIndex !== undefined) {
-        const idx = Number(el.dataset.slotIndex);
-        const slot = state.slots[idx];
-        fieldsEl.innerHTML = `
-          <div class="inspector-field"><label>Label / Meta</label><input type="text" id="slotMetaInp" value="${escapeHtml(slot.meta || "")}" /></div>
-          <div class="inspector-field"><label>Site Title</label><input type="text" id="slotTitleInp" value="${escapeHtml(slot.title || "")}" /></div>
-          <div class="inspector-field"><label>Description</label><input type="text" id="slotDescInp" value="${escapeHtml(slot.desc || "")}" /></div>
-          <div class="inspector-field"><label>Live URL (https://...)</label><input type="text" id="slotUrlInp" value="${escapeHtml(slot.url || "")}" /></div>
-          <div class="inspector-field"><label>Upload Photo (Auto-compressed)</label><input type="file" id="slotFileInp" accept="image/*" /></div>
-        `;
-        document.getElementById("slotMetaInp").addEventListener("input", (e) => { state.slots[idx].meta = e.target.value; renderActivePage(); });
-        document.getElementById("slotTitleInp").addEventListener("input", (e) => { state.slots[idx].title = e.target.value; renderActivePage(); });
-        document.getElementById("slotDescInp").addEventListener("input", (e) => { state.slots[idx].desc = e.target.value; renderActivePage(); });
-        document.getElementById("slotUrlInp").addEventListener("input", (e) => { state.slots[idx].url = e.target.value; renderActivePage(); });
-        document.getElementById("slotFileInp").addEventListener("change", async (e) => {
-          const f = e.target.files?.[0];
-          if (!f) return;
-          state.slots[idx].image = await compressImageFile(f, 250000);
-          renderActivePage();
-        });
-      } else if (el.dataset.valPath && el.dataset.lblPath) {
-        fieldsEl.innerHTML = `
-          <div class="inspector-field"><label>Metric Value</label><input type="text" id="metricValInp" value="${escapeHtml(getFieldValue(el.dataset.valPath) || "")}" /></div>
-          <div class="inspector-field"><label>Metric Label</label><input type="text" id="metricLblInp" value="${escapeHtml(getFieldValue(el.dataset.lblPath) || "")}" /></div>
-        `;
-        document.getElementById("metricValInp").addEventListener("input", (e) => { setFieldValue(el.dataset.valPath, e.target.value); renderActivePage(); });
-        document.getElementById("metricLblInp").addEventListener("input", (e) => { setFieldValue(el.dataset.lblPath, e.target.value); renderActivePage(); });
-      } else if (el.dataset.imageField) {
-        const key = el.dataset.imageField;
-        fieldsEl.innerHTML = `
-          <div class="inspector-field"><label>Image URL or Data URI</label><input type="text" id="imgUrlInp" value="${escapeHtml(state[key] || "")}" placeholder="Leave blank for default computer workstation" /></div>
-          <div class="inspector-field"><label>Upload Custom Computer Photo</label><input type="file" id="imgFileInp" accept="image/*" /></div>
-        `;
-        document.getElementById("imgUrlInp").addEventListener("input", (e) => { state[key] = e.target.value; renderActivePage(); });
-        document.getElementById("imgFileInp").addEventListener("change", async (e) => {
-          const f = e.target.files?.[0];
-          if (!f) return;
-          state[key] = await compressImageFile(f, 450000);
-          renderActivePage();
-        });
-      } else if (el.dataset.path) {
-        const p = el.dataset.path;
-        const isMulti = el.dataset.multiline === "true";
-        fieldsEl.innerHTML = `
-          <div class="inspector-field">
-            <label>Change Text</label>
-            ${isMulti
-              ? `<textarea id="txtEditInp" rows="3">${escapeHtml(getFieldValue(p) || "")}</textarea>`
-              : `<input type="text" id="txtEditInp" value="${escapeHtml(getFieldValue(p) || "")}" />`}
-          </div>
-          ${el.dataset.hrefPath ? `
-            <div class="inspector-field">
-              <label>Button Destination (Disabled in Admin)</label>
-              <input type="text" id="hrefEditInp" value="${escapeHtml(getFieldValue(el.dataset.hrefPath) || "")}" />
-            </div>
-          ` : ""}
-        `;
-        document.getElementById("txtEditInp").addEventListener("input", (e) => { setFieldValue(p, e.target.value); renderActivePage(); });
-        if (el.dataset.hrefPath) {
-          document.getElementById("hrefEditInp").addEventListener("input", (e) => { setFieldValue(el.dataset.hrefPath, e.target.value); });
+      if (path) {
+        const currentVal = getByPath(state, path) ?? "";
+        const wrap = document.createElement("div");
+        wrap.className = "insp-field";
+        wrap.innerHTML = `<label>Edit Value (${escapeHtml(path)})</label>`;
+
+        const inputEl = multiline ? document.createElement("textarea") : document.createElement("input");
+        if (!multiline) {
+          inputEl.type = isNum ? "number" : "text";
+          if (isNum) inputEl.step = "any";
         }
+        inputEl.value = currentVal;
+
+        inputEl.addEventListener("input", () => {
+          const nextVal = isNum ? Number(inputEl.value) : inputEl.value;
+          setByPath(state, path, nextVal);
+
+          if (path.endsWith(".delta")) {
+            const parentPath = path.replace(/\.delta$/, "");
+            const parentObj = getByPath(state, parentPath);
+            if (parentObj && typeof parentObj === "object") {
+              const num = Number(inputEl.value) || 0;
+              parentObj.deltaText = num >= 0 ? `+$${num}` : `-$${Math.abs(num)}`;
+            }
+          } else if (path.endsWith(".mult")) {
+            const parentPath = path.replace(/\.mult$/, "");
+            const parentObj = getByPath(state, parentPath);
+            if (parentObj && typeof parentObj === "object") {
+              const num = Number(inputEl.value) || 1;
+              parentObj.metaText = `${num}x`;
+            }
+          }
+
+          renderSharedHero();
+          renderPageBody();
+          const reEl = document.querySelector(`[data-path="${CSS.escape(path)}"]`);
+          if (reEl) reEl.classList.add("selected-target");
+        });
+
+        wrap.appendChild(inputEl);
+        fieldsEl.appendChild(wrap);
+      }
+
+      if (hrefPath) {
+        const hrefVal = getByPath(state, hrefPath) ?? "";
+        const hrefWrap = document.createElement("div");
+        hrefWrap.className = "insp-field";
+        hrefWrap.innerHTML = `<label>Button Link URL (${escapeHtml(hrefPath)})</label>`;
+        const hrefInput = document.createElement("input");
+        hrefInput.type = "text";
+        hrefInput.value = hrefVal;
+        hrefInput.addEventListener("input", () => {
+          setByPath(state, hrefPath, hrefInput.value);
+        });
+        hrefWrap.appendChild(hrefInput);
+        fieldsEl.appendChild(hrefWrap);
+      }
+
+      if (imagePath) {
+        const imgVal = getByPath(state, imagePath) ?? "";
+        const imgWrap = document.createElement("div");
+        imgWrap.className = "insp-field";
+        imgWrap.innerHTML = `<label>Image URL or Gallery Upload (${escapeHtml(imagePath)})</label>`;
+
+        const urlInput = document.createElement("input");
+        urlInput.type = "text";
+        urlInput.placeholder = "Paste image URL or pick from gallery";
+        urlInput.value = imgVal;
+
+        const galleryRow = document.createElement("div");
+        galleryRow.className = "insp-gallery-row";
+        galleryRow.style.marginTop = "8px";
+
+        const galleryBtn = document.createElement("button");
+        galleryBtn.type = "button";
+        galleryBtn.className = "insp-gallery-btn";
+        galleryBtn.textContent = "Pick from Gallery";
+
+        const fileInput = document.createElement("input");
+        fileInput.type = "file";
+        fileInput.accept = "image/*";
+        fileInput.style.display = "none";
+
+        const noteSpan = document.createElement("span");
+        noteSpan.className = "insp-note";
+        noteSpan.textContent = "Auto-compressed for Firestore";
+
+        urlInput.addEventListener("input", () => {
+          setByPath(state, imagePath, urlInput.value.trim());
+          renderSharedHero();
+          renderPageBody();
+        });
+
+        galleryBtn.addEventListener("click", () => fileInput.click());
+
+        fileInput.addEventListener("change", async () => {
+          const file = fileInput.files && fileInput.files[0];
+          fileInput.value = "";
+          if (!file) return;
+          if (!file.type.startsWith("image/")) {
+            noteSpan.textContent = "Choose an image file.";
+            return;
+          }
+          noteSpan.textContent = "Compressing...";
+          try {
+            const compressed = await compressGalleryImage(file);
+            setByPath(state, imagePath, compressed);
+            urlInput.value = compressed;
+            renderSharedHero();
+            renderPageBody();
+            const kb = Math.round((compressed.length * 3) / 4 / 1024);
+            noteSpan.textContent = `Ready (~${kb} KB). Tap Publish Changes.`;
+          } catch (err) {
+            noteSpan.textContent = err.message || "Image failed.";
+          }
+        });
+
+        imgWrap.appendChild(urlInput);
+        imgWrap.appendChild(galleryRow);
+        galleryRow.appendChild(galleryBtn);
+        galleryRow.appendChild(fileInput);
+        galleryRow.appendChild(noteSpan);
+        fieldsEl.appendChild(imgWrap);
       }
 
       bar.classList.add("open");
     }
 
-    function bindEditableClicks() {
+    function bindEditableTargets() {
       document.querySelectorAll(".editable-target").forEach((el) => {
-        el.onclick = (evt) => {
-          evt.preventDefault();
-          evt.stopPropagation();
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
           openInspectorFor(el);
-        };
+        });
       });
     }
+
+    function bindSlotButtons() {
+      const addBtn = document.getElementById("addSlotBtn");
+      const remBtn = document.getElementById("removeLastSlotBtn");
+
+      if (addBtn) {
+        addBtn.addEventListener("click", () => {
+          const nextNum = state.slots.length + 1;
+          state.slots.push({
+            meta: `Slot ${String(nextNum).padStart(2, "0")}`,
+            title: `Website Slot ${String(nextNum).padStart(2, "0")}`,
+            desc: "New project slot ready to customize.",
+            image: "",
+            url: ""
+          });
+          renderPageBody();
+        });
+      }
+
+      if (remBtn) {
+        remBtn.addEventListener("click", () => {
+          if (state.slots.length > 1) {
+            state.slots.pop();
+            renderPageBody();
+          }
+        });
+      }
+    }
+
+    document.getElementById("closeInspectorBtn").addEventListener("click", () => {
+      document.getElementById("inspectorBar").classList.remove("open");
+      document.querySelectorAll(".selected-target").forEach((n) => n.classList.remove("selected-target"));
+      selectedSpec = null;
+    });
 
     document.querySelectorAll("#pageTabs .page-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
         document.querySelectorAll("#pageTabs .page-tab").forEach((t) => t.classList.remove("active"));
         tab.classList.add("active");
-        currentPage = tab.dataset.page;
-        document.getElementById("inspectorBar").classList.remove("open");
-        renderActivePage();
+        activePage = tab.dataset.page || "home";
+        const labels = {
+          home: "Editing: Home Page (index.html)",
+          order: "Editing: Order & Calculator (order.html)",
+          services: "Editing: How It Works (description.html)",
+          about: "Editing: About Page (about.html)"
+        };
+        document.getElementById("activePageHint").textContent = labels[activePage] || "Editing";
+        renderSharedHero();
+        renderPageBody();
       });
     });
+          function mergeDocData(raw) {
+      const d = raw || {};
+      return {
+        ...structuredClone(DEFAULT_STATE),
+        ...d,
+        homeLabels: { ...DEFAULT_STATE.homeLabels, ...(d.homeLabels || {}) },
+        slots: Array.isArray(d.slots) && d.slots.length ? structuredClone(d.slots) : structuredClone(DEFAULT_STATE.slots),
+        orderPage: {
+          ...DEFAULT_STATE.orderPage,
+          ...(d.orderPage || d.order || {}),
+          styles: Array.isArray(d.orderPage?.styles) && d.orderPage.styles.length
+            ? structuredClone(d.orderPage.styles)
+            : structuredClone(DEFAULT_STATE.orderPage.styles),
+          backends: Array.isArray(d.orderPage?.backends) && d.orderPage.backends.length
+            ? structuredClone(d.orderPage.backends)
+            : structuredClone(DEFAULT_STATE.orderPage.backends),
+          addons: Array.isArray(d.orderPage?.addons) && d.orderPage.addons.length
+            ? structuredClone(d.orderPage.addons)
+            : structuredClone(DEFAULT_STATE.orderPage.addons)
+        },
+        descriptionPage: { ...DEFAULT_STATE.descriptionPage, ...(d.descriptionPage || d.description || {}) },
+        aboutPage: { ...DEFAULT_STATE.aboutPage, ...(d.aboutPage || d.about || {}) }
+      };
+    }
 
-    document.getElementById("closeInspectorBtn").addEventListener("click", () => {
-      document.getElementById("inspectorBar").classList.remove("open");
-      document.querySelectorAll(".editable-target.is-selected").forEach((n) => n.classList.remove("is-selected"));
-    });
+    async function loadStudioState() {
+      const feedback = document.getElementById("saveFeedback");
+      feedback.textContent = "Loading live content...";
+      try {
+        const snap = await getDoc(DOC_REF);
+        state = snap.exists() ? mergeDocData(snap.data()) : structuredClone(DEFAULT_STATE);
+        feedback.textContent = snap.exists() ? "Synced with Cloud Firestore" : "Ready with defaults";
+      } catch (err) {
+        state = structuredClone(DEFAULT_STATE);
+        feedback.textContent = "Load note: " + err.message;
+      }
+      renderSharedHero();
+      renderPageBody();
+    }
 
-    const loginForm = document.getElementById("adminLoginForm");
-    const loginBtn = document.getElementById("loginBtn");
-    const errEl = document.getElementById("loginError");
+    document.getElementById("publishChangesBtn").addEventListener("click", async () => {
+      const feedback = document.getElementById("saveFeedback");
+      const btn = document.getElementById("publishChangesBtn");
+      const payload = {
+        ...state,
+        order: state.orderPage,
+        description: state.descriptionPage,
+        about: state.aboutPage,
+        updatedAt: new Date().toISOString()
+      };
 
-    loginForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      errEl.textContent = "";
-
-      const email = document.getElementById("loginEmail").value.trim();
-      const password = document.getElementById("loginPassword").value;
-      if (!email || !password) {
-        errEl.textContent = "Please enter both email and password.";
+      const approxBytes = new TextEncoder().encode(JSON.stringify(payload)).length;
+      if (approxBytes > 950000) {
+        feedback.textContent = `Size (${Math.round(approxBytes / 1024)} KB) exceeds 950 KB limit. Pick a smaller image.`;
         return;
       }
 
+      btn.disabled = true;
+      btn.textContent = "Publishing...";
+      feedback.textContent = "Saving to Firestore...";
+
+      try {
+        await setDoc(DOC_REF, payload, { merge: true });
+        feedback.textContent = `Published! (${Math.round(approxBytes / 1024)} KB)`;
+      } catch (err) {
+        feedback.textContent = "Publish error: " + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Publish Changes";
+      }
+    });
+
+    const loginForm = document.getElementById("adminLoginForm");
+    const loginError = document.getElementById("loginError");
+    const loginBtn = document.getElementById("loginBtn");
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginError.textContent = "";
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+
       loginBtn.disabled = true;
-      loginBtn.textContent = "Signing in...";
+      loginBtn.textContent = "Signing In...";
+
       try {
         await setPersistence(auth, browserLocalPersistence);
         await signInWithEmailAndPassword(auth, email, password);
       } catch (err) {
-        errEl.textContent = err?.message || "Sign-in failed.";
+        loginError.textContent = err.message || "Authentication failed.";
+      } finally {
         loginBtn.disabled = false;
         loginBtn.textContent = "Sign In";
       }
     });
 
-    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
-
-    document.getElementById("publishChangesBtn").addEventListener("click", async () => {
-      const fb = document.getElementById("saveFeedback");
-      fb.textContent = "Publishing...";
-      try {
-        await setDoc(docRef, state, { merge: true });
-        fb.textContent = "All pages published!";
-        setTimeout(() => { fb.textContent = ""; }, 2500);
-      } catch (err) {
-        fb.textContent = "Save error: " + err.message;
-      }
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await signOut(auth);
     });
 
     onAuthStateChanged(auth, async (user) => {
       const gate = document.getElementById("loginGate");
       const workspace = document.getElementById("editorWorkspace");
-      if (!user) {
-        loginBtn.disabled = false;
-        loginBtn.textContent = "Sign In";
-        gate.style.display = "flex";
+      if (user) {
+        gate.style.display = "none";
+        workspace.style.display = "block";
+        await loadStudioState();
+      } else {
         workspace.style.display = "none";
-        return;
+        gate.style.display = "flex";
       }
-      gate.style.display = "none";
-      workspace.style.display = "block";
-
-      try {
-        const snap = await getDoc(docRef);
-        if (snap.exists()) {
-          const d = snap.data();
-          state = {
-            ...structuredClone(defaultState),
-            ...d,
-            homeLabels: { ...structuredClone(defaultState.homeLabels), ...(d.homeLabels || {}) },
-            slots: Array.isArray(d.slots) && d.slots.length ? d.slots : structuredClone(defaultState.slots),
-            orderPage: { ...structuredClone(defaultState.orderPage), ...(d.orderPage || {}) },
-            description: { ...structuredClone(defaultState.description), ...(d.description || {}) },
-            about: { ...structuredClone(defaultState.about), ...(d.about || {}) }
-          };
-        }
-      } catch (err) {
-        console.warn("Using local state:", err);
-      }
-      renderActivePage();
     });
   </script>
 </body>
