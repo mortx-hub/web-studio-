@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Order Yours — Mortx Web Studio</title>
+  <title>How It Works — Mortx Web Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f1110;
-      --surface: #171a18;
-      --surface-2: #1f2421;
-      --ink: #f4f2ed;
-      --muted: #a6a39b;
-      --line: rgba(244, 242, 237, 0.12);
-      --accent: #e09f3e;
-      --accent-ink: #12110e;
-      --max: 1160px;
-      --radius: 20px;
+      --bg-paper: #f7f6f2;
+      --bg-card: #efede7;
+      --ink-dark: #181715;
+      --ink-muted: #6e6a63;
+      --ink-light: #f9f8f5;
+      --ink-light-muted: rgba(249, 248, 245, 0.78);
+      --border-subtle: rgba(24, 23, 21, 0.12);
+      --glass-nav: rgba(58, 49, 39, 0.56);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --radius-card: 16px;
     }
 
     * {
@@ -27,400 +27,613 @@
       padding: 0;
     }
 
-    body {
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(circle at 86% 8%, rgba(224, 159, 62, 0.15), transparent 36%),
-        radial-gradient(circle at 12% 24%, rgba(244, 242, 237, 0.05), transparent 42%),
-        var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
       -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
+      overflow-x: hidden;
     }
 
-    .wrap {
+    /* ================= HERO & SUNLIT STUDIO SCENE ================= */
+    .hero-stage {
+      position: relative;
       width: 100%;
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 1.35rem;
+      min-height: 760px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 26px 24px 44px;
+      overflow: hidden;
+      background: linear-gradient(112deg, #746654 0%, #9b8b76 34%, #6a5a48 68%, #2e241b 100%);
+      color: var(--ink-light);
     }
 
-    header {
-      position: sticky;
+    .sunlight-beams {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(122deg, rgba(255, 244, 224, 0.24) 0%, rgba(255, 244, 224, 0.08) 26%, transparent 44%),
+        linear-gradient(122deg, transparent 36%, rgba(255, 241, 218, 0.16) 46%, transparent 62%),
+        radial-gradient(circle at 36% 24%, rgba(255, 245, 228, 0.22), transparent 55%);
+      z-index: 1;
+    }
+
+    .wood-slats {
+      position: absolute;
       top: 0;
-      z-index: 30;
-      background: rgba(15, 17, 16, 0.85);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
+      right: 0;
+      width: 28%;
+      min-width: 180px;
+      height: 76%;
+      pointer-events: none;
+      z-index: 2;
+      background: repeating-linear-gradient(
+        90deg,
+        #1e160f 0px,
+        #1e160f 12px,
+        #5b432d 12px,
+        #73563b 24px,
+        #3a291b 28px
+      );
+      box-shadow: -24px 0 48px rgba(18, 13, 9, 0.45);
+      opacity: 0.96;
     }
 
-    .nav {
+    .studio-floor {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 29%;
+      z-index: 2;
+      background:
+        linear-gradient(180deg, rgba(22, 16, 11, 0.55) 0%, rgba(36, 26, 18, 0.15) 28%, rgba(16, 11, 8, 0.72) 100%),
+        repeating-linear-gradient(
+          0deg,
+          #4b3726 0px,
+          #58412d 18px,
+          #3d2c1e 19px,
+          #4f3a28 38px
+        );
+      border-top: 1px solid rgba(255, 236, 210, 0.12);
+    }
+
+    .hero-custom-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+      display: none;
+    }
+
+    .hero-custom-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(22, 18, 14, 0.48) 0%, rgba(22, 18, 14, 0.25) 50%, rgba(18, 14, 11, 0.78) 100%);
+      z-index: 2;
+      display: none;
+    }
+
+    /* ================= FLOATING GLASS NAVBAR ================= */
+    .floating-nav {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 780px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 70px;
-      gap: 1rem;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      gap: 16px;
+      padding: 8px 10px 8px 22px;
+      background: var(--glass-nav);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      box-shadow: 0 16px 40px rgba(15, 11, 8, 0.25);
     }
 
     .brand-mark {
-      width: 12px;
-      height: 12px;
-      border-radius: 4px;
-      background: var(--accent);
-      transform: rotate(12deg);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 24px;
+      height: 18px;
+      display: inline-block;
     }
 
     .nav-links {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 1.35rem;
-      font-size: 0.92rem;
-      color: var(--muted);
+      gap: 26px;
     }
 
-    .nav-links a:hover {
-      color: var(--ink);
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.84);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      transition: color 0.2s ease;
     }
 
+    .nav-links a:hover,
     .nav-links a.active {
-      color: var(--accent);
-      font-weight: 600;
+      color: #ffffff;
     }
 
-    .sec {
-      padding: 3.75rem 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.65rem;
-    }
-
-    h1 {
-      font-family: "Fraunces", Georgia, serif;
-      font-weight: 600;
-      font-size: clamp(2rem, 4.8vw, 3.5rem);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin-bottom: 0.85rem;
-    }
-
-    .lead {
-      color: var(--muted);
-      max-width: 60ch;
-      font-size: 1rem;
-      margin-bottom: 2rem;
-    }
-
-    .order-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 0.75fr;
-      gap: 1.5rem;
-      align-items: start;
-    }
-
-    .box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-    }
-
-    .group {
-      margin-bottom: 1.45rem;
-    }
-
-    .group:last-child {
-      margin-bottom: 0;
-    }
-
-    .group-label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 0.65rem;
-    }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-    }
-
-    .pill {
-      padding: 0.55rem 0.95rem;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.86rem;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .pill.active {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-
-    .notes-area {
-      width: 100%;
-      min-height: 82px;
-      padding: 0.75rem 0.9rem;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.9rem;
-      resize: vertical;
-    }
-
-    .custom-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-top: 0.5rem;
-    }
-
-    .input {
-      flex: 1;
-      min-width: 180px;
-      padding: 0.65rem 0.9rem;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.9rem;
-    }
-
-    .input-sm {
-      max-width: 115px;
-    }
-
-    .item-list {
-      display: grid;
-      gap: 0.55rem;
-      margin-top: 0.85rem;
-    }
-
-    .item-chip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.55rem 0.85rem;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      font-size: 0.88rem;
-    }
-
-    .remove-btn {
-      background: none;
-      border: none;
-      color: var(--accent);
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .total-val {
-      font-family: "Fraunces", serif;
-      font-size: 2.5rem;
-      color: var(--accent);
-      line-height: 1.1;
-      margin: 0.35rem 0 0.85rem;
-    }
-
-    .summary {
-      list-style: none;
-      display: grid;
-      gap: 0.45rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 1.35rem;
-    }
-
-    .btn {
+    .nav-cta {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      padding: 10px 18px;
+      background: #ffffff;
+      color: var(--ink-dark);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 9px;
+      transition: transform 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      background: #f2efe9;
+      transform: translateY(-1px);
+    }
+
+    /* ================= HERO COPY & COMPUTER WORKSTATION ================= */
+    .hero-copy-wrap {
+      position: relative;
+      z-index: 8;
+      text-align: center;
+      max-width: 700px;
+      margin-top: 34px;
+      padding: 0 12px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      font-weight: 400;
+      line-height: 1.07;
+      letter-spacing: -0.035em;
+      color: #ffffff;
+      text-shadow: 0 4px 28px rgba(24, 18, 12, 0.24);
+    }
+
+    .hero-subtitle {
+      margin: 16px auto 22px;
+      max-width: 540px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      font-weight: 300;
+      color: var(--ink-light-muted);
+    }
+
+    .workstation-stage {
+      position: relative;
+      z-index: 7;
       width: 100%;
-      padding: 0.85rem 1.3rem;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.94rem;
-      background: var(--accent);
-      color: var(--accent-ink);
-      border: 1px solid var(--accent);
-      cursor: pointer;
-    }
-
-    .page-nav-line {
-      padding: 1.75rem 0;
-      border-bottom: 1px solid var(--line);
+      max-width: 540px;
+      margin: 10px auto 6px;
       display: flex;
-      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .workstation-svg {
+      width: 100%;
+      max-width: 470px;
+      height: auto;
+      filter: drop-shadow(0 24px 30px rgba(14, 10, 6, 0.58));
+    }
+
+    .hero-metrics {
+      position: relative;
+      z-index: 9;
+      width: 100%;
+      max-width: 780px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      text-align: center;
+      padding-top: 8px;
+    }
+
+    .metric-item {
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 0.6rem 1.25rem;
-      font-size: 0.92rem;
-      color: var(--muted);
     }
 
-    .page-nav-line a {
-      color: var(--accent);
-      font-weight: 600;
+    .metric-value {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      line-height: 1.1;
     }
 
-    .page-nav-line a:hover {
-      text-decoration: underline;
+    .metric-label {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 12px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.85);
+      min-width: 130px;
     }
 
-    footer {
-      padding: 2rem 0;
-      color: var(--muted);
-      font-size: 0.88rem;
+    /* ================= EDITORIAL GUIDE SECTIONS ================= */
+    .editorial-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 84px 40px 96px;
     }
 
-    .foot-inner {
+    .editorial-section {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 44px;
+      margin-bottom: 84px;
+    }
+
+    .editorial-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .editorial-top-row {
+      display: grid;
+      grid-template-columns: 240px 1fr 290px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .section-index-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .section-num {
+      font-size: clamp(2.8rem, 4.5vw, 3.9rem);
+      font-weight: 400;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      color: var(--ink-dark);
+    }
+
+    .section-tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-dark);
+      padding-top: 4px;
+    }
+
+    .editorial-headline {
+      font-size: clamp(2.05rem, 3.6vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: var(--ink-dark);
+      max-width: 500px;
+    }
+
+    .editorial-side-note {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      padding-top: 6px;
+    }
+
+    .editorial-bottom-cols {
+      display: grid;
+      grid-template-columns: 240px 1fr 1fr;
+      gap: 32px;
+      margin-top: 52px;
+    }
+
+    .editorial-body-col p {
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--ink-muted);
+      max-width: 360px;
+    }
+
+    .studio-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 40px;
+      max-width: 1180px;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 1rem;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--ink-muted);
     }
 
-    @media (max-width: 840px) {
-      .order-grid {
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      color: var(--ink-dark);
+      text-decoration: none;
+    }
+
+    @media (max-width: 960px) {
+      .editorial-top-row,
+      .editorial-bottom-cols {
         grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .editorial-bottom-cols .spacer-col {
+        display: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .floating-nav {
+        padding: 10px 14px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero-metrics {
+        gap: 10px;
+      }
+      .metric-label {
+        min-width: auto;
+        font-size: 11px;
+      }
+      .editorial-container {
+        padding: 64px 22px;
       }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <a href="index.html" class="brand">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span id="brandName">Mortx Web Studio</span>
+
+  <!-- ================= HERO SECTION ================= -->
+  <header class="hero-stage">
+    <div class="sunlight-beams"></div>
+    <div class="wood-slats"></div>
+    <div class="studio-floor"></div>
+
+    <img id="heroCustomImg" class="hero-custom-bg" alt="Mortx Web Studio Workstation" />
+    <div id="heroCustomOverlay" class="hero-custom-overlay"></div>
+
+    <!-- Floating Glass Navigation -->
+    <nav class="floating-nav" aria-label="Primary Navigation">
+      <a class="brand-mark" href="index.html">
+        <svg class="brand-icon" viewBox="0 0 32 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M2 20L9.5 3L16 15.5L22.5 3L30 20H24.5L22 13.5L16 20L10 13.5L7.5 20H2Z" fill="white"/>
+        </svg>
+        <span id="navBrandName">Mortx Web Studio</span>
       </a>
-      <nav class="nav-links" aria-label="Main navigation">
+
+      <div class="nav-links">
         <a href="index.html">Home</a>
-        <a href="order.html" class="active">Order Yours</a>
-        <a href="description.html">How It Works</a>
         <a href="about.html">About</a>
-      </nav>
+        <a href="index.html#projects">Projects</a>
+        <a class="active" href="description.html">Services</a>
+        <a href="order.html">Order</a>
+      </div>
+
+      <a class="nav-cta" href="order.html">Order Yours</a>
+    </nav>
+
+    <!-- Hero Headline -->
+    <div class="hero-copy-wrap">
+      <h1 class="hero-title" id="descTitle">How it works.<br />What you own.</h1>
+      <p class="hero-subtitle" id="descLead">
+        A clear breakdown of how your website is built, how you edit your own content in the admin panel, and why there are no monthly hosting or domain charges unless you choose a personal custom domain.
+      </p>
+    </div>
+
+    <!-- Compact Studio Computer Workstation -->
+    <div class="workstation-stage" id="defaultWorkstation">
+      <svg class="workstation-svg" viewBox="0 0 760 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Studio computer workstation on warm wood desk">
+        <defs>
+          <linearGradient id="deskTopD" x1="0" y1="245" x2="760" y2="285" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#8b6645"/>
+            <stop offset="45%" stop-color="#a87e58"/>
+            <stop offset="100%" stop-color="#5d422b"/>
+          </linearGradient>
+          <linearGradient id="standD" x1="340" y1="180" x2="420" y2="252" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#a9a59e"/>
+            <stop offset="50%" stop-color="#e8e5df"/>
+            <stop offset="100%" stop-color="#8c877f"/>
+          </linearGradient>
+          <linearGradient id="screenD" x1="195" y1="24" x2="565" y2="195" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#27231f"/>
+            <stop offset="100%" stop-color="#12100e"/>
+          </linearGradient>
+        </defs>
+
+        <rect x="135" y="280" width="16" height="76" rx="3" fill="#2c1e13"/>
+        <rect x="609" y="280" width="16" height="76" rx="3" fill="#23170e"/>
+
+        <polygon points="95,248 665,248 705,270 55,270" fill="url(#deskTopD)"/>
+        <rect x="55" y="270" width="650" height="14" rx="3" fill="#47311f"/>
+
+        <path d="M352 186 L408 186 L416 250 L344 250 Z" fill="url(#standD)"/>
+        <ellipse cx="380" cy="252" rx="66" ry="5.5" fill="#d7d3cb"/>
+
+        <rect x="184" y="16" width="392" height="184" rx="13" fill="#141312" stroke="#c9c4bc" stroke-width="3.5"/>
+        <rect x="195" y="27" width="370" height="162" rx="7" fill="url(#screenD)"/>
+
+        <rect x="214" y="42" width="332" height="14" rx="7" fill="#ffffff" fill-opacity="0.1"/>
+        <rect x="214" y="66" width="188" height="106" rx="7" fill="#2c251e"/>
+        <rect x="228" y="82" width="120" height="9" rx="3" fill="#f9f8f5"/>
+        <rect x="228" y="98" width="150" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.6"/>
+        <rect x="228" y="110" width="128" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.6"/>
+        <rect x="228" y="132" width="76" height="20" rx="5" fill="#f7f6f2"/>
+
+        <rect x="412" y="66" width="134" height="106" rx="7" fill="#3a3026"/>
+        <rect x="426" y="82" width="90" height="8" rx="3" fill="#e6c896"/>
+        <rect x="426" y="100" width="104" height="5" rx="2.5" fill="#f9f8f5" fill-opacity="0.7"/>
+        <rect x="426" y="112" width="84" height="5" rx="2.5" fill="#f9f8f5" fill-opacity="0.7"/>
+        <rect x="426" y="138" width="96" height="20" rx="5" fill="#ffffff" fill-opacity="0.14"/>
+
+        <polygon points="278,256 452,256 458,263 272,263" fill="#e8e5df"/>
+        <polygon points="472,256 516,256 520,263 468,263" fill="#dcd8d0"/>
+      </svg>
+    </div>
+
+    <!-- Overlaid Metrics -->
+    <div class="hero-metrics">
+      <div class="metric-item">
+        <span class="metric-value">01</span>
+        <span class="metric-label">Your Own Website</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-value">02</span>
+        <span class="metric-label">Admin Self-Editing</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-value">$0/mo</span>
+        <span class="metric-label">Hosting &amp; Domain</span>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="sec">
-      <div class="wrap">
-        <span class="eyebrow">Order Yours</span>
-        <h1 id="orderTitle">Configure your Mortx Web Studio build.</h1>
-        <p id="orderLead" class="lead">
-          Starts at $50. Choose your lighting, style, and features, add or deduct items, choose your backend level, and send your order summary straight to WhatsApp.
+  <!-- ================= EDITORIAL PARTS ================= -->
+  <main class="editorial-container">
+
+    <!-- 01 YOUR OWN WEBSITE -->
+    <section class="editorial-section">
+      <div class="editorial-top-row">
+        <div class="section-index-wrap">
+          <span class="section-num">01</span>
+          <span class="section-tag">Your Website</span>
+        </div>
+
+        <h2 class="editorial-headline" id="part1Title">
+          You get your own dedicated website.
+        </h2>
+
+        <p class="editorial-side-note">
+          Built around what you need—responsive on desktop and mobile with clean structure.
         </p>
+      </div>
 
-        <div class="order-grid">
-          <div class="box">
-            <div class="group">
-              <span class="group-label">Lighting &amp; Mood</span>
-              <div class="pill-row" id="moodPills">
-                <button type="button" class="pill active" data-label="Balanced Studio Light" data-delta="0">Balanced Studio Light (+$0)</button>
-                <button type="button" class="pill" data-label="Warm &amp; Moody" data-delta="10">Warm &amp; Moody (+$10)</button>
-                <button type="button" class="pill" data-label="Bright &amp; Crisp" data-delta="10">Bright &amp; Crisp (+$10)</button>
-              </div>
-            </div>
-
-            <div class="group">
-              <span class="group-label">Layout &amp; Design Style</span>
-              <div class="pill-row" id="stylePills">
-                <button type="button" class="pill active" data-label="Clean Editorial" data-delta="0">Clean Editorial (+$0)</button>
-                <button type="button" class="pill" data-label="Interactive Showcase" data-delta="15">Interactive Showcase (+$15)</button>
-                <button type="button" class="pill" data-label="Custom Motion &amp; Layout" data-delta="25">Custom Motion &amp; Layout (+$25)</button>
-              </div>
-            </div>
-
-            <div class="group">
-              <span class="group-label">Backend Option</span>
-              <div class="pill-row" id="backendPills">
-                <button type="button" class="pill active" data-label="No Backend (1x)" data-mult="1">No Backend (1x)</button>
-                <button type="button" class="pill" data-label="Backend (+50%)" data-mult="1.5">Backend (+50%)</button>
-                <button type="button" class="pill" data-label="Full Backend (2x)" data-mult="2">Full Backend (2x)</button>
-              </div>
-            </div>
-
-            <div class="group">
-              <span class="group-label">Add or Deduct Custom Items ($)</span>
-              <div class="custom-row">
-                <input id="customName" type="text" class="input" placeholder="e.g. Extra section or credit" />
-                <input id="customAmount" type="number" class="input input-sm" placeholder="+10 or -5" step="1" />
-                <button id="addCustomBtn" type="button" class="pill active">Add Item</button>
-              </div>
-              <div id="customItems" class="item-list"></div>
-            </div>
-
-            <div class="group">
-              <label for="buildNotes" class="group-label">What You Want in Your Website</label>
-              <textarea id="buildNotes" class="notes-area" placeholder="Describe your pages, sections, colors, or features..."></textarea>
-            </div>
-          </div>
-
-          <aside class="box">
-            <span class="eyebrow" style="margin-bottom: 0.2rem;">Estimated Total</span>
-            <div id="totalPrice" class="total-val">$50</div>
-            <ul class="summary">
-              <li>Base Price: <strong>$<span id="baseVal">50</span></strong></li>
-              <li>Lighting: <strong id="sumMood">Balanced Studio Light</strong></li>
-              <li>Design: <strong id="sumStyle">Clean Editorial</strong></li>
-              <li>Backend: <strong id="sumBackend">No Backend (1x)</strong></li>
-              <li>Adjustments: <strong id="sumAdjust">$0</strong></li>
-            </ul>
-            <a id="whatsappOrderBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn">Order Now on WhatsApp</a>
-          </aside>
+      <div class="editorial-bottom-cols">
+        <div class="spacer-col"></div>
+        <div class="editorial-body-col">
+          <p id="part1BodyA">
+            When you build with Mortx Web Studio, you get your own dedicated website tailored to your brand, showcase, portfolio, or custom workflow.
+          </p>
+        </div>
+        <div class="editorial-body-col">
+          <p id="part1BodyB">
+            Every page loads fast and adapts cleanly across phones, tablets, and widescreen displays so visitors can explore effortlessly.
+          </p>
         </div>
       </div>
     </section>
 
-    <div class="wrap page-nav-line" aria-label="Page links">
-      <span>Pages:</span>
+    <!-- 02 ADMIN & SELF-EDITING -->
+    <section class="editorial-section">
+      <div class="editorial-top-row">
+        <div class="section-index-wrap">
+          <span class="section-num">02</span>
+          <span class="section-tag">Admin Panel</span>
+        </div>
+
+        <h2 class="editorial-headline" id="part2Title">
+          Log in to edit your content yourself.
+        </h2>
+
+        <p class="editorial-side-note">
+          Update copy, project slots, and gallery photos anytime without touching raw code.
+        </p>
+      </div>
+
+      <div class="editorial-bottom-cols">
+        <div class="spacer-col"></div>
+        <div class="editorial-body-col">
+          <p id="part2BodyA">
+            Your site pairs with an admin panel where you sign in with your account credentials to update editable text, slots, and visual settings directly.
+          </p>
+        </div>
+        <div class="editorial-body-col">
+          <p id="part2BodyB">
+            Changes save directly to Cloud Firestore so your live website reflects updates right away whenever you want to refresh something.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 HOSTING & DOMAINS -->
+    <section class="editorial-section">
+      <div class="editorial-top-row">
+        <div class="section-index-wrap">
+          <span class="section-num">03</span>
+          <span class="section-tag">Hosting &amp; Domain</span>
+        </div>
+
+        <h2 class="editorial-headline" id="part3Title">
+          No monthly hosting or domain bills.
+        </h2>
+
+        <p class="editorial-side-note">
+          Free hosting included by default—you only pay for a domain if you pick a personal one.
+        </p>
+      </div>
+
+      <div class="editorial-bottom-cols">
+        <div class="spacer-col"></div>
+        <div class="editorial-body-col">
+          <p id="part3BodyA">
+            Your website runs on free hosting and database tiers with no recurring monthly hosting or domain fees required to stay live.
+          </p>
+        </div>
+        <div class="editorial-body-col">
+          <p id="part3BodyB">
+            You only pay for a domain if you specifically choose to buy and connect a personal custom domain name (such as your own .com).
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+    <!-- ================= FOOTER ================= -->
+  <footer class="studio-footer">
+    <div>
+      <strong id="footerBrand" style="color: var(--ink-dark); font-weight: 500;">Mortx Web Studio</strong>
+      <span> — How It Works</span>
+    </div>
+    <div class="footer-links">
       <a href="index.html">Home</a>
       <a href="order.html">Order Yours</a>
       <a href="description.html">How It Works</a>
       <a href="about.html">About</a>
     </div>
-  </main>
-
-  <footer>
-    <div class="wrap foot-inner">
-      <span id="footerBrand">Mortx Web Studio</span>
-      <span id="footerSub">Order configurator • WhatsApp 03313544552</span>
-    </div>
   </footer>
 
+  <!-- ================= FIREBASE LIVE SYNC ================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -435,146 +648,47 @@
       measurementId: "G-78YGE7CVVX"
     };
 
-    let basePrice = 50;
-    let whatsappNumber = "923313544552";
-
-    const state = {
-      mood: { label: "Balanced Studio Light", delta: 0 },
-      style: { label: "Clean Editorial", delta: 0 },
-      backend: { label: "No Backend (1x)", mult: 1 },
-      customs: [],
-      notes: ""
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el && typeof val === "string" && val.trim() !== "") {
+        el.textContent = val;
+      }
     };
-
-    const totalEl = document.getElementById("totalPrice");
-    const baseEl = document.getElementById("baseVal");
-    const sumMoodEl = document.getElementById("sumMood");
-    const sumStyleEl = document.getElementById("sumStyle");
-    const sumBackendEl = document.getElementById("sumBackend");
-    const sumAdjustEl = document.getElementById("sumAdjust");
-    const customItemsEl = document.getElementById("customItems");
-    const notesEl = document.getElementById("buildNotes");
-    const waBtn = document.getElementById("whatsappOrderBtn");
-
-    function formatSigned(num) {
-      return num >= 0 ? `+$${num}` : `-$${Math.abs(num)}`;
-    }
-
-    function renderCustoms() {
-      customItemsEl.innerHTML = "";
-      state.customs.forEach((item, idx) => {
-        const row = document.createElement("div");
-        row.className = "item-chip";
-        const span = document.createElement("span");
-        span.textContent = `${item.name} (${formatSigned(item.amount)})`;
-
-        const del = document.createElement("button");
-        del.type = "button";
-        del.className = "remove-btn";
-        del.textContent = "Remove";
-        del.addEventListener("click", () => {
-          state.customs.splice(idx, 1);
-          renderCustoms();
-          recalc();
-        });
-
-        row.appendChild(span);
-        row.appendChild(del);
-        customItemsEl.appendChild(row);
-      });
-    }
-
-    function recalc() {
-      const customSum = state.customs.reduce((acc, it) => acc + it.amount, 0);
-      const totalAdjust = state.mood.delta + state.style.delta + customSum;
-      const subtotal = Math.max(0, basePrice + totalAdjust);
-      const total = Math.round(subtotal * state.backend.mult);
-
-      baseEl.textContent = String(basePrice);
-      totalEl.textContent = "$" + total;
-      sumMoodEl.textContent = state.mood.label;
-      sumStyleEl.textContent = state.style.label;
-      sumBackendEl.textContent = state.backend.label;
-      sumAdjustEl.textContent = totalAdjust === 0 ? "$0" : formatSigned(totalAdjust);
-
-      const customLine = state.customs.length
-        ? "\n• Custom add/deduct: " + state.customs.map((c) => `${c.name} (${formatSigned(c.amount)})`).join(", ")
-        : "";
-      const notesLine = state.notes.trim() ? `\n• Details: ${state.notes.trim()}` : "";
-
-      const msg =
-        `Hello Mortx Web Studio, I'd like to order a website:\n` +
-        `• Base Price: $${basePrice}\n` +
-        `• Lighting: ${state.mood.label}\n` +
-        `• Design: ${state.style.label}\n` +
-        `• Backend: ${state.backend.label}` +
-        `${customLine}` +
-        `${notesLine}\n` +
-        `• Estimated Total: $${total}`;
-
-      waBtn.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
-    }
-
-    function wirePills(containerId, kind) {
-      const row = document.getElementById(containerId);
-      row.querySelectorAll(".pill").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          row.querySelectorAll(".pill").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          if (kind === "mood") state.mood = { label: btn.dataset.label, delta: Number(btn.dataset.delta || 0) };
-          if (kind === "style") state.style = { label: btn.dataset.label, delta: Number(btn.dataset.delta || 0) };
-          if (kind === "backend") state.backend = { label: btn.dataset.label, mult: Number(btn.dataset.mult || 1) };
-          recalc();
-        });
-      });
-    }
-
-    wirePills("moodPills", "mood");
-    wirePills("stylePills", "style");
-    wirePills("backendPills", "backend");
-
-    document.getElementById("addCustomBtn").addEventListener("click", () => {
-      const nameInput = document.getElementById("customName");
-      const amtInput = document.getElementById("customAmount");
-      const amt = Number(amtInput.value);
-      if (!Number.isFinite(amt) || amt === 0) return;
-      const label = (nameInput.value || "").trim() || (amt > 0 ? "Custom Add-on" : "Price Deduction");
-      state.customs.push({ name: label, amount: Math.round(amt) });
-      nameInput.value = "";
-      amtInput.value = "";
-      renderCustoms();
-      recalc();
-    });
-
-    notesEl.addEventListener("input", () => {
-      state.notes = notesEl.value;
-      recalc();
-    });
-
-    recalc();
 
     try {
       const app = initializeApp(firebaseConfig);
       const db = getFirestore(app);
       const snap = await getDoc(doc(db, "studio_content", "mortx-webstudio"));
+
       if (snap.exists()) {
         const d = snap.data();
-        if (d.brandName) {
-          document.getElementById("brandName").textContent = d.brandName;
-          document.getElementById("footerBrand").textContent = d.brandName;
+        const desc = d.description || d;
+
+        setText("navBrandName", desc.brandName || d.brandName);
+        setText("footerBrand", desc.brandName || d.brandName);
+        setText("descTitle", desc.descTitle);
+        setText("descLead", desc.descLead);
+        setText("part1Title", desc.part1Title);
+        setText("part1BodyA", desc.part1BodyA);
+        setText("part1BodyB", desc.part1BodyB);
+        setText("part2Title", desc.part2Title);
+        setText("part2BodyA", desc.part2BodyA);
+        setText("part2BodyB", desc.part2BodyB);
+        setText("part3Title", desc.part3Title);
+        setText("part3BodyA", desc.part3BodyA);
+        setText("part3BodyB", desc.part3BodyB);
+
+        if (d.heroImage && /^(https?:\/\/|data:image\/)/i.test(d.heroImage.trim())) {
+          const heroImg = document.getElementById("heroCustomImg");
+          heroImg.src = d.heroImage.trim();
+          heroImg.style.display = "block";
+          document.getElementById("heroCustomOverlay").style.display = "block";
+          document.getElementById("defaultWorkstation").style.visibility = "hidden";
         }
-        if (d.orderTitle) document.getElementById("orderTitle").textContent = d.orderTitle;
-        if (d.orderLead) document.getElementById("orderLead").textContent = d.orderLead;
-        if (Number.isFinite(Number(d.basePrice)) && Number(d.basePrice) > 0) {
-          basePrice = Number(d.basePrice);
-        }
-        if (d.whatsapp) {
-          const digits = String(d.whatsapp).replace(/\D/g, "");
-          if (digits) whatsappNumber = digits;
-        }
-        recalc();
       }
-    } catch (_) {}
+    } catch (err) {
+      console.warn("Firestore read skipped on Description page:", err);
+    }
   </script>
 </body>
 </html>
