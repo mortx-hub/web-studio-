@@ -6,19 +6,19 @@
   <title>About — Mortx Web Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f1110;
-      --surface: #171a18;
-      --surface-2: #1f2421;
-      --ink: #f4f2ed;
-      --muted: #a6a39b;
-      --line: rgba(244, 242, 237, 0.12);
-      --accent: #e09f3e;
-      --accent-ink: #12110e;
-      --max: 1160px;
-      --radius: 20px;
+      --bg-paper: #f7f6f2;
+      --bg-card: #efede7;
+      --ink-dark: #181715;
+      --ink-muted: #6e6a63;
+      --ink-light: #f9f8f5;
+      --ink-light-muted: rgba(249, 248, 245, 0.78);
+      --border-subtle: rgba(24, 23, 21, 0.12);
+      --glass-nav: rgba(58, 49, 39, 0.56);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --radius-card: 16px;
     }
 
     * {
@@ -29,281 +29,638 @@
 
     html {
       scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(circle at 86% 8%, rgba(224, 159, 62, 0.15), transparent 36%),
-        radial-gradient(circle at 12% 24%, rgba(244, 242, 237, 0.05), transparent 42%),
-        var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
       -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
+      overflow-x: hidden;
     }
 
-    .wrap {
+    /* ================= HERO & SUNLIT STUDIO SCENE ================= */
+    .hero-stage {
+      position: relative;
       width: 100%;
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 1.35rem;
+      min-height: 760px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 26px 24px 44px;
+      overflow: hidden;
+      background: linear-gradient(112deg, #746654 0%, #9b8b76 34%, #6a5a48 68%, #2e241b 100%);
+      color: var(--ink-light);
     }
 
-    header {
-      position: sticky;
+    .sunlight-beams {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(122deg, rgba(255, 244, 224, 0.24) 0%, rgba(255, 244, 224, 0.08) 26%, transparent 44%),
+        linear-gradient(122deg, transparent 36%, rgba(255, 241, 218, 0.16) 46%, transparent 62%),
+        radial-gradient(circle at 36% 24%, rgba(255, 245, 228, 0.22), transparent 55%);
+      z-index: 1;
+    }
+
+    .wood-slats {
+      position: absolute;
       top: 0;
-      z-index: 30;
-      background: rgba(15, 17, 16, 0.85);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
+      right: 0;
+      width: 28%;
+      min-width: 180px;
+      height: 76%;
+      pointer-events: none;
+      z-index: 2;
+      background: repeating-linear-gradient(
+        90deg,
+        #1e160f 0px,
+        #1e160f 12px,
+        #5b432d 12px,
+        #73563b 24px,
+        #3a291b 28px
+      );
+      box-shadow: -24px 0 48px rgba(18, 13, 9, 0.45);
+      opacity: 0.96;
     }
 
-    .nav {
+    .studio-floor {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 29%;
+      z-index: 2;
+      background:
+        linear-gradient(180deg, rgba(22, 16, 11, 0.55) 0%, rgba(36, 26, 18, 0.15) 28%, rgba(16, 11, 8, 0.72) 100%),
+        repeating-linear-gradient(
+          0deg,
+          #4b3726 0px,
+          #58412d 18px,
+          #3d2c1e 19px,
+          #4f3a28 38px
+        );
+      border-top: 1px solid rgba(255, 236, 210, 0.12);
+    }
+
+    .hero-custom-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+      display: none;
+    }
+
+    .hero-custom-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(22, 18, 14, 0.48) 0%, rgba(22, 18, 14, 0.25) 50%, rgba(18, 14, 11, 0.78) 100%);
+      z-index: 2;
+      display: none;
+    }
+
+    /* ================= FLOATING GLASS NAVBAR ================= */
+    .floating-nav {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 780px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 70px;
-      gap: 1rem;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      gap: 16px;
+      padding: 8px 10px 8px 22px;
+      background: var(--glass-nav);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      box-shadow: 0 16px 40px rgba(15, 11, 8, 0.25);
     }
 
     .brand-mark {
-      width: 12px;
-      height: 12px;
-      border-radius: 4px;
-      background: var(--accent);
-      transform: rotate(12deg);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 24px;
+      height: 18px;
+      display: inline-block;
     }
 
     .nav-links {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 1.35rem;
-      font-size: 0.92rem;
-      color: var(--muted);
+      gap: 26px;
     }
 
-    .nav-links a:hover {
-      color: var(--ink);
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.84);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      transition: color 0.2s ease;
     }
 
+    .nav-links a:hover,
     .nav-links a.active {
-      color: var(--accent);
-      font-weight: 600;
+      color: #ffffff;
     }
 
-    .sec {
-      padding: 3.75rem 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.65rem;
-    }
-
-    h1 {
-      font-family: "Fraunces", Georgia, serif;
-      font-weight: 600;
-      font-size: clamp(2rem, 4.8vw, 3.5rem);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin-bottom: 0.85rem;
-    }
-
-    .lead {
-      color: var(--muted);
-      max-width: 62ch;
-      font-size: 1rem;
-      margin-bottom: 2.25rem;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 1.55rem;
-    }
-
-    .card h2 {
-      font-family: "Fraunces", serif;
-      font-weight: 500;
-      font-size: 1.3rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .contact-box {
-      background: linear-gradient(160deg, var(--surface-2), var(--surface));
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 1.65rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1.25rem;
-    }
-
-    .contact-box h2 {
-      font-family: "Fraunces", serif;
-      font-weight: 500;
-      font-size: 1.35rem;
-      margin-bottom: 0.35rem;
-    }
-
-    .contact-box p {
-      color: var(--muted);
-      font-size: 0.94rem;
-      max-width: 54ch;
-    }
-
-    .btn {
+    .nav-cta {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0.82rem 1.35rem;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      background: var(--accent);
-      color: var(--accent-ink);
-      border: 1px solid var(--accent);
-      cursor: pointer;
+      padding: 10px 18px;
+      background: #ffffff;
+      color: var(--ink-dark);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 9px;
+      transition: transform 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
     }
 
-    .page-nav-line {
-      padding: 1.75rem 0;
-      border-bottom: 1px solid var(--line);
+    .nav-cta:hover {
+      background: #f2efe9;
+      transform: translateY(-1px);
+    }
+
+    /* ================= HERO COPY & COMPUTER WORKSTATION ================= */
+    .hero-copy-wrap {
+      position: relative;
+      z-index: 8;
+      text-align: center;
+      max-width: 700px;
+      margin-top: 34px;
+      padding: 0 12px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      font-weight: 400;
+      line-height: 1.07;
+      letter-spacing: -0.035em;
+      color: #ffffff;
+      text-shadow: 0 4px 28px rgba(24, 18, 12, 0.24);
+    }
+
+    .hero-subtitle {
+      margin: 16px auto 22px;
+      max-width: 540px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      font-weight: 300;
+      color: var(--ink-light-muted);
+    }
+
+    .workstation-stage {
+      position: relative;
+      z-index: 7;
+      width: 100%;
+      max-width: 540px;
+      margin: 10px auto 6px;
       display: flex;
-      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .workstation-svg {
+      width: 100%;
+      max-width: 470px;
+      height: auto;
+      filter: drop-shadow(0 24px 30px rgba(14, 10, 6, 0.58));
+    }
+
+    .hero-metrics {
+      position: relative;
+      z-index: 9;
+      width: 100%;
+      max-width: 780px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      text-align: center;
+      padding-top: 8px;
+    }
+
+    .metric-item {
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 0.6rem 1.25rem;
-      font-size: 0.92rem;
-      color: var(--muted);
     }
 
-    .page-nav-line a {
-      color: var(--accent);
-      font-weight: 600;
+    .metric-value {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      line-height: 1.1;
     }
 
-    .page-nav-line a:hover {
-      text-decoration: underline;
+    .metric-label {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 12px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.85);
+      min-width: 130px;
     }
 
-    footer {
-      padding: 2rem 0;
-      color: var(--muted);
-      font-size: 0.88rem;
+    /* ================= EDITORIAL ABOUT & CONTACT SECTIONS ================= */
+    .editorial-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 84px 40px 96px;
     }
 
-    .foot-inner {
+    .editorial-section {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 44px;
+      margin-bottom: 84px;
+    }
+
+    .editorial-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .editorial-top-row {
+      display: grid;
+      grid-template-columns: 240px 1fr 290px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .section-index-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .section-num {
+      font-size: clamp(2.8rem, 4.5vw, 3.9rem);
+      font-weight: 400;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      color: var(--ink-dark);
+    }
+
+    .section-tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-dark);
+      padding-top: 4px;
+    }
+
+    .editorial-headline {
+      font-size: clamp(2.05rem, 3.6vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: var(--ink-dark);
+      max-width: 500px;
+    }
+
+    .editorial-side-note {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      padding-top: 6px;
+    }
+
+    .editorial-bottom-cols {
+      display: grid;
+      grid-template-columns: 240px 1fr 1fr;
+      gap: 32px;
+      margin-top: 52px;
+    }
+
+    .editorial-body-col p {
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--ink-muted);
+      max-width: 360px;
+    }
+
+    .contact-card {
+      margin-top: 44px;
+      background: var(--bg-card);
+      border: 1px solid rgba(24, 23, 21, 0.08);
+      border-radius: var(--radius-card);
+      padding: 28px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 1rem;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .contact-card h3 {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .contact-card p {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 9px;
+      background: var(--ink-dark);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 9px;
+      background: #f7f6f2;
+      color: var(--ink-dark);
+      border: 1px solid rgba(24, 23, 21, 0.16);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .studio-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 40px;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      color: var(--ink-dark);
+      text-decoration: none;
+    }
+
+    @media (max-width: 960px) {
+      .editorial-top-row,
+      .editorial-bottom-cols {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .editorial-bottom-cols .spacer-col {
+        display: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .floating-nav {
+        padding: 10px 14px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero-metrics {
+        gap: 10px;
+      }
+      .metric-label {
+        min-width: auto;
+        font-size: 11px;
+      }
+      .editorial-container {
+        padding: 64px 22px;
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <a href="index.html" class="brand">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span id="brandName">Mortx Web Studio</span>
+
+  <!-- ================= HERO SECTION ================= -->
+  <header class="hero-stage">
+    <div class="sunlight-beams"></div>
+    <div class="wood-slats"></div>
+    <div class="studio-floor"></div>
+
+    <img id="heroCustomImg" class="hero-custom-bg" alt="Mortx Web Studio Workstation" />
+    <div id="heroCustomOverlay" class="hero-custom-overlay"></div>
+
+    <!-- Floating Glass Navigation -->
+    <nav class="floating-nav" aria-label="Primary Navigation">
+      <a class="brand-mark" href="index.html">
+        <svg class="brand-icon" viewBox="0 0 32 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M2 20L9.5 3L16 15.5L22.5 3L30 20H24.5L22 13.5L16 20L10 13.5L7.5 20H2Z" fill="white"/>
+        </svg>
+        <span id="navBrandName">Mortx Web Studio</span>
       </a>
-      <nav class="nav-links" aria-label="Main navigation">
+
+      <div class="nav-links">
         <a href="index.html">Home</a>
-        <a href="order.html">Order Yours</a>
-        <a href="description.html">How It Works</a>
-        <a href="about.html" class="active">About</a>
-      </nav>
+        <a class="active" href="about.html">About</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="description.html">Services</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <a class="nav-cta" href="order.html">Order Yours</a>
+    </nav>
+
+    <!-- Hero Headline -->
+    <div class="hero-copy-wrap">
+      <h1 class="hero-title" id="aboutHeroTitle">About Mortx<br />Web Studio.</h1>
+      <p class="hero-subtitle" id="aboutHeroLead">
+        We build clean, responsive websites with live content controls so creators, founders, and small brands can launch fast and update their work anytime.
+      </p>
+    </div>
+
+    <!-- Compact Studio Computer Workstation -->
+    <div class="workstation-stage" id="defaultWorkstation">
+      <svg class="workstation-svg" viewBox="0 0 760 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Studio computer workstation on warm wood desk">
+        <defs>
+          <linearGradient id="deskTopA" x1="0" y1="245" x2="760" y2="285" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#8b6645"/>
+            <stop offset="45%" stop-color="#a87e58"/>
+            <stop offset="100%" stop-color="#5d422b"/>
+          </linearGradient>
+          <linearGradient id="standA" x1="340" y1="180" x2="420" y2="252" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#a9a59e"/>
+            <stop offset="50%" stop-color="#e8e5df"/>
+            <stop offset="100%" stop-color="#8c877f"/>
+          </linearGradient>
+          <linearGradient id="screenA" x1="195" y1="24" x2="565" y2="195" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#27231f"/>
+            <stop offset="100%" stop-color="#12100e"/>
+          </linearGradient>
+        </defs>
+
+        <rect x="135" y="280" width="16" height="76" rx="3" fill="#2c1e13"/>
+        <rect x="609" y="280" width="16" height="76" rx="3" fill="#23170e"/>
+
+        <polygon points="95,248 665,248 705,270 55,270" fill="url(#deskTopA)"/>
+        <rect x="55" y="270" width="650" height="14" rx="3" fill="#47311f"/>
+
+        <path d="M352 186 L408 186 L416 250 L344 250 Z" fill="url(#standA)"/>
+        <ellipse cx="380" cy="252" rx="66" ry="5.5" fill="#d7d3cb"/>
+
+        <rect x="184" y="16" width="392" height="184" rx="13" fill="#141312" stroke="#c9c4bc" stroke-width="3.5"/>
+        <rect x="195" y="27" width="370" height="162" rx="7" fill="url(#screenA)"/>
+
+        <rect x="214" y="42" width="332" height="14" rx="7" fill="#ffffff" fill-opacity="0.1"/>
+        <rect x="214" y="66" width="188" height="106" rx="7" fill="#2c251e"/>
+        <rect x="228" y="82" width="120" height="9" rx="3" fill="#f9f8f5"/>
+        <rect x="228" y="98" width="150" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.6"/>
+        <rect x="228" y="110" width="128" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.6"/>
+        <rect x="228" y="132" width="76" height="20" rx="5" fill="#f7f6f2"/>
+
+        <rect x="412" y="66" width="134" height="106" rx="7" fill="#3a3026"/>
+        <rect x="426" y="82" width="90" height="8" rx="3" fill="#e6c896"/>
+        <rect x="426" y="100" width="104" height="5" rx="2.5" fill="#f9f8f5" fill-opacity="0.7"/>
+        <rect x="426" y="112" width="84" height="5" rx="2.5" fill="#f9f8f5" fill-opacity="0.7"/>
+        <rect x="426" y="138" width="96" height="20" rx="5" fill="#ffffff" fill-opacity="0.14"/>
+
+        <polygon points="278,256 452,256 458,263 272,263" fill="#e8e5df"/>
+        <polygon points="472,256 516,256 520,263 468,263" fill="#dcd8d0"/>
+      </svg>
+    </div>
+
+    <!-- Overlaid Metrics -->
+    <div class="hero-metrics">
+      <div class="metric-item">
+        <span class="metric-value">Fast</span>
+        <span class="metric-label">Clean Builds</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-value">Live</span>
+        <span class="metric-label">Firestore Sync</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-value">Direct</span>
+        <span class="metric-label">WhatsApp Support</span>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="sec">
-      <div class="wrap">
-        <span class="eyebrow">About</span>
-        <h1 id="aboutTitle">Mortx Web Studio</h1>
-        <p id="aboutLead" class="lead">
-          Focused on building clean, modern websites and live showcases without unnecessary bloat.
-        </p>
+  <!-- ================= EDITORIAL CONTENT ================= -->
+  <main class="editorial-container">
 
-        <div class="about-grid">
-          <article class="card">
-            <h2 id="whatWeDoTitle">What We Do</h2>
-            <p id="whatWeDoText">
-              We design and launch responsive websites, showcase pages, and custom builds tailored to what you want online.
-            </p>
-          </article>
-
-          <article class="card">
-            <h2 id="howWeDoTitle">How We Do It</h2>
-            <p id="howWeDoText">
-              We start with your idea and style preferences, configure pricing and options clearly, and wire up easy content updates.
-            </p>
-          </article>
+    <!-- 01 WHAT WE DO & HOW WE BUILD -->
+    <section class="editorial-section">
+      <div class="editorial-top-row">
+        <div class="section-index-wrap">
+          <span class="section-num">01</span>
+          <span class="section-tag">What We Do</span>
         </div>
 
-        <div class="contact-box">
-          <div>
-            <h2 id="contactTitle">Direct Contact</h2>
-            <p id="contactText">
-              Message Mortx Web Studio directly on WhatsApp (03313544552) for questions, custom requests, or orders.
-            </p>
-          </div>
-          <a id="contactWaBtn" href="https://wa.me/923313544552" target="_blank" rel="noopener noreferrer" class="btn">Message on WhatsApp</a>
+        <h2 class="editorial-headline" id="whatWeDoTitle">
+          Crafted websites with real control.
+        </h2>
+
+        <p class="editorial-side-note">
+          Focused on clarity, speed, and easy day-to-day updates for real people.
+        </p>
+      </div>
+
+      <div class="editorial-bottom-cols">
+        <div class="spacer-col"></div>
+        <div class="editorial-body-col">
+          <p id="whatWeDoBody">
+            Mortx Web Studio designs and builds dedicated websites for projects, portfolios, and growing brands—paired with an admin panel so you can update content yourself.
+          </p>
+        </div>
+        <div class="editorial-body-col">
+          <p id="howWeBuildBody">
+            We keep front-end code lightweight and structured, connect editable slots and pages to Cloud Firestore, and test layouts across mobile and desktop screens before handoff.
+          </p>
         </div>
       </div>
     </section>
 
-    <div class="wrap page-nav-line" aria-label="Page links">
-      <span>Pages:</span>
+    <!-- 02 DIRECT WHATSAPP CONTACT -->
+    <section class="editorial-section" id="contact">
+      <div class="editorial-top-row">
+        <div class="section-index-wrap">
+          <span class="section-num">02</span>
+          <span class="section-tag">Contact</span>
+        </div>
+
+        <h2 class="editorial-headline" id="contactTitle">
+          Start a conversation directly.
+        </h2>
+
+        <p class="editorial-side-note">
+          Have a question or ready to map out your website? Reach out directly on WhatsApp.
+        </p>
+      </div>
+
+      <div class="contact-card">
+        <div>
+          <h3>WhatsApp Direct Line</h3>
+          <p>Message <strong>+92 331 3544552</strong> (<code>03313544552</code>) for custom builds, edits, or questions.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn-dark" href="https://wa.me/923313544552?text=Hello%20Mortx%20Web%20Studio%2C%20I%20would%20like%20to%20connect%20about%20a%20website." target="_blank" rel="noopener noreferrer">
+            Message on WhatsApp
+          </a>
+          <a class="btn-outline" href="order.html">
+            Open Order Configurator
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+    <!-- ================= FOOTER ================= -->
+  <footer class="studio-footer">
+    <div>
+      <strong id="footerBrand" style="color: var(--ink-dark); font-weight: 500;">Mortx Web Studio</strong>
+      <span> — About &amp; Contact</span>
+    </div>
+    <div class="footer-links">
       <a href="index.html">Home</a>
       <a href="order.html">Order Yours</a>
       <a href="description.html">How It Works</a>
       <a href="about.html">About</a>
     </div>
-  </main>
-
-  <footer>
-    <div class="wrap foot-inner">
-      <span id="footerBrand">Mortx Web Studio</span>
-      <span id="footerSub">About &amp; Contact • 03313544552</span>
-    </div>
   </footer>
 
+  <!-- ================= FIREBASE LIVE SYNC ================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -318,38 +675,42 @@
       measurementId: "G-78YGE7CVVX"
     };
 
-    function setText(id, val) {
+    const setText = (id, val) => {
       const el = document.getElementById(id);
       if (el && typeof val === "string" && val.trim() !== "") {
-        el.textContent = val.trim();
+        el.textContent = val;
       }
-    }
+    };
 
     try {
       const app = initializeApp(firebaseConfig);
       const db = getFirestore(app);
       const snap = await getDoc(doc(db, "studio_content", "mortx-webstudio"));
+
       if (snap.exists()) {
         const d = snap.data();
-        const about = d.about && typeof d.about === "object" ? { ...d, ...d.about } : d;
-        setText("brandName", about.brandName);
-        setText("footerBrand", about.brandName);
-        setText("aboutTitle", about.aboutTitle || about.aboutLabel);
-        setText("aboutLead", about.aboutLead);
+        const about = d.about || d;
+
+        setText("navBrandName", about.brandName || d.brandName);
+        setText("footerBrand", about.brandName || d.brandName);
+        setText("aboutHeroTitle", about.aboutHeroTitle);
+        setText("aboutHeroLead", about.aboutHeroLead);
         setText("whatWeDoTitle", about.whatWeDoTitle);
-        setText("whatWeDoText", about.whatWeDoText);
-        setText("howWeDoTitle", about.howWeDoTitle);
-        setText("howWeDoText", about.howWeDoText);
+        setText("whatWeDoBody", about.whatWeDoBody);
+        setText("howWeBuildBody", about.howWeBuildBody);
         setText("contactTitle", about.contactTitle);
-        setText("contactText", about.contactText || about.aboutBody);
-        if (about.whatsapp) {
-          const digits = String(about.whatsapp).replace(/\D/g, "");
-          if (digits) {
-            document.getElementById("contactWaBtn").href = `https://wa.me/${digits}`;
-          }
+
+        if (d.heroImage && /^(https?:\/\/|data:image\/)/i.test(d.heroImage.trim())) {
+          const heroImg = document.getElementById("heroCustomImg");
+          heroImg.src = d.heroImage.trim();
+          heroImg.style.display = "block";
+          document.getElementById("heroCustomOverlay").style.display = "block";
+          document.getElementById("defaultWorkstation").style.visibility = "hidden";
         }
       }
-    } catch (_) {}
+    } catch (err) {
+      console.warn("Firestore read skipped on About page:", err);
+    }
   </script>
 </body>
 </html>
