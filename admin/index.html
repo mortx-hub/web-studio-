@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mortx Web Studio — Visual Admin Editor</title>
+  <title>Mortx Web Studio — Visual Admin Mirror</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -40,6 +40,7 @@
 
     #editorWorkspace { display: none; }
 
+    /* Login Gate */
     .login-gate {
       min-height: 100vh;
       display: flex;
@@ -104,6 +105,7 @@
     .login-submit:disabled { opacity: 0.6; cursor: not-allowed; }
     .login-error { margin-top: 12px; font-size: 12.5px; color: #b42318; min-height: 18px; }
 
+    /* Minimal Admin Bar */
     .admin-topbar {
       position: sticky;
       top: 0;
@@ -125,25 +127,8 @@
 
     .btn-save { padding: 8px 15px; border-radius: 8px; border: none; background: #ffffff; color: #181715; font-size: 12.5px; font-weight: 600; cursor: pointer; }
     .btn-logout { padding: 8px 13px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.24); background: transparent; color: #ffffff; font-size: 12.5px; cursor: pointer; }
-
-    .page-switcher-bar {
-      position: relative;
-      z-index: 45;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 20px;
-      background: #e9e5dc;
-      border-bottom: 1px solid rgba(24, 23, 21, 0.12);
-    }
-
-    .page-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-    .page-tab { padding: 7px 14px; border-radius: 8px; border: 1px solid rgba(24, 23, 21, 0.16); background: #f7f6f2; color: #181715; font-size: 12.5px; font-weight: 500; cursor: pointer; }
-    .page-tab.active { background: #181715; color: #ffffff; border-color: #181715; }
-    .page-hint { font-size: 12px; color: #6e6a63; }
-        .hero-stage {
+        /* Exact Website Hero & Sunlit Architectural Layout */
+    .hero-stage {
       position: relative;
       width: 100%;
       min-height: 760px;
@@ -198,6 +183,7 @@
     .hero-custom-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; display: none; }
     .hero-custom-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22, 18, 14, 0.48) 0%, rgba(22, 18, 14, 0.25) 50%, rgba(18, 14, 11, 0.78) 100%); z-index: 2; display: none; }
 
+    /* Floating Glass Navbar (Matches Website — Links Switch Admin Pages) */
     .floating-nav {
       position: relative;
       z-index: 10;
@@ -218,8 +204,22 @@
 
     .brand-mark { display: inline-flex; align-items: center; gap: 10px; color: #ffffff; font-weight: 500; font-size: 14px; letter-spacing: -0.02em; }
     .brand-icon { width: 24px; height: 18px; display: inline-block; }
-    .nav-links { display: flex; align-items: center; gap: 24px; }
-    .nav-links span { color: rgba(255, 255, 255, 0.84); font-size: 13px; font-weight: 400; }
+    .nav-links { display: flex; align-items: center; gap: 18px; }
+    .nav-page-btn {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.82);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 400;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 7px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-page-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.1); }
+    .nav-page-btn.active { color: #ffffff; font-weight: 600; background: rgba(255, 255, 255, 0.16); }
+
     .nav-cta { display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; background: #ffffff; color: var(--ink-dark); font-size: 13px; font-weight: 500; border-radius: 9px; white-space: nowrap; }
 
     .hero-copy-wrap { position: relative; z-index: 8; text-align: center; max-width: 680px; margin-top: 32px; padding: 0 12px; }
@@ -234,7 +234,7 @@
     .metric-item { display: flex; flex-direction: column; align-items: center; }
     .metric-value { font-size: clamp(1.75rem, 2.8vw, 2.3rem); font-weight: 400; letter-spacing: -0.03em; color: #ffffff; line-height: 1.1; }
     .metric-label { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.28); font-size: 12px; color: rgba(255, 255, 255, 0.85); min-width: 125px; }
-
+        /* Editorial Container & Grids */
     .editorial-container { max-width: 1180px; margin: 0 auto; padding: 80px 40px 80px; }
     .editorial-section { border-top: 1px solid var(--border-subtle); padding-top: 40px; margin-bottom: 76px; }
     .editorial-section:last-child { margin-bottom: 0; }
@@ -259,6 +259,7 @@
     .project-desc { font-size: 13px; line-height: 1.55; color: var(--ink-muted); margin-bottom: 14px; }
     .project-link, .preview-btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px 14px; border-radius: 8px; background: var(--ink-dark); color: #ffffff; font-size: 12.5px; font-weight: 500; }
 
+    /* Order Configurator Mirror */
     .config-grid { margin-top: 38px; display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 28px; align-items: start; }
     .config-stack { display: flex; flex-direction: column; gap: 22px; }
     .config-card, .summary-card { background: var(--bg-card); border-radius: var(--radius-card); padding: 24px; border: 1px solid rgba(24, 23, 21, 0.08); }
@@ -280,10 +281,38 @@
     .summary-row { display: flex; justify-content: space-between; gap: 12px; color: var(--ink-muted); }
     .summary-row strong { color: var(--ink-dark); font-weight: 500; text-align: right; }
 
+    /* Bottom Page Navigation Strip (Mirrors Website Footer Navigation) */
+    .bottom-page-strip {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 40px 44px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .bottom-strip-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .bottom-strip-btn {
+      padding: 9px 15px;
+      border-radius: 9px;
+      border: 1px solid rgba(24, 23, 21, 0.16);
+      background: #ffffff;
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .bottom-strip-btn.active { background: var(--ink-dark); color: #ffffff; border-color: var(--ink-dark); }
+
     .slot-toolbar { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
     .slot-toolbar-btn { padding: 9px 14px; border-radius: 9px; border: 1px solid rgba(24, 23, 21, 0.2); background: #ffffff; color: #181715; font-size: 12.5px; font-weight: 500; cursor: pointer; }
     .slot-toolbar-btn.danger { color: #b42318; border-color: rgba(180, 35, 24, 0.3); }
 
+    /* In-Place Editable Highlighting & Bottom Inspector */
     .editable-target { position: relative; cursor: pointer; outline: 1.5px dashed transparent; border-radius: 6px; transition: outline-color 0.15s ease, background-color 0.15s ease; }
     .editable-target:hover { outline-color: rgba(214, 158, 72, 0.85); background-color: rgba(214, 158, 72, 0.08); }
     .editable-target.selected-target { outline: 2px solid #e09f3e !important; background-color: rgba(224, 159, 62, 0.14) !important; }
@@ -309,19 +338,22 @@
 
     @media (max-width: 680px) {
       .hero-stage { min-height: 700px; padding: 18px 14px 36px; }
-      .nav-links { display: none; }
+      .nav-links { gap: 6px; flex-wrap: wrap; justify-content: center; }
+      .floating-nav { flex-wrap: wrap; justify-content: center; padding: 10px 12px; }
       .form-row-2, .choice-group, .toggle-list { grid-template-columns: 1fr; }
       .editorial-container { padding: 56px 18px 72px; }
+      .bottom-page-strip { padding: 22px 18px 36px; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Firebase Admin Login Gate -->
   <section class="login-gate" id="loginGate">
     <form class="login-card" id="adminLoginForm" action="javascript:void(0)" novalidate>
       <div class="login-eyebrow">Mortx Web Studio • Admin</div>
       <h1>Sign in to edit</h1>
-      <p>Enter your Firebase email and password to open the visual editor for all pages of your live website.</p>
+      <p>Enter your Firebase email and password to open the visual mirror of your live website.</p>
       <div class="login-field">
         <label for="loginEmail">Email</label>
         <input id="loginEmail" type="email" required autocomplete="email" placeholder="you@example.com" />
@@ -335,27 +367,18 @@
     </form>
   </section>
 
+  <!-- Visual Mirror Workspace -->
   <div id="editorWorkspace">
     <div class="admin-topbar">
       <div class="admin-status">
-        <span class="admin-pill">Visual Admin Mirror</span>
-        <span>Buttons, order actions &amp; links do not trigger here—tapping any item shows that you can change it.</span>
+        <span class="admin-pill">Admin Visual Mirror</span>
+        <span>Links &amp; buttons do not trigger actions—tap any item to edit it, then publish.</span>
       </div>
       <div class="admin-actions">
         <span id="saveFeedback" style="font-size: 12px; color: #f2c882;"></span>
         <button type="button" class="btn-save" id="publishChangesBtn">Publish Changes</button>
         <button type="button" class="btn-logout" id="logoutBtn">Sign Out</button>
       </div>
-    </div>
-
-    <div class="page-switcher-bar">
-      <div class="page-tabs" id="pageTabs">
-        <button type="button" class="page-tab active" data-page="home">Home (index.html)</button>
-        <button type="button" class="page-tab" data-page="order">Order &amp; Calculator (order.html)</button>
-        <button type="button" class="page-tab" data-page="services">How It Works (description.html)</button>
-        <button type="button" class="page-tab" data-page="about">About (about.html)</button>
-      </div>
-      <div class="page-hint" id="activePageHint">Editing: Home Page (index.html)</div>
     </div>
 
     <header class="hero-stage">
@@ -366,7 +389,7 @@
       <img id="heroCustomImg" class="hero-custom-bg" alt="Custom Studio Workstation" />
       <div id="heroCustomOverlay" class="hero-custom-overlay"></div>
 
-      <nav class="floating-nav" aria-label="Preview Navigation">
+      <nav class="floating-nav" aria-label="Website Page Switcher">
         <div class="brand-mark editable-target" data-path="brandName" data-label="Brand Name (You can change this)">
           <svg class="brand-icon" viewBox="0 0 32 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M2 20L9.5 3L16 15.5L22.5 3L30 20H24.5L22 13.5L16 20L10 13.5L7.5 20H2Z" fill="white"/>
@@ -374,11 +397,11 @@
           <span id="previewBrandName">Mortx Web Studio</span>
         </div>
 
-        <div class="nav-links">
-          <span>Home</span>
-          <span>Order Yours</span>
-          <span>How It Works</span>
-          <span>About</span>
+        <div class="nav-links" id="topPageNav">
+          <button type="button" class="nav-page-btn active" data-page="home">Home</button>
+          <button type="button" class="nav-page-btn" data-page="order">Order Yours</button>
+          <button type="button" class="nav-page-btn" data-page="services">How It Works</button>
+          <button type="button" class="nav-page-btn" data-page="about">About</button>
         </div>
 
         <div class="nav-cta editable-target" id="previewNavCta" data-path="secondaryCtaLabel" data-href-path="secondaryCtaHref" data-label="Top Button (You can change this — doesn't navigate)">
@@ -389,7 +412,7 @@
       <div class="hero-copy-wrap" id="heroPageCopy"></div>
 
       <div class="workstation-stage editable-target" id="previewWorkstation" data-image-path="heroImage" data-label="Hero Computer Workstation Image (You can change this)">
-        <svg class="workstation-svg" viewBox="0 0 760 430" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Studio computer workstation">
+        <svg id="defaultWorkstation" class="workstation-svg" viewBox="0 0 760 430" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Studio computer workstation">
           <defs>
             <linearGradient id="deskTopAdm" x1="0" y1="290" x2="760" y2="335" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#8b6645"/>
@@ -430,6 +453,16 @@
     </header>
 
     <main class="editorial-container" id="pageBodyContainer"></main>
+
+    <footer class="bottom-page-strip">
+      <div style="font-size: 13px; color: var(--ink-muted);" id="footerStatusLabel">Editing: Home Page (index.html)</div>
+      <div class="bottom-strip-links" id="bottomPageNav">
+        <button type="button" class="bottom-strip-btn active" data-page="home">Home (index.html)</button>
+        <button type="button" class="bottom-strip-btn" data-page="order">Order Yours (order.html)</button>
+        <button type="button" class="bottom-strip-btn" data-page="services">How It Works (description.html)</button>
+        <button type="button" class="bottom-strip-btn" data-page="about">About (about.html)</button>
+      </div>
+    </footer>
 
     <aside class="inspector-bar" id="inspectorBar">
       <div class="inspector-head">
@@ -590,7 +623,6 @@
 
     let state = cloneState(DEFAULT_STATE);
     let activePage = "home";
-    let selectedSpec = null;
 
     const getByPath = (obj, path) => {
       if (!path) return undefined;
@@ -645,27 +677,34 @@
     }
 
     function renderSharedHero() {
-      document.getElementById("previewBrandName").textContent = state.brandName || "Mortx Web Studio";
-      document.getElementById("previewNavCta").textContent = state.secondaryCtaLabel || "Order Yours";
+      const brandEl = document.getElementById("previewBrandName");
+      const navCtaEl = document.getElementById("previewNavCta");
+      if (brandEl) brandEl.textContent = state.brandName || "Mortx Web Studio";
+      if (navCtaEl) navCtaEl.textContent = state.secondaryCtaLabel || "Order Yours";
 
       const heroImg = document.getElementById("heroCustomImg");
       const heroOverlay = document.getElementById("heroCustomOverlay");
       const defaultWs = document.getElementById("defaultWorkstation");
 
       if (state.heroImage && /^(https?:\/\/|data:image\/)/i.test(state.heroImage.trim())) {
-        heroImg.src = state.heroImage.trim();
-        heroImg.style.display = "block";
-        heroOverlay.style.display = "block";
-        defaultWs.style.visibility = "hidden";
+        if (heroImg) {
+          heroImg.src = state.heroImage.trim();
+          heroImg.style.display = "block";
+        }
+        if (heroOverlay) heroOverlay.style.display = "block";
+        if (defaultWs) defaultWs.style.visibility = "hidden";
       } else {
-        heroImg.removeAttribute("src");
-        heroImg.style.display = "none";
-        heroOverlay.style.display = "none";
-        defaultWs.style.visibility = "visible";
+        if (heroImg) {
+          heroImg.removeAttribute("src");
+          heroImg.style.display = "none";
+        }
+        if (heroOverlay) heroOverlay.style.display = "none";
+        if (defaultWs) defaultWs.style.visibility = "visible";
       }
 
       const copyWrap = document.getElementById("heroPageCopy");
       const metricsWrap = document.getElementById("heroPageMetrics");
+      if (!copyWrap || !metricsWrap) return;
 
       if (activePage === "home") {
         copyWrap.innerHTML = `
@@ -715,6 +754,7 @@
     }
           function renderPageBody() {
       const bodyEl = document.getElementById("pageBodyContainer");
+      if (!bodyEl) return;
 
       if (activePage === "home") {
         const slotsHtml = (state.slots || []).map((slot, idx) => {
@@ -812,13 +852,13 @@
               <div class="config-stack">
                 <div class="config-card">
                   <h3>1. Project Details &amp; Lighting Mood</h3>
-                  <p class="config-sub">Client inputs stay non-submitting in preview; tap WhatsApp number in summary to edit target.</p>
+                  <p class="config-sub">Client inputs do not submit here—tap WhatsApp number in summary to edit target.</p>
                   <div class="form-row-2">
-                    <div><span class="mock-label">Your Name</span><div class="mock-box">Client name input (Preview)</div></div>
-                    <div><span class="mock-label">Brand / Website Name</span><div class="mock-box">Brand name input (Preview)</div></div>
+                    <div><span class="mock-label">Your Name</span><div class="mock-box">Client name input</div></div>
+                    <div><span class="mock-label">Brand / Website Name</span><div class="mock-box">Brand name input</div></div>
                   </div>
                   <div><span class="mock-label">Lighting Mood</span><div class="mock-box">Warm Sunlit Studio / Bright Daylight / Golden Glow / Soft Amber</div></div>
-                  <div style="margin-top: 12px;"><span class="mock-label">What Do You Want Built?</span><div class="mock-box">Project requirements box (Preview)</div></div>
+                  <div style="margin-top: 12px;"><span class="mock-label">What Do You Want Built?</span><div class="mock-box">Project requirements box</div></div>
                 </div>
 
                 <div class="config-card">
@@ -918,149 +958,152 @@
 
       bindSlotButtons();
       bindEditableTargets();
-          }
-          function openInspectorFor(el) {
-      document.querySelectorAll(".selected-target").forEach((n) => n.classList.remove("selected-target"));
-      el.classList.add("selected-target");
+                                             }
+          let selectedElement = null;
 
-      const path = el.dataset.path || "";
-      const imagePath = el.dataset.imagePath || "";
-      const hrefPath = el.dataset.hrefPath || "";
-      const multiline = el.dataset.multiline === "1";
-      const isNum = el.dataset.num === "1";
-      const label = el.dataset.label || "You can change this";
-
-      selectedSpec = { path, imagePath, hrefPath, multiline, isNum };
-
+    function openInspectorFor(el) {
       const bar = document.getElementById("inspectorBar");
       const titleEl = document.getElementById("inspectorTitle");
       const fieldsEl = document.getElementById("inspectorFields");
+      if (!bar || !titleEl || !fieldsEl) return;
+
+      if (selectedElement && selectedElement !== el) {
+        selectedElement.classList.remove("selected-target");
+      }
+      selectedElement = el;
+      el.classList.add("selected-target");
+
+      const label = el.dataset.label || "You can change this";
+      const path = el.dataset.path || "";
+      const imagePath = el.dataset.imagePath || "";
+      const hrefPath = el.dataset.hrefPath || "";
+      const isMultiline = el.dataset.multiline === "1";
+      const isNum = el.dataset.num === "1";
 
       titleEl.textContent = label;
       fieldsEl.innerHTML = "";
 
-      if (path) {
-        const currentVal = getByPath(state, path) ?? "";
-        const wrap = document.createElement("div");
-        wrap.className = "insp-field";
-        wrap.innerHTML = `<label>Edit Value (${escapeHtml(path)})</label>`;
-
-        const inputEl = multiline ? document.createElement("textarea") : document.createElement("input");
-        if (!multiline) {
-          inputEl.type = isNum ? "number" : "text";
-          if (isNum) inputEl.step = "any";
-        }
-        inputEl.value = currentVal;
-
-        inputEl.addEventListener("input", () => {
-          const nextVal = isNum ? Number(inputEl.value) : inputEl.value;
-          setByPath(state, path, nextVal);
-
-          if (path.endsWith(".delta")) {
-            const parentObj = getByPath(state, path.replace(/\.delta$/, ""));
-            if (parentObj && typeof parentObj === "object") {
-              const num = Number(inputEl.value) || 0;
-              parentObj.deltaText = num >= 0 ? `+$${num}` : `-$${Math.abs(num)}`;
-            }
-          } else if (path.endsWith(".mult")) {
-            const parentObj = getByPath(state, path.replace(/\.mult$/, ""));
-            if (parentObj && typeof parentObj === "object") {
-              const num = Number(inputEl.value) || 1;
-              parentObj.metaText = `${num}x`;
-            }
-          }
-
-          renderSharedHero();
-          renderPageBody();
-          const reEl = document.querySelector(`[data-path="${CSS.escape(path)}"]`);
-          if (reEl) reEl.classList.add("selected-target");
-        });
-
-        wrap.appendChild(inputEl);
-        fieldsEl.appendChild(wrap);
-      }
-
-      if (hrefPath) {
-        const hrefVal = getByPath(state, hrefPath) ?? "";
-        const hrefWrap = document.createElement("div");
-        hrefWrap.className = "insp-field";
-        hrefWrap.innerHTML = `<label>Button Link URL (${escapeHtml(hrefPath)})</label>`;
-        const hrefInput = document.createElement("input");
-        hrefInput.type = "text";
-        hrefInput.value = hrefVal;
-        hrefInput.addEventListener("input", () => setByPath(state, hrefPath, hrefInput.value));
-        hrefWrap.appendChild(hrefInput);
-        fieldsEl.appendChild(hrefWrap);
-      }
-
       if (imagePath) {
-        const imgVal = getByPath(state, imagePath) ?? "";
-        const imgWrap = document.createElement("div");
-        imgWrap.className = "insp-field";
-        imgWrap.innerHTML = `<label>Image URL or Gallery Upload (${escapeHtml(imagePath)})</label>`;
-
+        const currentImgVal = String(getByPath(state, imagePath) || "");
+        const urlWrap = document.createElement("div");
+        urlWrap.className = "insp-field";
+        const urlLbl = document.createElement("label");
+        urlLbl.textContent = "Image URL (or upload a photo from your gallery)";
         const urlInput = document.createElement("input");
         urlInput.type = "text";
-        urlInput.placeholder = "Paste image URL or pick from gallery";
-        urlInput.value = imgVal;
+        urlInput.value = currentImgVal;
+        urlInput.placeholder = "https://... or choose photo below";
+        urlInput.addEventListener("input", () => {
+          setByPath(state, imagePath, urlInput.value);
+          renderSharedHero();
+          renderPageBody();
+          reselectByPath(path, imagePath);
+        });
+        urlWrap.append(urlLbl, urlInput);
 
-        const galleryRow = document.createElement("div");
-        galleryRow.className = "insp-gallery-row";
-        galleryRow.style.marginTop = "8px";
-
-        const galleryBtn = document.createElement("button");
-        galleryBtn.type = "button";
-        galleryBtn.className = "insp-gallery-btn";
-        galleryBtn.textContent = "Pick from Gallery";
+        const galWrap = document.createElement("div");
+        galWrap.className = "insp-field";
+        const galLbl = document.createElement("label");
+        galLbl.textContent = "Device Photo Gallery";
+        const galRow = document.createElement("div");
+        galRow.className = "insp-gallery-row";
 
         const fileInput = document.createElement("input");
         fileInput.type = "file";
         fileInput.accept = "image/*";
         fileInput.style.display = "none";
 
+        const pickBtn = document.createElement("button");
+        pickBtn.type = "button";
+        pickBtn.className = "insp-gallery-btn";
+        pickBtn.textContent = "Choose Photo from Gallery";
+        pickBtn.addEventListener("click", () => fileInput.click());
+
         const noteSpan = document.createElement("span");
         noteSpan.className = "insp-note";
-        noteSpan.textContent = "Auto-compressed for Firestore";
-
-        urlInput.addEventListener("input", () => {
-          setByPath(state, imagePath, urlInput.value.trim());
-          renderSharedHero();
-          renderPageBody();
-        });
-
-        galleryBtn.addEventListener("click", () => fileInput.click());
+        noteSpan.textContent = "Compressed automatically for Firestore.";
 
         fileInput.addEventListener("change", async () => {
           const file = fileInput.files && fileInput.files[0];
-          fileInput.value = "";
           if (!file) return;
-          if (!file.type.startsWith("image/")) {
-            noteSpan.textContent = "Choose an image file.";
-            return;
-          }
-          noteSpan.textContent = "Compressing...";
+          noteSpan.textContent = "Compressing photo...";
           try {
             const compressed = await compressGalleryImage(file);
             setByPath(state, imagePath, compressed);
             urlInput.value = compressed;
             renderSharedHero();
             renderPageBody();
-            const kb = Math.round((compressed.length * 3) / 4 / 1024);
-            noteSpan.textContent = `Ready (~${kb} KB). Tap Publish Changes.`;
+            reselectByPath(path, imagePath);
+            noteSpan.textContent = "Photo updated in preview.";
           } catch (err) {
-            noteSpan.textContent = err.message || "Image failed.";
+            noteSpan.textContent = err.message || "Could not load photo.";
           }
         });
 
-        imgWrap.appendChild(urlInput);
-        imgWrap.appendChild(galleryRow);
-        galleryRow.appendChild(galleryBtn);
-        galleryRow.appendChild(fileInput);
-        galleryRow.appendChild(noteSpan);
-        fieldsEl.appendChild(imgWrap);
+        galRow.append(pickBtn, fileInput, noteSpan);
+        galWrap.append(galLbl, galRow);
+        fieldsEl.append(urlWrap, galWrap);
+      } else if (path) {
+        const textWrap = document.createElement("div");
+        textWrap.className = "insp-field";
+        const textLbl = document.createElement("label");
+        textLbl.textContent = "You can change this value";
+        let inputEl;
+        if (isMultiline) {
+          inputEl = document.createElement("textarea");
+        } else {
+          inputEl = document.createElement("input");
+          inputEl.type = isNum ? "number" : "text";
+          if (isNum) inputEl.step = "any";
+        }
+        const rawVal = getByPath(state, path);
+        inputEl.value = rawVal !== undefined && rawVal !== null ? String(rawVal) : "";
+
+        inputEl.addEventListener("input", () => {
+          const val = isNum ? Number(inputEl.value) : inputEl.value;
+          setByPath(state, path, val);
+          renderSharedHero();
+          renderPageBody();
+          reselectByPath(path, imagePath);
+        });
+
+        textWrap.append(textLbl, inputEl);
+        fieldsEl.append(textWrap);
+      }
+
+      if (hrefPath) {
+        const hrefWrap = document.createElement("div");
+        hrefWrap.className = "insp-field";
+        const hrefLbl = document.createElement("label");
+        hrefLbl.textContent = "Target Link (e.g. order.html — navigation disabled in preview)";
+        const hrefInput = document.createElement("input");
+        hrefInput.type = "text";
+        hrefInput.value = String(getByPath(state, hrefPath) || "");
+        hrefInput.addEventListener("input", () => {
+          setByPath(state, hrefPath, hrefInput.value);
+        });
+        hrefWrap.append(hrefLbl, hrefInput);
+        fieldsEl.append(hrefWrap);
       }
 
       bar.classList.add("open");
+    }
+
+    function reselectByPath(path, imagePath) {
+      const selector = imagePath
+        ? `.editable-target[data-image-path="${imagePath}"]`
+        : path
+        ? `.editable-target[data-path="${path}"]`
+        : "";
+      if (!selector) return;
+      const nextEl = document.querySelector(selector);
+      if (nextEl) {
+        if (selectedElement && selectedElement !== nextEl) {
+          selectedElement.classList.remove("selected-target");
+        }
+        selectedElement = nextEl;
+        nextEl.classList.add("selected-target");
+      }
     }
 
     function bindEditableTargets() {
@@ -1076,167 +1119,159 @@
     function bindSlotButtons() {
       const addBtn = document.getElementById("addSlotBtn");
       const remBtn = document.getElementById("removeLastSlotBtn");
-
       if (addBtn) {
         addBtn.addEventListener("click", () => {
-          const nextNum = state.slots.length + 1;
+          const nextNum = (state.slots?.length || 0) + 1;
+          state.slots = state.slots || [];
           state.slots.push({
             meta: `Slot ${String(nextNum).padStart(2, "0")}`,
             title: `Website Slot ${String(nextNum).padStart(2, "0")}`,
-            desc: "New project slot ready to customize.",
+            desc: "New project slot ready for your title, link, or photo.",
             image: "",
             url: ""
           });
           renderPageBody();
         });
       }
-
       if (remBtn) {
         remBtn.addEventListener("click", () => {
-          if (state.slots.length > 1) {
+          if ((state.slots?.length || 0) > 1) {
             state.slots.pop();
             renderPageBody();
           }
         });
       }
-      }
-          document.getElementById("closeInspectorBtn").addEventListener("click", () => {
-      document.getElementById("inspectorBar").classList.remove("open");
-      document.querySelectorAll(".selected-target").forEach((n) => n.classList.remove("selected-target"));
-      selectedSpec = null;
-    });
-
-    document.querySelectorAll("#pageTabs .page-tab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        document.querySelectorAll("#pageTabs .page-tab").forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-        activePage = tab.dataset.page || "home";
-        const labels = {
-          home: "Editing: Home Page (index.html)",
-          order: "Editing: Order & Calculator (order.html)",
-          services: "Editing: How It Works (description.html)",
-          about: "Editing: About Page (about.html)"
-        };
-        document.getElementById("activePageHint").textContent = labels[activePage] || "Editing";
-        renderSharedHero();
-        renderPageBody();
-      });
-    });
-
-    function mergeDocData(raw) {
-      const d = raw || {};
-      return {
-        ...cloneState(DEFAULT_STATE),
-        ...d,
-        homeLabels: { ...DEFAULT_STATE.homeLabels, ...(d.homeLabels || {}) },
-        slots: Array.isArray(d.slots) && d.slots.length ? cloneState(d.slots) : cloneState(DEFAULT_STATE.slots),
-        orderPage: {
-          ...DEFAULT_STATE.orderPage,
-          ...(d.orderPage || d.order || {}),
-          styles: Array.isArray(d.orderPage?.styles) && d.orderPage.styles.length
-            ? cloneState(d.orderPage.styles)
-            : cloneState(DEFAULT_STATE.orderPage.styles),
-          backends: Array.isArray(d.orderPage?.backends) && d.orderPage.backends.length
-            ? cloneState(d.orderPage.backends)
-            : cloneState(DEFAULT_STATE.orderPage.backends),
-          addons: Array.isArray(d.orderPage?.addons) && d.orderPage.addons.length
-            ? cloneState(d.orderPage.addons)
-            : cloneState(DEFAULT_STATE.orderPage.addons)
-        },
-        descriptionPage: { ...DEFAULT_STATE.descriptionPage, ...(d.descriptionPage || d.description || {}) },
-        aboutPage: { ...DEFAULT_STATE.aboutPage, ...(d.aboutPage || d.about || {}) }
-      };
     }
 
-    async function loadStudioState() {
-      const feedback = document.getElementById("saveFeedback");
-      feedback.textContent = "Loading live content...";
+    function switchPage(page) {
+      activePage = page;
+      document.querySelectorAll(".nav-page-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.page === page);
+      });
+      document.querySelectorAll(".bottom-strip-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.page === page);
+      });
+      const labels = {
+        home: "Editing: Home Page (index.html)",
+        order: "Editing: Order Page (order.html)",
+        services: "Editing: How It Works Page (description.html)",
+        about: "Editing: About Page (about.html)"
+      };
+      const footerLbl = document.getElementById("footerStatusLabel");
+      if (footerLbl) footerLbl.textContent = labels[page] || labels.home;
+
+      const inspBar = document.getElementById("inspectorBar");
+      if (inspBar) inspBar.classList.remove("open");
+      selectedElement = null;
+
       renderSharedHero();
       renderPageBody();
+    }
+
+    document.querySelectorAll("[data-page]").forEach((btn) => {
+      btn.addEventListener("click", () => switchPage(btn.dataset.page));
+    });
+
+    document.getElementById("closeInspectorBtn")?.addEventListener("click", () => {
+      const bar = document.getElementById("inspectorBar");
+      if (bar) bar.classList.remove("open");
+      if (selectedElement) {
+        selectedElement.classList.remove("selected-target");
+        selectedElement = null;
+      }
+    });
+
+    async function loadStudioContent() {
+      const feedback = document.getElementById("saveFeedback");
       try {
         const snap = await getDoc(DOC_REF);
-        state = snap.exists() ? mergeDocData(snap.data()) : cloneState(DEFAULT_STATE);
-        feedback.textContent = snap.exists() ? "Synced with Cloud Firestore" : "Ready with defaults";
+        if (snap.exists()) {
+          const data = snap.data() || {};
+          state = {
+            ...cloneState(DEFAULT_STATE),
+            ...data,
+            homeLabels: { ...cloneState(DEFAULT_STATE.homeLabels), ...(data.homeLabels || {}) },
+            slots: Array.isArray(data.slots) && data.slots.length ? data.slots : cloneState(DEFAULT_STATE.slots),
+            orderPage: { ...cloneState(DEFAULT_STATE.orderPage), ...(data.orderPage || {}) },
+            descriptionPage: { ...cloneState(DEFAULT_STATE.descriptionPage), ...(data.descriptionPage || {}) },
+            aboutPage: { ...cloneState(DEFAULT_STATE.aboutPage), ...(data.aboutPage || {}) }
+          };
+          if (feedback) feedback.textContent = "Loaded published content.";
+        } else {
+          state = cloneState(DEFAULT_STATE);
+          if (feedback) feedback.textContent = "Using studio defaults (not yet published).";
+        }
       } catch (err) {
-        state = cloneState(DEFAULT_STATE);
-        feedback.textContent = "Using defaults (" + err.message + ")";
+        console.error(err);
+        if (feedback) feedback.textContent = "Could not load Firestore content.";
       }
       renderSharedHero();
       renderPageBody();
     }
 
-    document.getElementById("publishChangesBtn").addEventListener("click", async () => {
-      const feedback = document.getElementById("saveFeedback");
+    document.getElementById("publishChangesBtn")?.addEventListener("click", async () => {
       const btn = document.getElementById("publishChangesBtn");
-      const payload = {
-        ...state,
-        order: state.orderPage,
-        description: state.descriptionPage,
-        about: state.aboutPage,
-        updatedAt: new Date().toISOString()
-      };
-
-      const approxBytes = new TextEncoder().encode(JSON.stringify(payload)).length;
-      if (approxBytes > 950000) {
-        feedback.textContent = `Size (${Math.round(approxBytes / 1024)} KB) exceeds 950 KB limit. Pick a smaller image.`;
+      const feedback = document.getElementById("saveFeedback");
+      if (!auth.currentUser) {
+        if (feedback) feedback.textContent = "Please sign in first.";
         return;
       }
-
-      btn.disabled = true;
-      btn.textContent = "Publishing...";
-      feedback.textContent = "Saving to Firestore...";
-
+      if (btn) btn.disabled = true;
+      if (feedback) feedback.textContent = "Publishing...";
       try {
-        await setDoc(DOC_REF, payload, { merge: true });
-        feedback.textContent = `Published! (${Math.round(approxBytes / 1024)} KB)`;
+        await setDoc(DOC_REF, state, { merge: true });
+        if (feedback) feedback.textContent = "Published to live site!";
       } catch (err) {
-        feedback.textContent = "Publish error: " + err.message;
+        console.error(err);
+        if (feedback) feedback.textContent = err.message || "Publish failed.";
       } finally {
-        btn.disabled = false;
-        btn.textContent = "Publish Changes";
+        if (btn) btn.disabled = false;
       }
     });
 
     const loginForm = document.getElementById("adminLoginForm");
-    const loginError = document.getElementById("loginError");
-    const loginBtn = document.getElementById("loginBtn");
-
-    loginForm.addEventListener("submit", async (e) => {
+    loginForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
-      loginError.textContent = "";
-      const email = document.getElementById("loginEmail").value.trim();
-      const password = document.getElementById("loginPassword").value;
-
-      loginBtn.disabled = true;
-      loginBtn.textContent = "Signing In...";
-
+      e.stopPropagation();
+      const email = document.getElementById("loginEmail")?.value?.trim() || "";
+      const password = document.getElementById("loginPassword")?.value || "";
+      const errEl = document.getElementById("loginError");
+      const loginBtn = document.getElementById("loginBtn");
+      if (errEl) errEl.textContent = "";
+      if (loginBtn) loginBtn.disabled = true;
       try {
         await setPersistence(auth, browserLocalPersistence);
         await signInWithEmailAndPassword(auth, email, password);
       } catch (err) {
-        loginError.textContent = err.message || "Authentication failed.";
+        if (errEl) errEl.textContent = err.message || "Sign-in failed.";
       } finally {
-        loginBtn.disabled = false;
-        loginBtn.textContent = "Sign In";
+        if (loginBtn) loginBtn.disabled = false;
       }
+      return false;
     });
 
-    document.getElementById("logoutBtn").addEventListener("click", async () => {
-      await signOut(auth);
+    document.getElementById("logoutBtn")?.addEventListener("click", async () => {
+      try {
+        await signOut(auth);
+      } catch (err) {
+        console.error(err);
+      }
     });
 
     onAuthStateChanged(auth, async (user) => {
       const gate = document.getElementById("loginGate");
       const workspace = document.getElementById("editorWorkspace");
       if (user) {
-        gate.style.display = "none";
-        workspace.style.display = "block";
-        await loadStudioState();
+        if (gate) gate.style.display = "none";
+        if (workspace) workspace.style.display = "block";
+        bindEditableTargets();
+        await loadStudioContent();
       } else {
-        workspace.style.display = "none";
-        gate.style.display = "flex";
+        if (workspace) workspace.style.display = "none";
+        if (gate) gate.style.display = "flex";
       }
     });
   </script>
 </body>
 </html>
+  
