@@ -573,6 +573,16 @@
     }
 
     @media (max-width: 680px) {
+      .hero-stage {
+        min-height: 600px;
+        padding: 16px 14px 32px;
+      }
+
+      .wood-slats {
+        width: 24%;
+        min-width: 96px;
+      }
+
       .floating-nav {
         padding: 8px 8px 8px 14px;
       }
@@ -581,16 +591,87 @@
         display: none;
       }
 
+      .hero-copy-wrap {
+        margin-top: 20px;
+        padding: 0 4px;
+      }
+
+      .hero-subtitle {
+        font-size: 13.5px;
+        line-height: 1.55;
+      }
+
+      .workstation-stage {
+        max-width: 100%;
+        margin: 14px auto 4px;
+      }
+
+      .workstation-svg {
+        max-width: 310px;
+      }
+
+      .hero-metrics {
+        gap: 10px;
+        padding-top: 12px;
+      }
+
+      .metric-value {
+        font-size: 1.35rem;
+      }
+
+      .metric-label {
+        min-width: 0;
+        width: 100%;
+        font-size: 10.5px;
+        padding-top: 6px;
+        margin-top: 6px;
+      }
+
+      .editorial-container {
+        padding: 48px 16px 60px;
+      }
+
+      .editorial-top-row {
+        gap: 14px;
+        padding-top: 28px;
+        margin-bottom: 28px;
+      }
+
+      .config-card,
+      .summary-card {
+        padding: 18px;
+        border-radius: 14px;
+      }
+
       .form-row-2,
       .choice-group,
       .toggle-list {
         grid-template-columns: 1fr;
       }
 
-      .editorial-container,
+      .choice-btn,
+      .toggle-item {
+        width: 100%;
+        min-height: 46px;
+      }
+
+      .summary-total {
+        font-size: 34px;
+      }
+
+      .whatsapp-btn {
+        min-height: 46px;
+      }
+
       .studio-footer {
-        padding-left: 20px;
-        padding-right: 20px;
+        padding: 22px 16px 44px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .footer-links {
+        gap: 14px;
       }
     }
   </style>
@@ -826,8 +907,7 @@
       </aside>
     </div>
   </main>
-
-  <footer class="studio-footer">
+    <footer class="studio-footer">
     <div>
       <strong id="footerBrand" style="color: var(--ink-dark); font-weight: 500;">Mortx Web Studio</strong>
       <span> — Custom Website Configurator</span>
