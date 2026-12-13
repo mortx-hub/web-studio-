@@ -640,6 +640,117 @@
       min-height: 18px;
     }
 
+    /* Step 2: Downloaded Image Preview & Send to WhatsApp Section */
+    .order-send-section {
+      margin-top: 34px;
+      background: var(--bg-sheet);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      display: none;
+    }
+
+    .order-send-section.is-visible {
+      display: block;
+    }
+
+    .order-send-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .order-send-step {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .order-send-head h3 {
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink-dark);
+    }
+
+    .order-send-head p {
+      font-size: 13px;
+      line-height: 1.58;
+      color: var(--ink-muted);
+      margin-top: 6px;
+      max-width: 620px;
+    }
+
+    .order-send-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-secondary-outline {
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(24, 23, 21, 0.22);
+      background: var(--bg-paper);
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-secondary-outline:hover {
+      border-color: var(--ink-dark);
+    }
+
+    .btn-send-whatsapp {
+      padding: 13px 22px;
+      border-radius: 10px;
+      border: none;
+      background: var(--ink-dark);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-send-whatsapp:hover {
+      opacity: 0.92;
+    }
+
+    .order-preview-frame {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .order-preview-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid rgba(24, 23, 21, 0.12);
+      background: var(--bg-paper);
+    }
+
+    .order-send-caption {
+      margin-top: 14px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
     .studio-footer {
       max-width: 1180px;
       margin: 0 auto;
@@ -730,13 +841,16 @@
       }
 
       .tier-card,
-      .brief-panel {
+      .brief-panel,
+      .order-send-section {
         padding: 18px;
         border-radius: 14px;
       }
 
       .add-page-btn,
-      .wa-order-btn {
+      .wa-order-btn,
+      .btn-secondary-outline,
+      .btn-send-whatsapp {
         width: 100%;
         min-height: 44px;
       }
@@ -785,7 +899,7 @@
     <div class="hero-copy-wrap">
       <h1 class="hero-title" id="orderHeroTitle">Base Web or<br />Pro Web</h1>
       <p class="hero-subtitle" id="orderHeroSub">
-        Fixed $75 Base Web up to 4 pages or $150 Pro Web up to 8 pages with elevated pro craft—fill out your brief and tap Order in WhatsApp to send your styled image.
+        Fixed $75 Base Web up to 4 pages or $150 Pro Web up to 8 pages with elevated pro craft—fill out your brief, tap Download Order, then review your image below and tap Send to WhatsApp.
       </p>
     </div>
 
@@ -851,7 +965,7 @@
       </div>
       <h2 class="editorial-headline" id="orderSectionHeadline">Pick Base Web or Pro Web and write your vision freely.</h2>
       <p class="editorial-side-note" id="orderSideNote">
-        Fixed $75 Base Web or $150 Pro Web with open writing bars, on-demand page sections, and a styled image sent straight through WhatsApp.
+        Fixed $75 Base Web or $150 Pro Web with open writing bars, on-demand page sections, and a two-step download and WhatsApp handoff.
       </p>
     </div>
 
@@ -956,12 +1070,37 @@
         <div class="submit-summary" id="submitSummaryText">
           Selected: <strong>Base Web ($75)</strong> • Pages added: <strong id="summaryPageCount">0 / 4</strong>
         </div>
-        <button type="submit" class="wa-order-btn" id="sendWhatsappSheetBtn">Order in WhatsApp</button>
+        <button type="submit" class="wa-order-btn" id="downloadOrderBtn">Download Order</button>
       </div>
       <div class="wa-status-note" id="waSheetStatus"></div>
     </form>
+
+    <section class="order-send-section" id="orderSendSection" aria-live="polite" aria-label="Order Image Preview and WhatsApp Send">
+      <div class="order-send-head">
+        <div>
+          <div class="order-send-step">Step 2 • Preview &amp; Send</div>
+          <h3>Your order image is ready</h3>
+          <p id="orderSendInstructions">
+            Review your styled order image below. It has already been downloaded—tap <strong>Send to WhatsApp</strong> to share it directly or open WhatsApp with your order note.
+          </p>
+        </div>
+        <div class="order-send-actions">
+          <button type="button" class="btn-secondary-outline" id="downloadAgainBtn">Download Again</button>
+          <button type="button" class="btn-send-whatsapp" id="sendToWhatsappBtn">Send to WhatsApp</button>
+        </div>
+      </div>
+
+      <div class="order-preview-frame">
+        <img id="generatedOrderPreviewImg" class="order-preview-img" alt="Generated website order summary image" />
+      </div>
+
+      <p class="order-send-caption" id="orderSendCaption">
+        File: order-summary-order.png • If WhatsApp opens as a chat link on desktop or browser without direct file sharing, attach the downloaded PNG image from your downloads folder.
+      </p>
+    </section>
   </main>
-    <footer class="studio-footer">
+
+  <footer class="studio-footer">
     <div>
       <strong id="footerBrand" style="color: var(--ink-dark); font-weight: 500;">Mortx Web Studio</strong>
       <span> — Base Web &amp; Pro Web Order</span>
@@ -972,9 +1111,8 @@
       <a href="description.html">How It Works</a>
       <a href="about.html">About</a>
     </div>
-  </footer>
-
-  <script type="module">
+          </footer>
+            <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -1007,6 +1145,7 @@
 
     let currentTier = TIERS.base;
     let whatsappNumber = "923313544552";
+    let latestOrderBundle = null;
 
     const escapeHtml = (str) =>
       String(str ?? "")
@@ -1027,6 +1166,9 @@
     const pagesList = document.getElementById("pagesList");
     const addPageBtn = document.getElementById("addPageBtn");
     const waSheetStatus = document.getElementById("waSheetStatus");
+    const orderSendSection = document.getElementById("orderSendSection");
+    const generatedOrderPreviewImg = document.getElementById("generatedOrderPreviewImg");
+    const orderSendCaption = document.getElementById("orderSendCaption");
 
     function renderEmptyHintIfNeeded() {
       const entries = [...pagesList.querySelectorAll(".page-entry")];
@@ -1383,21 +1525,62 @@
 
       return canvas.toDataURL("image/png");
     }
+                  function dataUrlToFile(dataUrl, fileName) {
+      const [header, base64] = dataUrl.split(",");
+      const mimeMatch = header.match(/data:(.*?);base64/);
+      const mime = mimeMatch ? mimeMatch[1] : "image/png";
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return new File([bytes], fileName, { type: mime });
+    }
 
-    function triggerOrderImageDownload(data) {
-      const dataUrl = buildStyledOrderImageDataUrl(data);
-      const slug = (data.websiteName || "order-summary")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "") || "order-summary";
-      const fileName = `${slug}-order.png`;
+    function downloadDataUrl(dataUrl, fileName) {
       const a = document.createElement("a");
       a.href = dataUrl;
       a.download = fileName;
       document.body.appendChild(a);
       a.click();
       a.remove();
-      return fileName;
+    }
+
+    function buildWhatsappMessage(data, fileName) {
+      return [
+        "Mortx Web Studio — New Website Order",
+        `Image File: ${fileName}`,
+        `Tier: ${data.tier} (${data.price})`,
+        `Name: ${data.name}`,
+        `Website Name: ${data.websiteName}`,
+        `Pages Added: ${data.pages.length}`
+      ].join("\n");
+    }
+
+    function prepareAndDownloadOrder() {
+      const data = collectOrderData();
+      const dataUrl = buildStyledOrderImageDataUrl(data);
+      const slug = (data.websiteName || "order-summary")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") || "order-summary";
+      const fileName = `${slug}-order.png`;
+      const waText = buildWhatsappMessage(data, fileName);
+
+      downloadDataUrl(dataUrl, fileName);
+
+      latestOrderBundle = {
+        data,
+        dataUrl,
+        fileName,
+        waText
+      };
+
+      generatedOrderPreviewImg.src = dataUrl;
+      orderSendCaption.textContent = `Downloaded ${fileName} • Target WhatsApp: ${whatsappNumber} • Pages added: ${data.pages.length}`;
+      orderSendSection.classList.add("is-visible");
+      waSheetStatus.textContent = `Downloaded ${fileName}. Check the preview section below and tap Send to WhatsApp.`;
+      orderSendSection.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     document.querySelectorAll(".tier-card").forEach((card) => {
@@ -1412,20 +1595,49 @@
 
     document.getElementById("orderBriefForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const data = collectOrderData();
-      const fileName = triggerOrderImageDownload(data);
+      prepareAndDownloadOrder();
+    });
 
-      const waText = [
-        "Mortx Web Studio — New Website Order",
-        `Image File: ${fileName}`,
-        `Tier: ${data.tier} (${data.price})`,
-        `Name: ${data.name}`,
-        `Website Name: ${data.websiteName}`,
-        `Pages Added: ${data.pages.length}`
-      ].join("\n");
+    document.getElementById("downloadAgainBtn").addEventListener("click", () => {
+      if (!latestOrderBundle) {
+        prepareAndDownloadOrder();
+        return;
+      }
+      downloadDataUrl(latestOrderBundle.dataUrl, latestOrderBundle.fileName);
+      waSheetStatus.textContent = `Downloaded ${latestOrderBundle.fileName} again.`;
+    });
 
+    document.getElementById("sendToWhatsappBtn").addEventListener("click", async () => {
+      if (!latestOrderBundle) {
+        prepareAndDownloadOrder();
+      }
+      const { dataUrl, fileName, waText } = latestOrderBundle;
       const waUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(waText)}`;
-      waSheetStatus.textContent = `Downloaded image (${fileName}) and opening WhatsApp (${whatsappNumber})—attach the image in your chat.`;
+
+      try {
+        const orderFile = dataUrlToFile(dataUrl, fileName);
+        if (
+          typeof navigator !== "undefined" &&
+          typeof navigator.share === "function" &&
+          typeof navigator.canShare === "function" &&
+          navigator.canShare({ files: [orderFile] })
+        ) {
+          await navigator.share({
+            title: `${fileName}`,
+            text: waText,
+            files: [orderFile]
+          });
+          waSheetStatus.textContent = `Shared ${fileName} via your device share menu.`;
+          return;
+        }
+      } catch (shareErr) {
+        if (shareErr && shareErr.name === "AbortError") {
+          waSheetStatus.textContent = "Share canceled. You can tap Send to WhatsApp again or attach the downloaded image manually.";
+          return;
+        }
+      }
+
+      waSheetStatus.textContent = `Opening WhatsApp (${whatsappNumber})—attach ${fileName} from your downloaded files.`;
       window.open(waUrl, "_blank", "noopener,noreferrer");
     });
 
