@@ -127,7 +127,8 @@
 
     .btn-save { padding: 8px 15px; border-radius: 8px; border: none; background: #ffffff; color: #181715; font-size: 12.5px; font-weight: 600; cursor: pointer; }
     .btn-logout { padding: 8px 13px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.24); background: transparent; color: #ffffff; font-size: 12.5px; cursor: pointer; }
-        /* Exact Website Hero & Sunlit Architectural Layout */
+
+    /* Exact Website Hero & Sunlit Architectural Layout */
     .hero-stage {
       position: relative;
       width: 100%;
@@ -534,38 +535,12 @@
         { meta: "Slot 03", title: "Website Slot 03", desc: "Update title, link, or gallery photo from admin.", image: "", url: "" }
       ],
       orderPage: {
-        basePrice: 50,
+        basePrice: 75,
+        proPrice: 150,
         whatsapp: "923313544552",
-        orderHeroTitle: "Configure your\ncustom build",
-        orderHeroSub: "Start at a $50 base price, pick your design feel and lighting mood, toggle add-ons or deductions, choose backend scale (+50% or 2x), and send your order straight to WhatsApp.",
-        m1Val: "$50",
-        m1Lbl: "Base Website",
-        m2Val: "+50% / 2x",
-        m2Lbl: "Backend Tiers",
-        m3Val: "$0/mo",
-        m3Lbl: "Default Hosting",
-        secNum: "01",
-        secTag: "Configurator",
-        orderSectionHeadline: "Tailor every detail before you send.",
-        orderSideNote: "Your live summary calculates the build estimate and prepares a ready-to-send WhatsApp brief to 03313544552.",
-        orderCtaLabel: "Order Now on WhatsApp",
-        styles: [
-          { name: "Sunlit Editorial", delta: 0, metaText: "Included ($0)" },
-          { name: "Custom Visual Layout", delta: 10, metaText: "+$10" },
-          { name: "Multi-Page Showcase", delta: 15, metaText: "+$15" },
-          { name: "Clean Minimal Trim", delta: -10, metaText: "-$10" }
-        ],
-        backends: [
-          { name: "No Backend (1x)", mult: 1, metaText: "1x Base Price" },
-          { name: "Backend +50% (1.5x)", mult: 1.5, metaText: "1.5x Price" },
-          { name: "Full Backend 2x (2x)", mult: 2, metaText: "Double Price" }
-        ],
-        addons: [
-          { name: "Admin Self-Editing Panel", delta: 20, deltaText: "+$20" },
-          { name: "Extra Project / Gallery Slots", delta: 15, deltaText: "+$15" },
-          { name: "Custom Domain Setup", delta: 15, deltaText: "+$15" },
-          { name: "Client Supplies All Text & Photos", delta: -10, deltaText: "-$10" }
-        ]
+        orderHeroTitle: "Base Web or\nPro Web",
+        orderHeroSub: "Fixed $75 Base Web up to 4 pages or $150 Pro Web up to 8 pages with elevated pro craft—fill out your brief and tap Order in WhatsApp to send your styled sheet.",
+        orderCtaLabel: "Order in WhatsApp"
       },
       descriptionPage: {
         descHeroTitle: "How your site\nworks & stays live",
@@ -615,8 +590,7 @@
         contactBtnLabel: "Chat on WhatsApp (03313544552)"
       }
     };
-
-    function cloneState(obj) {
+          function cloneState(obj) {
       if (typeof structuredClone === "function") return structuredClone(obj);
       return JSON.parse(JSON.stringify(obj));
     }
@@ -719,14 +693,16 @@
         `;
       } else if (activePage === "order") {
         const o = state.orderPage;
+        const baseVal = Number(o.basePrice) || 75;
+        const proVal = Number(o.proPrice) || 150;
         copyWrap.innerHTML = `
           <h1 class="hero-title editable-target" data-path="orderPage.orderHeroTitle" data-multiline="1" data-label="Order Hero Title (You can change this)">${nl2br(o.orderHeroTitle)}</h1>
           <p class="hero-subtitle editable-target" data-path="orderPage.orderHeroSub" data-multiline="1" data-label="Order Hero Subtitle (You can change this)">${escapeHtml(o.orderHeroSub)}</p>
         `;
         metricsWrap.innerHTML = `
-          <div class="metric-item"><span class="metric-value editable-target" data-path="orderPage.m1Val" data-label="Order Metric 1 Value (You can change this)">${escapeHtml(o.m1Val)}</span><span class="metric-label editable-target" data-path="orderPage.m1Lbl" data-label="Order Metric 1 Label (You can change this)">${escapeHtml(o.m1Lbl)}</span></div>
-          <div class="metric-item"><span class="metric-value editable-target" data-path="orderPage.m2Val" data-label="Order Metric 2 Value (You can change this)">${escapeHtml(o.m2Val)}</span><span class="metric-label editable-target" data-path="orderPage.m2Lbl" data-label="Order Metric 2 Label (You can change this)">${escapeHtml(o.m2Lbl)}</span></div>
-          <div class="metric-item"><span class="metric-value editable-target" data-path="orderPage.m3Val" data-label="Order Metric 3 Value (You can change this)">${escapeHtml(o.m3Val)}</span><span class="metric-label editable-target" data-path="orderPage.m3Lbl" data-label="Order Metric 3 Label (You can change this)">${escapeHtml(o.m3Lbl)}</span></div>
+          <div class="metric-item"><span class="metric-value editable-target" data-path="orderPage.basePrice" data-num="1" data-label="Base Web Price $ (You can change this)">$${escapeHtml(baseVal)}</span><span class="metric-label">Base Web (4 Pages)</span></div>
+          <div class="metric-item"><span class="metric-value editable-target" data-path="orderPage.proPrice" data-num="1" data-label="Pro Web Price $ (You can change this)">$${escapeHtml(proVal)}</span><span class="metric-label">Pro Web (8 Pages)</span></div>
+          <div class="metric-item"><span class="metric-value editable-target" data-path="orderPage.whatsapp" data-label="WhatsApp Number (You can change this)">${escapeHtml(o.whatsapp)}</span><span class="metric-label">WhatsApp Target</span></div>
         `;
       } else if (activePage === "services") {
         const s = state.descriptionPage;
@@ -751,7 +727,7 @@
           <div class="metric-item"><span class="metric-value editable-target" data-path="aboutPage.m3Val" data-label="About Metric 3 Value (You can change this)">${escapeHtml(a.m3Val)}</span><span class="metric-label editable-target" data-path="aboutPage.m3Lbl" data-label="About Metric 3 Label (You can change this)">${escapeHtml(a.m3Lbl)}</span></div>
         `;
       }
-    }
+      }
           function renderPageBody() {
       const bodyEl = document.getElementById("pageBodyContainer");
       if (!bodyEl) return;
@@ -811,78 +787,42 @@
         `;
       } else if (activePage === "order") {
         const o = state.orderPage;
-        const stylesHtml = (o.styles || []).map((st, idx) => `
-          <div class="choice-tile ${idx === 0 ? "active" : ""}">
-            <span class="choice-title editable-target" data-path="orderPage.styles.${idx}.name" data-label="Style ${idx + 1} Name (You can change this)">${escapeHtml(st.name)}</span>
-            <span class="choice-meta editable-target" data-path="orderPage.styles.${idx}.delta" data-num="1" data-label="Style ${idx + 1} Price Delta $ (You can change this)">${escapeHtml(st.metaText || `${Number(st.delta) >= 0 ? `+$${st.delta}` : `-$${Math.abs(Number(st.delta))}`}`)}</span>
-          </div>
-        `).join("");
-
-        const backendsHtml = (o.backends || []).map((bk, idx) => `
-          <div class="choice-tile ${idx === 0 ? "active" : ""}">
-            <span class="choice-title editable-target" data-path="orderPage.backends.${idx}.name" data-label="Backend ${idx + 1} Name (You can change this)">${escapeHtml(bk.name)}</span>
-            <span class="choice-meta editable-target" data-path="orderPage.backends.${idx}.mult" data-num="1" data-label="Backend ${idx + 1} Multiplier (1, 1.5, or 2 — You can change this)">${escapeHtml(bk.metaText || `${bk.mult}x`)}</span>
-          </div>
-        `).join("");
-
-        const addonsHtml = (o.addons || []).map((ad, idx) => `
-          <div class="toggle-tile">
-            <span class="editable-target" data-path="orderPage.addons.${idx}.name" data-label="Option ${idx + 1} Name (You can change this)">${escapeHtml(ad.name)}</span>
-            <span class="editable-target" data-path="orderPage.addons.${idx}.delta" data-num="1" data-label="Option ${idx + 1} Price Delta $ (You can change this)">${escapeHtml(ad.deltaText || `${Number(ad.delta) >= 0 ? `+$${ad.delta}` : `-$${Math.abs(Number(ad.delta))}`}`)}</span>
-          </div>
-        `).join("");
-
-        const sampleBase = Number(o.basePrice) || 50;
-        const sampleFirstStyle = Number(o.styles?.[0]?.delta) || 0;
-        const sampleFirstMult = Number(o.backends?.[0]?.mult) || 1;
-        const previewEst = Math.max(25, Math.round((sampleBase + sampleFirstStyle) * sampleFirstMult));
+        const baseVal = Number(o.basePrice) || 75;
+        const proVal = Number(o.proPrice) || 150;
 
         bodyEl.innerHTML = `
           <section class="editorial-section">
             <div class="editorial-top-row">
               <div class="section-index-wrap">
-                <span class="section-num editable-target" data-path="orderPage.secNum" data-label="Order Section Number (You can change this)">${escapeHtml(o.secNum)}</span>
-                <span class="section-tag editable-target" data-path="orderPage.secTag" data-label="Order Section Tag (You can change this)">${escapeHtml(o.secTag)}</span>
+                <span class="section-num">01</span>
+                <span class="section-tag">Order Settings</span>
               </div>
-              <h2 class="editorial-headline editable-target" data-path="orderPage.orderSectionHeadline" data-multiline="1" data-label="Order Headline (You can change this)">${escapeHtml(o.orderSectionHeadline)}</h2>
-              <p class="editorial-side-note editable-target" data-path="orderPage.orderSideNote" data-multiline="1" data-label="Order Side Note (You can change this)">${escapeHtml(o.orderSideNote)}</p>
+              <h2 class="editorial-headline">Only key order items &amp; WhatsApp number can be edited here.</h2>
+              <p class="editorial-side-note">
+                Most order page controls are locked from admin editing—tap Base Web price, Pro Web price, WhatsApp number, or the WhatsApp button text to update them.
+              </p>
             </div>
 
             <div class="config-grid">
               <div class="config-stack">
                 <div class="config-card">
-                  <h3>1. Project Details &amp; Lighting Mood</h3>
-                  <p class="config-sub">Client inputs do not submit here—tap WhatsApp number in summary to edit target.</p>
+                  <h3>Order Form &amp; Page Breakdown (Locked)</h3>
+                  <p class="config-sub">Client writing bars and page items are fixed on the Order page and not editable in Admin.</p>
                   <div class="form-row-2">
-                    <div><span class="mock-label">Your Name</span><div class="mock-box">Client name input</div></div>
-                    <div><span class="mock-label">Brand / Website Name</span><div class="mock-box">Brand name input</div></div>
+                    <div><span class="mock-label">Base Web (Up to 4 Pages)</span><div class="mock-box editable-target" data-path="orderPage.basePrice" data-num="1" data-label="Base Web Price $ (You can change this)">$${escapeHtml(baseVal)}</div></div>
+                    <div><span class="mock-label">Pro Web (Up to 8 Pages)</span><div class="mock-box editable-target" data-path="orderPage.proPrice" data-num="1" data-label="Pro Web Price $ (You can change this)">$${escapeHtml(proVal)}</div></div>
                   </div>
-                  <div><span class="mock-label">Lighting Mood</span><div class="mock-box">Warm Sunlit Studio / Bright Daylight / Golden Glow / Soft Amber</div></div>
-                  <div style="margin-top: 12px;"><span class="mock-label">What Do You Want Built?</span><div class="mock-box">Project requirements box</div></div>
-                </div>
-
-                <div class="config-card">
-                  <h3>2. Design Style &amp; Backend Tier</h3>
-                  <p class="config-sub">Tap any style or backend name or price/multiplier badge to edit it.</p>
-                  <div style="margin-bottom: 16px;"><span class="mock-label">Design Style</span><div class="choice-group">${stylesHtml}</div></div>
-                  <div><span class="mock-label">Backend Option</span><div class="choice-group">${backendsHtml}</div></div>
-                </div>
-
-                <div class="config-card">
-                  <h3>3. Add or Deduct Options</h3>
-                  <p class="config-sub">Tap any add-on/deduction item or price delta to edit it.</p>
-                  <div class="toggle-list">${addonsHtml}</div>
+                  <div class="mock-box">Client fields (Name, Website Name, Description, Style, Design, Pages, Anything Special, About Website &amp; Page List) are locked in Admin.</div>
                 </div>
               </div>
 
               <aside class="summary-card">
-                <div class="mock-label">Estimated Total</div>
-                <div class="summary-total">$${sampleBase} → $${previewEst}</div>
-                <div class="config-sub">Tap Base Price or WhatsApp number below to edit calculator settings.</div>
+                <div class="mock-label">WhatsApp Handoff Target</div>
+                <div class="summary-total editable-target" data-path="orderPage.whatsapp" data-label="WhatsApp Number (You can change this)">${escapeHtml(o.whatsapp)}</div>
+                <div class="config-sub">Tap the WhatsApp number above or the button label below to edit.</div>
                 <div class="summary-rows">
-                  <div class="summary-row"><span>Base Price ($)</span><strong class="editable-target" data-path="orderPage.basePrice" data-num="1" data-label="Base Starting Price $ (You can change this)">$${escapeHtml(sampleBase)}</strong></div>
-                  <div class="summary-row"><span>WhatsApp Target</span><strong class="editable-target" data-path="orderPage.whatsapp" data-label="WhatsApp Number (You can change this)">${escapeHtml(o.whatsapp)}</strong></div>
-                  <div class="summary-row"><span>Backend Scale</span><strong>${escapeHtml(o.backends?.[0]?.name || "No Backend (1x)")}</strong></div>
+                  <div class="summary-row"><span>Base Web Price</span><strong>$${escapeHtml(baseVal)}</strong></div>
+                  <div class="summary-row"><span>Pro Web Price</span><strong>$${escapeHtml(proVal)}</strong></div>
                 </div>
                 <div class="preview-btn editable-target" style="width: 100%; padding: 13px;" data-path="orderPage.orderCtaLabel" data-label="WhatsApp Button Text (You can change this — doesn't open WhatsApp)">${escapeHtml(o.orderCtaLabel)}</div>
               </aside>
@@ -958,7 +898,7 @@
 
       bindSlotButtons();
       bindEditableTargets();
-                                             }
+          }
           let selectedElement = null;
 
     function openInspectorFor(el) {
@@ -1274,4 +1214,3 @@
   </script>
 </body>
 </html>
-  
