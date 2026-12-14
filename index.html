@@ -644,7 +644,8 @@
       </div>
     </div>
   </header>
-        <main class="editorial-container">
+
+  <main class="editorial-container">
     <section class="editorial-section" id="about-overview">
       <div class="editorial-top-row">
         <div class="section-index-wrap">
@@ -680,7 +681,7 @@
         </div>
         <h2 class="editorial-headline" id="sectionTitle">Selected studio builds.</h2>
         <p class="editorial-side-note" id="sectionSub">
-          Scroll through live project slots synced directly from Cloud Firestore.
+          Scroll through live project slots synced directly from your published studio content.
         </p>
       </div>
 
@@ -695,21 +696,8 @@
         </div>
       </div>
     </section>
-  </main>
-    <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyBs1y10xce6o7zOwlVGe2GIAQbfhOUpEAI",
-      authDomain: "mortx-webstudio.firebaseapp.com",
-      projectId: "mortx-webstudio",
-      storageBucket: "mortx-webstudio.firebasestorage.app",
-      messagingSenderId: "1008069691087",
-      appId: "1:1008069691087:web:5bfd44667bf4d9916359ba",
-      measurementId: "G-78YGE7CVVX"
-    };
-
+          </main>
+            <script type="module">
     const fallbackSlots = [
       { meta: "Slot 01", title: "Website Slot 01", desc: "Ready for your first published site link.", image: "", url: "" },
       { meta: "Slot 02", title: "Website Slot 02", desc: "Open slot for an upcoming build or demo.", image: "", url: "" },
@@ -768,63 +756,61 @@
     renderSlots(fallbackSlots);
 
     try {
-      const app = initializeApp(firebaseConfig);
-      const db = getFirestore(app);
-      const snap = await getDoc(doc(db, "studio_content", "mortx-webstudio"));
+      const res = await fetch(`data/studio-content.json?t=${Date.now()}`, { cache: "no-store" });
+      if (res.ok) {
+        const d = await res.json();
+        if (d && typeof d === "object") {
+          setText("navBrandName", d.brandName);
+          if (d.heroTitle) {
+            document.getElementById("heroTitle").innerHTML = nl2br(d.heroTitle);
+          }
+          setText("heroCopy", d.heroCopy);
 
-      if (snap.exists()) {
-        const d = snap.data();
+          if (d.secondaryCtaLabel) {
+            const topBtn = document.getElementById("topCtaBtn");
+            topBtn.textContent = d.secondaryCtaLabel;
+            if (d.secondaryCtaHref) topBtn.href = d.secondaryCtaHref;
+          }
+          if (d.primaryCtaLabel) {
+            const heroBtn = document.getElementById("heroPrimaryBtn");
+            heroBtn.textContent = d.primaryCtaLabel;
+            if (d.primaryCtaHref) heroBtn.href = d.primaryCtaHref;
+          }
 
-        setText("navBrandName", d.brandName);
-        if (d.heroTitle) {
-          document.getElementById("heroTitle").innerHTML = nl2br(d.heroTitle);
-        }
-        setText("heroCopy", d.heroCopy);
+          setText("stat1Value", d.stat1Value);
+          setText("stat1Label", d.stat1Label);
+          setText("stat2Value", d.stat2Value);
+          setText("stat2Label", d.stat2Label);
+          setText("stat3Value", d.stat3Value);
+          setText("stat3Label", d.stat3Label);
 
-        if (d.secondaryCtaLabel) {
-          const topBtn = document.getElementById("topCtaBtn");
-          topBtn.textContent = d.secondaryCtaLabel;
-          if (d.secondaryCtaHref) topBtn.href = d.secondaryCtaHref;
-        }
-        if (d.primaryCtaLabel) {
-          const heroBtn = document.getElementById("heroPrimaryBtn");
-          heroBtn.textContent = d.primaryCtaLabel;
-          if (d.primaryCtaHref) heroBtn.href = d.primaryCtaHref;
-        }
+          setText("sec01Num", d.homeLabels?.sec01Num);
+          setText("sec02Num", d.homeLabels?.sec02Num);
+          setText("overviewLabel", d.overviewLabel);
+          setText("overviewTitle", d.overviewTitle);
+          setText("overviewSideNote", d.overviewSideNote);
+          setText("overviewCopy", d.overviewCopy);
+          setText("overviewCopySecondary", d.overviewCopySecondary);
 
-        setText("stat1Value", d.stat1Value);
-        setText("stat1Label", d.stat1Label);
-        setText("stat2Value", d.stat2Value);
-        setText("stat2Label", d.stat2Label);
-        setText("stat3Value", d.stat3Value);
-        setText("stat3Label", d.stat3Label);
+          setText("sectionLabel", d.sectionLabel);
+          setText("sectionTitle", d.sectionTitle);
+          setText("sectionSub", d.sectionSub);
 
-        setText("sec01Num", d.homeLabels?.sec01Num);
-        setText("sec02Num", d.homeLabels?.sec02Num);
-        setText("overviewLabel", d.overviewLabel);
-        setText("overviewTitle", d.overviewTitle);
-        setText("overviewSideNote", d.overviewSideNote);
-        setText("overviewCopy", d.overviewCopy);
-        setText("overviewCopySecondary", d.overviewCopySecondary);
+          if (d.heroImage && /^(https?:\/\/|data:image\/)/i.test(d.heroImage.trim())) {
+            const heroImg = document.getElementById("heroCustomImg");
+            heroImg.src = d.heroImage.trim();
+            heroImg.style.display = "block";
+            document.getElementById("heroCustomOverlay").style.display = "block";
+            document.getElementById("defaultWorkstation").style.visibility = "hidden";
+          }
 
-        setText("sectionLabel", d.sectionLabel);
-        setText("sectionTitle", d.sectionTitle);
-        setText("sectionSub", d.sectionSub);
-
-        if (d.heroImage && /^(https?:\/\/|data:image\/)/i.test(d.heroImage.trim())) {
-          const heroImg = document.getElementById("heroCustomImg");
-          heroImg.src = d.heroImage.trim();
-          heroImg.style.display = "block";
-          document.getElementById("heroCustomOverlay").style.display = "block";
-          document.getElementById("defaultWorkstation").style.visibility = "hidden";
-        }
-
-        if (Array.isArray(d.slots) && d.slots.length) {
-          renderSlots(d.slots);
+          if (Array.isArray(d.slots) && d.slots.length) {
+            renderSlots(d.slots);
+          }
         }
       }
     } catch (err) {
-      console.warn("Firestore read skipped on Home page:", err);
+      console.warn("Studio JSON not loaded on Home page, using defaults:", err);
     }
   </script>
 </body>
