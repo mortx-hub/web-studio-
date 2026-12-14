@@ -3,44 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Order Yours — Mortx Web Studio</title>
+  <title>Order a Website — Mortx Web Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-paper: #f7f6f2;
-      --bg-card: #efede7;
-      --bg-sheet: #fbfaf7;
-      --ink-dark: #181715;
-      --ink-muted: #6e6a63;
-      --ink-light: #f9f8f5;
-      --ink-light-muted: rgba(249, 248, 245, 0.78);
-      --border-subtle: rgba(24, 23, 21, 0.12);
-      --border-strong: rgba(24, 23, 21, 0.22);
-      --glass-nav: rgba(58, 49, 39, 0.56);
-      --glass-border: rgba(255, 255, 255, 0.16);
-      --radius-card: 16px;
+      --bg: #f7f6f2;
+      --surface: #fbfaf7;
+      --surface-warm: #efede7;
+      --ink: #181715;
+      --muted: #6e6a63;
+      --line: rgba(24, 23, 21, 0.14);
+      --line-strong: rgba(24, 23, 21, 0.28);
+      --accent: #2e241b;
+      --accent-soft: #9b8b76;
+      --radius: 14px;
+      --radius-lg: 20px;
+      --container: 1120px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
 
     html {
       scroll-behavior: smooth;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-paper);
-      color: var(--ink-dark);
-      -webkit-font-smoothing: antialiased;
     }
 
     body {
-      background-color: var(--bg-paper);
-      color: var(--ink-dark);
-      overflow-x: hidden;
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
 
     a {
@@ -48,399 +45,262 @@
       text-decoration: none;
     }
 
-    .hero-stage {
-      position: relative;
-      width: 100%;
-      min-height: 640px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      padding: 26px 24px 44px;
-      overflow: hidden;
-      background: linear-gradient(112deg, #746654 0%, #9b8b76 34%, #6a5a48 68%, #2e241b 100%);
-      color: var(--ink-light);
+    button, input, textarea {
+      font: inherit;
+      color: inherit;
     }
 
-    .sunlight-beams {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(122deg, rgba(255, 244, 224, 0.24) 0%, rgba(255, 244, 224, 0.08) 26%, transparent 44%),
-        linear-gradient(122deg, transparent 36%, rgba(255, 241, 218, 0.16) 46%, transparent 62%),
-        radial-gradient(circle at 36% 24%, rgba(255, 245, 228, 0.22), transparent 55%);
-      z-index: 1;
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
     }
 
-    .wood-slats {
-      position: absolute;
+    /* Header / Nav */
+    .site-header {
+      position: sticky;
       top: 0;
-      right: 0;
-      width: 28%;
-      min-width: 180px;
-      height: 76%;
-      pointer-events: none;
-      z-index: 2;
-      background: repeating-linear-gradient(
-        90deg,
-        #1e160f 0px,
-        #1e160f 12px,
-        #5b432d 12px,
-        #73563b 24px,
-        #3a291b 28px
-      );
-      box-shadow: -24px 0 48px rgba(18, 13, 9, 0.45);
-      opacity: 0.96;
+      z-index: 30;
+      background: rgba(247, 246, 242, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
     }
 
-    .studio-floor {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 28%;
-      z-index: 2;
-      background:
-        linear-gradient(180deg, rgba(22, 16, 11, 0.55) 0%, rgba(36, 26, 18, 0.15) 28%, rgba(16, 11, 8, 0.72) 100%),
-        repeating-linear-gradient(
-          0deg,
-          #4b3726 0px,
-          #58412d 18px,
-          #3d2c1e 19px,
-          #4f3a28 38px
-        );
-      border-top: 1px solid rgba(255, 236, 210, 0.12);
-    }
-
-    .hero-custom-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 2;
-      display: none;
-    }
-
-    .hero-custom-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(22, 18, 14, 0.48) 0%, rgba(22, 18, 14, 0.25) 50%, rgba(18, 14, 11, 0.78) 100%);
-      z-index: 2;
-      display: none;
-    }
-
-    .floating-nav {
-      position: relative;
-      z-index: 10;
-      width: 100%;
-      max-width: 780px;
+    .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      height: 68px;
       gap: 16px;
-      padding: 8px 10px 8px 22px;
-      background: var(--glass-nav);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      border-radius: 14px;
-      box-shadow: 0 16px 40px rgba(15, 11, 8, 0.25);
     }
 
-    .brand-mark {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: #ffffff;
+    .brand {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.25rem;
       font-weight: 500;
-      font-size: 14px;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-icon {
-      width: 24px;
-      height: 18px;
-      display: inline-block;
+      letter-spacing: -0.01em;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
       gap: 24px;
-    }
-
-    .nav-links a {
-      color: rgba(255, 255, 255, 0.84);
-      font-size: 13px;
-      font-weight: 400;
-      transition: color 0.2s ease;
+      font-size: 0.92rem;
+      color: var(--muted);
     }
 
     .nav-links a:hover,
     .nav-links a.active {
-      color: #ffffff;
-    }
-
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 18px;
-      background: #ffffff;
-      color: var(--ink-dark);
-      font-size: 13px;
+      color: var(--ink);
       font-weight: 500;
-      border-radius: 9px;
-      white-space: nowrap;
     }
 
-    .hero-copy-wrap {
-      position: relative;
-      z-index: 8;
-      text-align: center;
-      max-width: 680px;
-      margin-top: 24px;
-      padding: 0 12px;
+    /* Hero */
+    .order-hero {
+      padding: 56px 0 36px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--surface-warm) 0%, var(--bg) 100%);
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 12px;
     }
 
     .hero-title {
-      font-size: clamp(2.35rem, 5vw, 4.05rem);
+      font-family: "Newsreader", Georgia, serif;
+      font-size: clamp(2.2rem, 4.6vw, 3.5rem);
+      line-height: 1.08;
       font-weight: 400;
-      line-height: 1.07;
-      letter-spacing: -0.035em;
-      color: #ffffff;
-      text-shadow: 0 2px 24px rgba(15, 11, 7, 0.22);
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+      max-width: 18ch;
     }
 
-    .hero-subtitle {
-      margin: 14px auto 0;
-      max-width: 550px;
-      font-size: 14.5px;
-      line-height: 1.6;
-      font-weight: 300;
-      color: var(--ink-light-muted);
+    .hero-sub {
+      color: var(--muted);
+      max-width: 58ch;
+      margin: 0 0 28px;
+      font-size: 1rem;
     }
 
-    .workstation-stage {
-      position: relative;
-      z-index: 7;
-      width: 100%;
-      max-width: 540px;
-      margin: 14px auto 6px;
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-    }
-
-    .workstation-svg {
-      width: 100%;
-      max-width: 440px;
-      height: auto;
-      filter: drop-shadow(0 26px 32px rgba(14, 10, 6, 0.56));
-    }
-
-    .hero-metrics {
-      position: relative;
-      z-index: 9;
-      width: 100%;
-      max-width: 780px;
+    .metrics-strip {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      text-align: center;
-      padding-top: 8px;
-    }
-
-    .metric-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .metric-value {
-      font-size: clamp(1.7rem, 2.8vw, 2.25rem);
-      font-weight: 400;
-      letter-spacing: -0.03em;
-      color: #ffffff;
-      line-height: 1.1;
-    }
-
-    .metric-label {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.28);
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.85);
-      min-width: 130px;
-    }
-
-    .editorial-container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 80px 40px 88px;
-    }
-
-    .editorial-top-row {
-      display: grid;
-      grid-template-columns: 240px 1fr 290px;
-      gap: 32px;
-      align-items: start;
-      border-top: 1px solid var(--border-subtle);
-      padding-top: 40px;
-      margin-bottom: 44px;
-    }
-
-    .section-index-wrap {
-      display: flex;
-      align-items: flex-start;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
+      max-width: 720px;
+    }
+
+    .metric-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .metric-val {
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .metric-lbl {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Main Builder */
+    .order-section {
+      padding: 48px 0 80px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 24px;
     }
 
     .section-num {
-      font-size: clamp(2.8rem, 4.5vw, 3.9rem);
-      font-weight: 400;
-      line-height: 0.92;
-      letter-spacing: -0.04em;
-      color: var(--ink-dark);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-soft);
     }
 
     .section-tag {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--ink-dark);
-      padding-top: 4px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 600;
     }
 
-    .editorial-headline {
-      font-size: clamp(2rem, 3.4vw, 3rem);
+    .section-headline {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
       font-weight: 400;
-      line-height: 1.08;
-      letter-spacing: -0.035em;
-      color: var(--ink-dark);
-      max-width: 480px;
+      margin: 6px 0 8px;
+      width: 100%;
     }
 
-    .editorial-side-note {
-      font-size: 13px;
-      line-height: 1.6;
-      color: var(--ink-muted);
-      padding-top: 6px;
+    .section-note {
+      color: var(--muted);
+      margin: 0;
+      max-width: 60ch;
+      font-size: 0.94rem;
     }
 
-    .tier-selector-grid {
+    .tier-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-      margin-bottom: 28px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 28px 0 36px;
     }
 
     .tier-card {
-      background: var(--bg-card);
-      border-radius: var(--radius-card);
-      padding: 26px;
-      border: 1.5px solid rgba(24, 23, 21, 0.12);
       text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
       cursor: pointer;
-      font-family: inherit;
-      color: var(--ink-dark);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+      transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
     }
 
     .tier-card:hover {
-      border-color: rgba(24, 23, 21, 0.34);
+      border-color: var(--line-strong);
+      transform: translateY(-2px);
     }
 
     .tier-card.active {
-      background: var(--ink-dark);
-      color: var(--ink-light);
-      border-color: var(--ink-dark);
+      background: var(--surface-warm);
+      border-color: var(--ink);
+      box-shadow: 0 10px 26px rgba(24, 23, 21, 0.06);
     }
 
     .tier-top {
       display: flex;
-      align-items: baseline;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
+      margin-bottom: 10px;
     }
 
     .tier-name {
-      font-size: 22px;
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.5rem;
       font-weight: 500;
-      letter-spacing: -0.025em;
     }
 
     .tier-price {
-      font-size: 28px;
-      font-weight: 400;
-      letter-spacing: -0.035em;
+      font-weight: 600;
+      font-size: 1.15rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--line);
     }
 
     .tier-desc {
-      font-size: 13.5px;
-      line-height: 1.6;
-      opacity: 0.82;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0 0 14px;
     }
 
     .tier-meta {
-      font-size: 12px;
+      font-size: 0.82rem;
       font-weight: 500;
-      padding-top: 12px;
-      border-top: 1px solid currentColor;
-      border-top-color: rgba(128, 124, 116, 0.25);
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
+      color: var(--accent);
     }
 
     .brief-panel {
-      background: var(--bg-card);
-      border-radius: var(--radius-card);
-      padding: 30px;
-      border: 1px solid rgba(24, 23, 21, 0.1);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
     }
 
-    .brief-panel-header {
+    .brief-header {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      align-items: flex-start;
+      gap: 14px;
       padding-bottom: 20px;
       margin-bottom: 24px;
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--line);
     }
 
-    .brief-panel-header h2 {
-      font-size: 20px;
-      font-weight: 500;
-      letter-spacing: -0.02em;
+    .brief-header h3 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 400;
+      margin: 0 0 4px;
     }
 
-    .brief-panel-header p {
-      font-size: 13px;
-      color: var(--ink-muted);
-      margin-top: 4px;
+    .brief-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
     }
 
-    .selected-tier-pill {
+    .tier-pill {
+      font-size: 0.84rem;
+      font-weight: 600;
       padding: 8px 14px;
       border-radius: 999px;
-      background: var(--bg-paper);
-      border: 1px solid var(--border-subtle);
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--ink-dark);
+      background: var(--surface-warm);
+      border: 1px solid var(--line);
     }
 
-    .bars-grid {
+    .form-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
     }
 
@@ -450,91 +310,79 @@
       gap: 7px;
     }
 
-    .bar-field.full-width {
+    .bar-field.full {
       grid-column: 1 / -1;
     }
 
     .bar-field label {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--ink-dark);
-      letter-spacing: 0.01em;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
     }
 
     .write-bar,
     .write-area {
       width: 100%;
-      border-radius: 11px;
-      border: 1px solid rgba(24, 23, 21, 0.16);
-      background: var(--bg-paper);
-      color: var(--ink-dark);
-      font-family: inherit;
-      font-size: 14px;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .write-bar {
-      height: 46px;
-      padding: 0 14px;
-    }
-
-    .write-area {
-      min-height: 98px;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
       padding: 12px 14px;
-      resize: vertical;
-      line-height: 1.55;
+      font-size: 0.94rem;
+      transition: border-color 0.16s ease, background 0.16s ease;
     }
 
     .write-bar:focus,
     .write-area:focus {
       outline: none;
-      border-color: var(--ink-dark);
-      background: var(--bg-sheet);
+      background: #ffffff;
+      border-color: var(--ink);
     }
 
-    .pages-builder {
+    .write-area {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    /* Dynamic Pages Builder */
+    .pages-box {
       margin-top: 26px;
       padding-top: 24px;
-      border-top: 1px solid var(--border-subtle);
+      border-top: 1px solid var(--line);
     }
 
-    .pages-builder-top {
+    .pages-toolbar {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
       margin-bottom: 16px;
     }
 
-    .pages-builder-top h3 {
-      font-size: 16px;
-      font-weight: 500;
-      letter-spacing: -0.015em;
+    .pages-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin: 0 0 3px;
     }
 
-    .pages-builder-top span {
-      display: block;
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      margin-top: 3px;
+    .pages-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0;
     }
 
     .add-page-btn {
-      padding: 11px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--ink-dark);
-      background: var(--ink-dark);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--ink);
+      background: var(--surface-warm);
+      font-size: 0.88rem;
+      font-weight: 600;
       cursor: pointer;
-      white-space: nowrap;
     }
 
     .add-page-btn:disabled {
-      opacity: 0.4;
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
@@ -545,49 +393,47 @@
     }
 
     .pages-empty-hint {
-      padding: 16px 18px;
-      border-radius: 12px;
-      background: var(--bg-paper);
-      border: 1px dashed rgba(24, 23, 21, 0.22);
-      font-size: 13px;
-      color: var(--ink-muted);
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px dashed var(--line-strong);
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+      background: var(--bg);
     }
 
     .page-entry {
-      background: var(--bg-paper);
-      border: 1px solid rgba(24, 23, 21, 0.13);
-      border-radius: 13px;
-      padding: 18px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
     }
 
     .page-entry-head {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
+      align-items: center;
+      margin-bottom: 12px;
     }
 
     .page-entry-title {
-      font-size: 13px;
       font-weight: 600;
-      color: var(--ink-dark);
+      font-size: 0.92rem;
     }
 
     .remove-page-btn {
-      padding: 5px 10px;
-      border-radius: 7px;
-      border: 1px solid rgba(24, 23, 21, 0.16);
       background: transparent;
-      color: var(--ink-muted);
-      font-family: inherit;
-      font-size: 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.8rem;
+      color: var(--muted);
       cursor: pointer;
     }
 
     .remove-page-btn:hover {
-      color: var(--ink-dark);
-      border-color: var(--ink-dark);
+      color: var(--ink);
+      border-color: var(--ink);
     }
 
     .page-entry-fields {
@@ -596,520 +442,233 @@
       gap: 14px;
     }
 
-    .submit-row {
+    /* Submit Bar */
+    .submit-bar {
       margin-top: 28px;
       padding-top: 22px;
-      border-top: 1px solid var(--border-subtle);
+      border-top: 1px solid var(--line);
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 16px;
     }
 
     .submit-summary {
-      font-size: 13.5px;
-      color: var(--ink-muted);
+      font-size: 0.92rem;
+      color: var(--muted);
     }
 
-    .submit-summary strong {
-      color: var(--ink-dark);
-      font-weight: 500;
+    .submit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    .wa-order-btn {
-      padding: 14px 22px;
-      border-radius: 10px;
-      border: none;
-      background: var(--ink-dark);
+    .btn-primary {
+      background: var(--accent);
       color: #ffffff;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .wa-order-btn:hover {
-      opacity: 0.92;
-    }
-
-    .wa-status-note {
-      margin-top: 12px;
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      min-height: 18px;
-    }
-
-    /* Step 2: Downloaded Image Preview & Send to WhatsApp Section */
-    .order-send-section {
-      margin-top: 34px;
-      background: var(--bg-sheet);
-      border: 1.5px solid var(--border-strong);
-      border-radius: var(--radius-card);
-      padding: 28px;
-      display: none;
-    }
-
-    .order-send-section.is-visible {
-      display: block;
-    }
-
-    .order-send-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 20px;
-      margin-bottom: 22px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .order-send-step {
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 6px;
-    }
-
-    .order-send-head h3 {
-      font-size: 21px;
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      color: var(--ink-dark);
-    }
-
-    .order-send-head p {
-      font-size: 13px;
-      line-height: 1.58;
-      color: var(--ink-muted);
-      margin-top: 6px;
-      max-width: 620px;
-    }
-
-    .order-send-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .btn-secondary-outline {
-      padding: 12px 16px;
-      border-radius: 10px;
-      border: 1px solid rgba(24, 23, 21, 0.22);
-      background: var(--bg-paper);
-      color: var(--ink-dark);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .btn-secondary-outline:hover {
-      border-color: var(--ink-dark);
-    }
-
-    .btn-send-whatsapp {
+      border: none;
+      border-radius: 999px;
       padding: 13px 22px;
-      border-radius: 10px;
-      border: none;
-      background: var(--ink-dark);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 500;
+      font-size: 0.92rem;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    .btn-send-whatsapp:hover {
-      opacity: 0.92;
+    .btn-primary:hover {
+      background: var(--ink);
     }
 
-    .order-preview-frame {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 16px;
-      overflow: hidden;
-    }
-
-    .order-preview-img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 10px;
-      border: 1px solid rgba(24, 23, 21, 0.12);
-      background: var(--bg-paper);
-    }
-
-    .order-send-caption {
+    .status-line {
       margin-top: 14px;
-      font-size: 12.5px;
-      line-height: 1.55;
-      color: var(--ink-muted);
+      font-size: 0.88rem;
+      color: var(--muted);
+      min-height: 20px;
     }
 
-    .studio-footer {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 26px 40px 56px;
-      border-top: 1px solid var(--border-subtle);
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      font-size: 13px;
-      color: var(--ink-muted);
+      gap: 12px;
     }
 
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-
-    @media (max-width: 960px) {
-      .editorial-top-row,
-      .tier-selector-grid,
-      .bars-grid,
+    @media (max-width: 760px) {
+      .metrics-strip,
+      .tier-grid,
+      .form-grid,
       .page-entry-fields {
         grid-template-columns: 1fr;
       }
-    }
 
-    @media (max-width: 680px) {
-      .hero-stage {
-        min-height: 580px;
-        padding: 16px 14px 32px;
-      }
-
-      .wood-slats {
-        width: 24%;
-        min-width: 96px;
-      }
-
-      .floating-nav {
-        padding: 8px 8px 8px 14px;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .hero-copy-wrap {
-        margin-top: 20px;
-        padding: 0 4px;
-      }
-
-      .hero-subtitle {
-        font-size: 13.5px;
-        line-height: 1.55;
-      }
-
-      .workstation-svg {
-        max-width: 300px;
-      }
-
-      .hero-metrics {
-        gap: 10px;
-        padding-top: 12px;
-      }
-
-      .metric-value {
-        font-size: 1.35rem;
-      }
-
-      .metric-label {
-        min-width: 0;
-        width: 100%;
-        font-size: 10.5px;
-        padding-top: 6px;
-        margin-top: 6px;
-      }
-
-      .editorial-container {
-        padding: 48px 16px 60px;
-      }
-
-      .editorial-top-row {
-        gap: 14px;
-        padding-top: 28px;
-        margin-bottom: 28px;
-      }
-
-      .tier-card,
-      .brief-panel,
-      .order-send-section {
-        padding: 18px;
-        border-radius: 14px;
-      }
-
-      .add-page-btn,
-      .wa-order-btn,
-      .btn-secondary-outline,
-      .btn-send-whatsapp {
-        width: 100%;
-        min-height: 44px;
-      }
-
-      .studio-footer {
-        padding: 22px 16px 44px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-      }
-
-      .footer-links {
-        gap: 14px;
+      .brief-panel {
+        padding: 20px;
       }
     }
   </style>
 </head>
 <body>
-
-  <header class="hero-stage">
-    <div class="sunlight-beams"></div>
-    <div class="wood-slats"></div>
-    <div class="studio-floor"></div>
-
-    <img id="heroCustomImg" class="hero-custom-bg" alt="Mortx Web Studio Workstation" />
-    <div id="heroCustomOverlay" class="hero-custom-overlay"></div>
-
-    <nav class="floating-nav" aria-label="Primary Navigation">
-      <a class="brand-mark" href="index.html">
-        <svg class="brand-icon" viewBox="0 0 32 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M2 20L9.5 3L16 15.5L22.5 3L30 20H24.5L22 13.5L16 20L10 13.5L7.5 20H2Z" fill="white"/>
-        </svg>
-        <span id="navBrandName">Mortx Web Studio</span>
-      </a>
-
-      <div class="nav-links">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" id="navBrandName">Mortx Web Studio</a>
+      <nav class="nav-links" aria-label="Primary">
         <a href="index.html">Home</a>
-        <a class="active" href="order.html">Order Yours</a>
-        <a href="description.html">How It Works</a>
+        <a href="order.html" class="active">Order</a>
+        <a href="description.html">Services</a>
         <a href="about.html">About</a>
-      </div>
-
-      <a class="nav-cta" href="#configurator">Choose Tier</a>
-    </nav>
-
-    <div class="hero-copy-wrap">
-      <h1 class="hero-title" id="orderHeroTitle">Base Web or<br />Pro Web</h1>
-      <p class="hero-subtitle" id="orderHeroSub">
-        Fixed $75 Base Web up to 4 pages or $150 Pro Web up to 8 pages with elevated pro craft—fill out your brief, tap Download Order, then review your image below and tap Send to WhatsApp.
-      </p>
-    </div>
-
-    <div class="workstation-stage" id="defaultWorkstation">
-      <svg class="workstation-svg" viewBox="0 0 760 430" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Studio computer workstation on wooden desk">
-        <defs>
-          <linearGradient id="deskTopOrd" x1="0" y1="290" x2="760" y2="335" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#8b6645"/>
-            <stop offset="45%" stop-color="#a87e58"/>
-            <stop offset="100%" stop-color="#5d422b"/>
-          </linearGradient>
-          <linearGradient id="standOrd" x1="340" y1="220" x2="420" y2="296" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#a9a59e"/>
-            <stop offset="45%" stop-color="#e8e5df"/>
-            <stop offset="100%" stop-color="#8c877f"/>
-          </linearGradient>
-          <linearGradient id="screenOrd" x1="195" y1="34" x2="565" y2="232" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#27231f"/>
-            <stop offset="100%" stop-color="#110f0d"/>
-          </linearGradient>
-        </defs>
-        <rect x="135" y="332" width="16" height="92" rx="3" fill="#2c1e13"/>
-        <rect x="609" y="332" width="16" height="92" rx="3" fill="#23170e"/>
-        <polygon points="95,294 665,294 705,318 55,318" fill="url(#deskTopOrd)"/>
-        <rect x="55" y="318" width="650" height="16" rx="3" fill="#47311f"/>
-        <path d="M352 228 L408 228 L416 298 L344 298 Z" fill="url(#standOrd)"/>
-        <ellipse cx="380" cy="300" rx="68" ry="6" fill="#d7d3cb"/>
-        <rect x="182" y="22" width="396" height="222" rx="14" fill="#141312" stroke="#c9c4bc" stroke-width="3.5"/>
-        <rect x="193" y="33" width="374" height="196" rx="7" fill="url(#screenOrd)"/>
-        <rect x="212" y="48" width="336" height="16" rx="8" fill="#ffffff" fill-opacity="0.09"/>
-        <rect x="212" y="74" width="196" height="136" rx="8" fill="#2c251e"/>
-        <rect x="226" y="92" width="128" height="10" rx="3" fill="#f9f8f5"/>
-        <rect x="226" y="128" width="154" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.55"/>
-        <rect x="226" y="156" width="66" height="18" rx="5" fill="#f7f6f2"/>
-        <rect x="418" y="74" width="130" height="64" rx="8" fill="#3a3026"/>
-        <rect x="418" y="146" width="130" height="64" rx="8" fill="#25211d"/>
-        <polygon points="278,304 452,304 458,312 272,312" fill="#e8e5df"/>
-        <polygon points="472,304 516,304 520,312 468,312" fill="#dcd8d0"/>
-      </svg>
-    </div>
-
-    <div class="hero-metrics">
-      <div class="metric-item">
-        <span class="metric-value" id="ordM1Val">$75</span>
-        <span class="metric-label" id="ordM1Lbl">Base Web (4 Pages)</span>
-      </div>
-      <div class="metric-item">
-        <span class="metric-value" id="ordM2Val">$150</span>
-        <span class="metric-label" id="ordM2Lbl">Pro Web (8 Pages)</span>
-      </div>
-      <div class="metric-item">
-        <span class="metric-value" id="ordM3Val">WhatsApp</span>
-        <span class="metric-label" id="ordM3Lbl">Styled Image Handoff</span>
-      </div>
+      </nav>
     </div>
   </header>
 
-  <main class="editorial-container" id="configurator">
-    <div class="editorial-top-row">
-      <div class="section-index-wrap">
-        <span class="section-num" id="ordSecNum">01</span>
-        <span class="section-tag" id="ordSecTag">Tier &amp; Brief</span>
-      </div>
-      <h2 class="editorial-headline" id="orderSectionHeadline">Pick Base Web or Pro Web and write your vision freely.</h2>
-      <p class="editorial-side-note" id="orderSideNote">
-        Fixed $75 Base Web or $150 Pro Web with open writing bars, on-demand page sections, and a two-step download and WhatsApp handoff.
+  <section class="order-hero">
+    <div class="container">
+      <div class="eyebrow">Direct Studio Order</div>
+      <h1 class="hero-title" id="orderHeroTitle">Build your website order in one clear brief.</h1>
+      <p class="hero-sub" id="orderHeroSub">
+        Pick Base Web or Pro Web, fill in your project details, add only the pages you need, and send your order straight to WhatsApp immediately.
       </p>
-    </div>
 
-    <div class="tier-selector-grid" role="tablist" aria-label="Website Build Tiers">
-      <button type="button" class="tier-card active" data-tier="base" data-price="75" data-max-pages="4" aria-pressed="true">
+      <div class="metrics-strip">
+        <div class="metric-box">
+          <div class="metric-val" id="ordM1Val">$75 / $150</div>
+          <div class="metric-lbl" id="ordM1Lbl">Fixed Tier Pricing</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val" id="ordM2Val">Up to 4 / 8</div>
+          <div class="metric-lbl" id="ordM2Lbl">Pages per Package</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val" id="ordM3Val">Instant Text</div>
+          <div class="metric-lbl" id="ordM3Lbl">Direct WhatsApp Handoff</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="order-section">
+    <div class="container">
+      <div class="section-head">
         <div>
+          <span class="section-num" id="ordSecNum">01</span>
+          <span class="section-tag" id="ordSecTag">PACKAGE &amp; BRIEF</span>
+          <h2 class="section-headline" id="orderSectionHeadline">Choose Your Tier &amp; Project Brief</h2>
+          <p class="section-note" id="orderSideNote">
+            No image files or extra pop-ups—tapping Order by WhatsApp formats your order details into a message and opens WhatsApp right away.
+          </p>
+        </div>
+      </div>
+
+      <div class="tier-grid" role="group" aria-label="Website Packages">
+        <button type="button" class="tier-card active" data-tier="base" aria-pressed="true">
           <div class="tier-top">
             <span class="tier-name">Base Web</span>
             <span class="tier-price">$75</span>
           </div>
-          <p class="tier-desc">
-            Clean, responsive website build with open writing bars for your details, style, design, and special notes.
-          </p>
-        </div>
-        <div class="tier-meta">
-          <span>Fixed Price: $75</span>
-          <span>Up to 4 Pages</span>
-        </div>
-      </button>
+          <p class="tier-desc">Clean, responsive website build with essential sections and focused structure.</p>
+          <div class="tier-meta">Fixed $75 • Up to 4 pages</div>
+        </button>
 
-      <button type="button" class="tier-card" data-tier="pro" data-price="150" data-max-pages="8" aria-pressed="false">
-        <div>
+        <button type="button" class="tier-card" data-tier="pro" aria-pressed="false">
           <div class="tier-top">
             <span class="tier-name">Pro Web</span>
             <span class="tier-price">$150</span>
           </div>
-          <p class="tier-desc">
-            Everything built at a pro level and elevated across layout, motion, polish, and detail—with open writing bars for every section.
-          </p>
-        </div>
-        <div class="tier-meta">
-          <span>Fixed Price: $150</span>
-          <span>Up to 8 Pages • Pro Level</span>
-        </div>
-      </button>
-    </div>
-
-    <form class="brief-panel" id="orderBriefForm" novalidate>
-      <div class="brief-panel-header">
-        <div>
-          <h2 id="activeTierHeading">Base Web Brief — $75 Fixed</h2>
-          <p id="activeTierSub">Fill in any bar below in your own words. Tap Add a Page whenever you want to add a page section (up to 4 pages in Base Web).</p>
-        </div>
-        <div class="selected-tier-pill" id="selectedTierPill">Base Web • $75 • Max 4 Pages</div>
+          <p class="tier-desc">Elevated studio execution, richer visual polish, and expanded multi-page scope.</p>
+          <div class="tier-meta">Fixed $150 • Up to 8 pages</div>
+        </button>
       </div>
-
-      <div class="bars-grid">
-        <div class="bar-field">
-          <label for="clientName">Name</label>
-          <input id="clientName" class="write-bar" type="text" placeholder="Write your name..." />
-        </div>
-
-        <div class="bar-field">
-          <label for="websiteName">Website Name</label>
-          <input id="websiteName" class="write-bar" type="text" placeholder="Write the website or brand name..." />
-        </div>
-
-        <div class="bar-field full-width">
-          <label for="projectDescription">Description</label>
-          <textarea id="projectDescription" class="write-area" placeholder="Write a general description of what you want built..."></textarea>
-        </div>
-
-        <div class="bar-field">
-          <label for="styleNotes">Style</label>
-          <textarea id="styleNotes" class="write-area" placeholder="Describe the style, mood, colors, or tone you want..."></textarea>
-        </div>
-
-        <div class="bar-field">
-          <label for="designNotes">Design</label>
-          <textarea id="designNotes" class="write-area" placeholder="Describe the layout, visual structure, or design direction..."></textarea>
-        </div>
-
-        <div class="bar-field">
-          <label for="pagesOverview">Pages</label>
-          <textarea id="pagesOverview" class="write-area" placeholder="Write any notes about how your pages connect or flow..."></textarea>
-        </div>
-
-        <div class="bar-field">
-          <label for="anythingSpecial">Anything Special</label>
-          <textarea id="anythingSpecial" class="write-area" placeholder="Write any special effects, animations, features, or details..."></textarea>
-        </div>
-
-        <div class="bar-field full-width">
-          <label for="aboutWebsite">About Website</label>
-          <textarea id="aboutWebsite" class="write-area" placeholder="Write what the website is about, who it serves, or its purpose..."></textarea>
-        </div>
-      </div>
-
-      <div class="pages-builder">
-        <div class="pages-builder-top">
+            <form class="brief-panel" id="orderBriefForm">
+        <div class="brief-header">
           <div>
-            <h3 id="pagesBuilderTitle">Page Breakdown (0 of 4 Added)</h3>
-            <span id="pagesBuilderLimitNote">Tap Add a Page to reveal a new page section (up to 4 pages in Base Web).</span>
+            <h3 id="activeTierHeading">Base Web Brief — $75 Fixed</h3>
+            <p id="activeTierSub">Standard build at $75 fixed with up to 4 pages. Write freely in every bar below.</p>
           </div>
-          <button type="button" class="add-page-btn" id="addPageBtn">+ Add a Page</button>
+          <div class="tier-pill" id="selectedTierPill">Base Web • $75 • Max 4 Pages</div>
         </div>
 
-        <div class="pages-list" id="pagesList"></div>
-      </div>
+        <div class="form-grid">
+          <div class="bar-field">
+            <label for="clientName">Your Name</label>
+            <input type="text" id="clientName" class="write-bar" placeholder="Your full name" />
+          </div>
 
-      <div class="submit-row">
-        <div class="submit-summary" id="submitSummaryText">
-          Selected: <strong>Base Web ($75)</strong> • Pages added: <strong id="summaryPageCount">0 / 4</strong>
+          <div class="bar-field">
+            <label for="websiteName">Website / Brand Name</label>
+            <input type="text" id="websiteName" class="write-bar" placeholder="e.g. Mortx Web Studio" />
+          </div>
+
+          <div class="bar-field full">
+            <label for="projectDescription">Project Description</label>
+            <textarea id="projectDescription" class="write-area" placeholder="What does your business or website do, and who is it for?"></textarea>
+          </div>
+
+          <div class="bar-field">
+            <label for="styleNotes">Style &amp; Vibe</label>
+            <input type="text" id="styleNotes" class="write-bar" placeholder="e.g. Minimal, warm editorial, modern, bold..." />
+          </div>
+
+          <div class="bar-field">
+            <label for="designNotes">Design &amp; Color Notes</label>
+            <input type="text" id="designNotes" class="write-bar" placeholder="Preferred colors, fonts, or layout feel" />
+          </div>
+
+          <div class="bar-field">
+            <label for="pagesOverview">Pages Summary</label>
+            <input type="text" id="pagesOverview" class="write-bar" placeholder="Quick note on how you want pages structured" />
+          </div>
+
+          <div class="bar-field">
+            <label for="anythingSpecial">Anything Special</label>
+            <input type="text" id="anythingSpecial" class="write-bar" placeholder="Animations, forms, booking links, or special notes" />
+          </div>
+
+          <div class="bar-field full">
+            <label for="aboutWebsite">Additional Context / Reference Links</label>
+            <textarea id="aboutWebsite" class="write-area" placeholder="Any extra details or reference sites you like..."></textarea>
+          </div>
         </div>
-        <button type="submit" class="wa-order-btn" id="downloadOrderBtn">Download Order</button>
-      </div>
-      <div class="wa-status-note" id="waSheetStatus"></div>
-    </form>
 
-    <section class="order-send-section" id="orderSendSection" aria-live="polite" aria-label="Order Image Preview and WhatsApp Send">
-      <div class="order-send-head">
-        <div>
-          <div class="order-send-step">Step 2 • Preview &amp; Send</div>
-          <h3>Your order image is ready</h3>
-          <p id="orderSendInstructions">
-            Review your styled order image below. It has already been downloaded—tap <strong>Send to WhatsApp</strong> to share it directly or open WhatsApp with your order note.
-          </p>
+        <div class="pages-box">
+          <div class="pages-toolbar">
+            <div>
+              <p class="pages-title" id="pagesBuilderTitle">Page Breakdown (0 of 4 Added)</p>
+              <p class="pages-note" id="pagesBuilderLimitNote">
+                Tap Add a Page to bring up a new page section (up to 4 pages in Base Web).
+              </p>
+            </div>
+            <button type="button" class="add-page-btn" id="addPageBtn">+ Add a Page</button>
+          </div>
+
+          <div class="pages-list" id="pagesList"></div>
         </div>
-        <div class="order-send-actions">
-          <button type="button" class="btn-secondary-outline" id="downloadAgainBtn">Download Again</button>
-          <button type="button" class="btn-send-whatsapp" id="sendToWhatsappBtn">Send to WhatsApp</button>
+
+        <div class="submit-bar">
+          <div class="submit-summary" id="submitSummaryText">
+            Selected: <strong>Base Web ($75)</strong> • Pages added: <strong id="summaryPageCount">0 / 4</strong>
+          </div>
+          <div class="submit-actions">
+            <button type="submit" class="btn-primary" id="sendToWhatsappBtn">Order by WhatsApp</button>
+          </div>
         </div>
-      </div>
 
-      <div class="order-preview-frame">
-        <img id="generatedOrderPreviewImg" class="order-preview-img" alt="Generated website order summary image" />
-      </div>
-
-      <p class="order-send-caption" id="orderSendCaption">
-        File: order-summary-order.png • If WhatsApp opens as a chat link on desktop or browser without direct file sharing, attach the downloaded PNG image from your downloads folder.
-      </p>
-    </section>
+        <div class="status-line" id="waStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
   </main>
 
-  <footer class="studio-footer">
-    <div>
-      <strong id="footerBrand" style="color: var(--ink-dark); font-weight: 500;">Mortx Web Studio</strong>
-      <span> — Base Web &amp; Pro Web Order</span>
-    </div>
-    <div class="footer-links">
-      <a href="index.html">Home</a>
-      <a href="order.html">Order Yours</a>
-      <a href="description.html">How It Works</a>
-      <a href="about.html">About</a>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="footerBrand">Mortx Web Studio</span>. All rights reserved.</span>
+      <span>Direct WhatsApp: 03313544552</span>
     </div>
   </footer>
     <script type="module">
@@ -1145,7 +704,6 @@
 
     let currentTier = TIERS.base;
     let whatsappNumber = "923313544552";
-    let latestOrderBundle = null;
 
     const escapeHtml = (str) =>
       String(str ?? "")
@@ -1165,10 +723,7 @@
 
     const pagesList = document.getElementById("pagesList");
     const addPageBtn = document.getElementById("addPageBtn");
-    const waSheetStatus = document.getElementById("waSheetStatus");
-    const orderSendSection = document.getElementById("orderSendSection");
-    const generatedOrderPreviewImg = document.getElementById("generatedOrderPreviewImg");
-    const orderSendCaption = document.getElementById("orderSendCaption");
+    const waStatus = document.getElementById("waStatus");
 
     function renderEmptyHintIfNeeded() {
       const entries = [...pagesList.querySelectorAll(".page-entry")];
@@ -1292,301 +847,44 @@
         pagesNotes: document.getElementById("pagesOverview").value.trim() || "Not specified",
         anythingSpecial: document.getElementById("anythingSpecial").value.trim() || "Not specified",
         aboutWebsite: document.getElementById("aboutWebsite").value.trim() || "Not specified",
-        pages,
-        submittedAt: new Date().toLocaleString()
+        pages
       };
     }
 
-    function wrapCanvasLines(ctx, text, maxWidth) {
-      const paragraphs = String(text ?? "").split("\n");
-      const lines = [];
-      paragraphs.forEach((para) => {
-        const words = para.split(/\s+/).filter(Boolean);
-        if (!words.length) {
-          lines.push("");
-          return;
-        }
-        let current = words[0];
-        for (let i = 1; i < words.length; i++) {
-          const test = `${current} ${words[i]}`;
-          if (ctx.measureText(test).width <= maxWidth) {
-            current = test;
-          } else {
-            lines.push(current);
-            current = words[i];
-          }
-        }
-        lines.push(current);
-      });
-      return lines.length ? lines : ["Not specified"];
-    }
-
-    function drawRoundedRect(ctx, x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.roundRect(x, y, w, h, r);
-    }
-
-    function buildStyledOrderImageDataUrl(data) {
-      const width = 1200;
-      const padX = 56;
-      const cardX = 36;
-      const cardW = width - cardX * 2;
-      const innerW = width - padX * 2;
-
-      const measureCanvas = document.createElement("canvas");
-      const mCtx = measureCanvas.getContext("2d");
-
-      const fieldEntries = [
-        ["Tier", `${data.tier} (${data.price} fixed — ${data.executionLevel})`],
-        ["Name", data.name],
-        ["Website Name", data.websiteName],
-        ["Description", data.description],
-        ["Style", data.style],
-        ["Design", data.design],
-        ["Pages", data.pagesNotes],
-        ["Anything Special", data.anythingSpecial],
-        ["About Website", data.aboutWebsite],
-        ["Date", data.submittedAt]
-      ];
-
-      const labelColW = 220;
-      const valMaxW = innerW - labelColW - 36;
-      const lineH = 22;
-
-      mCtx.font = "400 17px Inter, -apple-system, BlinkMacSystemFont, sans-serif";
-      const measuredRows = fieldEntries.map(([k, v]) => {
-        const lines = wrapCanvasLines(mCtx, v, valMaxW);
-        const rowH = Math.max(46, lines.length * lineH + 22);
-        return { k, v, lines, rowH };
-      });
-
-      const tableH = measuredRows.reduce((sum, r) => sum + r.rowH, 0);
-      const measuredPages = data.pages.map((p) => {
-        const pLines = wrapCanvasLines(mCtx, p.description, innerW - 36);
-        const pH = Math.max(76, 48 + pLines.length * lineH);
-        return { ...p, pLines, pH };
-      });
-
-      const pagesSectionH = measuredPages.length
-        ? 44 + measuredPages.reduce((sum, p) => sum + p.pH + 14, 0)
-        : 44;
-
-      const totalH = 196 + tableH + 34 + pagesSectionH + 92;
-
-      const canvas = document.createElement("canvas");
-      canvas.width = width;
-      canvas.height = totalH;
-      const ctx = canvas.getContext("2d");
-
-      ctx.fillStyle = "#f7f6f2";
-      ctx.fillRect(0, 0, width, totalH);
-
-      const sheetTop = 36;
-      const sheetH = totalH - 72;
-      const sheetGrad = ctx.createLinearGradient(0, sheetTop, 0, sheetTop + 220);
-      sheetGrad.addColorStop(0, "#efede7");
-      sheetGrad.addColorStop(1, "#fbfaf7");
-
-      ctx.save();
-      drawRoundedRect(ctx, cardX, sheetTop, cardW, sheetH, 20);
-      ctx.fillStyle = sheetGrad;
-      ctx.fill();
-      ctx.lineWidth = 1.5;
-      ctx.strokeStyle = "rgba(24, 23, 21, 0.22)";
-      ctx.stroke();
-      ctx.restore();
-
-      const headerGrad = ctx.createLinearGradient(cardX, sheetTop, cardX + cardW, sheetTop + 130);
-      headerGrad.addColorStop(0, "#746654");
-      headerGrad.addColorStop(0.55, "#9b8b76");
-      headerGrad.addColorStop(1, "#2e241b");
-      ctx.save();
-      drawRoundedRect(ctx, cardX, sheetTop, cardW, 128, [20, 20, 0, 0]);
-      ctx.fillStyle = headerGrad;
-      ctx.fill();
-      ctx.restore();
-
-      ctx.fillStyle = "rgba(249, 248, 245, 0.82)";
-      ctx.font = "600 12px Inter, -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText("MORTX WEB STUDIO  •  STYLED ORDER IMAGE", padX, sheetTop + 42);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "500 32px Inter, -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText(data.websiteName || "Website Order", padX, sheetTop + 84);
-
-      ctx.fillStyle = "rgba(249, 248, 245, 0.86)";
-      ctx.font = "400 15px Inter, -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText(`${data.tier} (${data.price} Fixed)  •  ${data.pageLimit}`, padX, sheetTop + 111);
-
-      const badgeW = 196;
-      const badgeH = 74;
-      const badgeX = width - padX - badgeW;
-      const badgeY = sheetTop + 27;
-      ctx.save();
-      drawRoundedRect(ctx, badgeX, badgeY, badgeW, badgeH, 12);
-      ctx.fillStyle = "#fbfaf7";
-      ctx.fill();
-      ctx.restore();
-
-      ctx.fillStyle = "#181715";
-      ctx.font = "500 28px Inter, -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(data.price, badgeX + badgeW / 2, badgeY + 37);
-      ctx.fillStyle = "#6e6a63";
-      ctx.font = "500 12px Inter, -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText(data.tier, badgeX + badgeW / 2, badgeY + 58);
-      ctx.textAlign = "left";
-
-      let curY = sheetTop + 158;
-
-      ctx.save();
-      drawRoundedRect(ctx, padX, curY, innerW, tableH, 14);
-      ctx.fillStyle = "#fbfaf7";
-      ctx.fill();
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = "rgba(24, 23, 21, 0.14)";
-      ctx.stroke();
-      ctx.clip();
-
-      let rY = curY;
-      measuredRows.forEach((row, idx) => {
-        if (idx % 2 === 1) {
-          ctx.fillStyle = "rgba(239, 237, 231, 0.55)";
-          ctx.fillRect(padX, rY, innerW, row.rowH);
-        }
-        ctx.fillStyle = "rgba(239, 237, 231, 0.85)";
-        ctx.fillRect(padX, rY, labelColW, row.rowH);
-
-        ctx.strokeStyle = "rgba(24, 23, 21, 0.12)";
-        ctx.beginPath();
-        ctx.moveTo(padX + labelColW, rY);
-        ctx.lineTo(padX + labelColW, rY + row.rowH);
-        if (idx > 0) {
-          ctx.moveTo(padX, rY);
-          ctx.lineTo(padX + innerW, rY);
-        }
-        ctx.stroke();
-
-        ctx.fillStyle = "#6e6a63";
-        ctx.font = "500 15px Inter, -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.fillText(row.k, padX + 18, rY + 28);
-
-        ctx.fillStyle = "#181715";
-        ctx.font = "400 17px Inter, -apple-system, BlinkMacSystemFont, sans-serif";
-        row.lines.forEach((ln, lIdx) => {
-          ctx.fillText(ln, padX + labelColW + 18, rY + 28 + lIdx * lineH);
-        });
-
-        rY += row.rowH;
-      });
-      ctx.restore();
-
-      curY += tableH + 30;
-
-      ctx.fillStyle = "#181715";
-      ctx.font = "600 17px Inter, -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText(
-        measuredPages.length ? `Added Pages (${measuredPages.length})` : "Added Pages (None added)",
-        padX,
-        curY + 14
-      );
-      curY += 32;
-
-      measuredPages.forEach((p) => {
-        ctx.save();
-        drawRoundedRect(ctx, padX, curY, innerW, p.pH, 13);
-        ctx.fillStyle = "#fbfaf7";
-        ctx.fill();
-        ctx.lineWidth = 1;
-        ctx.strokeStyle = "rgba(24, 23, 21, 0.14)";
-        ctx.stroke();
-        ctx.restore();
-
-        ctx.fillStyle = "#181715";
-        ctx.font = "600 16px Inter, -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.fillText(
-          `Page ${String(p.index).padStart(2, "0")} — ${p.name}`,
-          padX + 18,
-          curY + 28
-        );
-
-        ctx.fillStyle = "#6e6a63";
-        ctx.font = "400 16px Inter, -apple-system, BlinkMacSystemFont, sans-serif";
-        p.pLines.forEach((ln, lIdx) => {
-          ctx.fillText(ln, padX + 18, curY + 54 + lIdx * lineH);
-        });
-
-        curY += p.pH + 14;
-      });
-
-      ctx.fillStyle = "#6e6a63";
-      ctx.font = "400 13px Inter, -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText("Mortx Web Studio  •  Attach this downloaded image in WhatsApp", padX, sheetTop + sheetH - 22);
-
-      return canvas.toDataURL("image/png");
-    }
-          function dataUrlToFile(dataUrl, fileName) {
-      const [header, base64] = dataUrl.split(",");
-      const mimeMatch = header.match(/data:(.*?);base64/);
-      const mime = mimeMatch ? mimeMatch[1] : "image/png";
-      const binary = atob(base64);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) {
-        bytes[i] = binary.charCodeAt(i);
-      }
-      return new File([bytes], fileName, { type: mime });
-    }
-
-    function downloadDataUrl(dataUrl, fileName) {
-      const a = document.createElement("a");
-      a.href = dataUrl;
-      a.download = fileName;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    }
-
-    function buildWhatsappMessage(data, fileName) {
-      return [
+    function buildWhatsappOrderText(data) {
+      const lines = [
         "Mortx Web Studio — New Website Order",
-        "To WhatsApp: 03313544552 (+923313544552)",
-        `Image File: ${fileName}`,
-        `Tier: ${data.tier} (${data.price})`,
+        `Package: ${data.tier} (${data.price} Fixed)`,
+        `Build Scope: ${data.executionLevel} (${data.pageLimit})`,
         `Name: ${data.name}`,
         `Website Name: ${data.websiteName}`,
-        `Pages Added: ${data.pages.length}`
-      ].join("\n");
+        `Project Description: ${data.description}`,
+        `Style: ${data.style}`,
+        `Design Notes: ${data.design}`,
+        `Pages Summary: ${data.pagesNotes}`,
+        `Anything Special: ${data.anythingSpecial}`,
+        `Additional Context: ${data.aboutWebsite}`,
+        `Added Pages (${data.pages.length}):`
+      ];
+
+      if (data.pages.length === 0) {
+        lines.push("- None specified");
+      } else {
+        data.pages.forEach((p) => {
+          lines.push(`${p.index}. ${p.name} — ${p.description}`);
+        });
+      }
+
+      return lines.join("\n");
     }
 
-    function prepareAndDownloadOrder() {
+    function sendOrderImmediatelyToWhatsapp() {
       const data = collectOrderData();
-      const dataUrl = buildStyledOrderImageDataUrl(data);
-      const slug = (data.websiteName || "order-summary")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "") || "order-summary";
-      const fileName = `${slug}-order.png`;
-      const waText = buildWhatsappMessage(data, fileName);
+      const message = buildWhatsappOrderText(data);
+      const waUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
-      downloadDataUrl(dataUrl, fileName);
-
-      latestOrderBundle = {
-        data,
-        dataUrl,
-        fileName,
-        waText
-      };
-
-      generatedOrderPreviewImg.src = dataUrl;
-      orderSendCaption.textContent = `Downloaded ${fileName} • Sending to WhatsApp: +${whatsappNumber} (03313544552) • Pages added: ${data.pages.length}`;
-      orderSendSection.classList.add("is-visible");
-      waSheetStatus.textContent = `Downloaded ${fileName}. View your order image below and tap Order by WhatsApp to send to +${whatsappNumber}.`;
-      orderSendSection.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    const sendBtnEl = document.getElementById("sendToWhatsappBtn");
-    if (sendBtnEl) {
-      sendBtnEl.textContent = "Order by WhatsApp";
+      waStatus.textContent = `Opening WhatsApp for +${whatsappNumber} with your order details...`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
     }
 
     document.querySelectorAll(".tier-card").forEach((card) => {
@@ -1601,50 +899,7 @@
 
     document.getElementById("orderBriefForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      prepareAndDownloadOrder();
-    });
-
-    document.getElementById("downloadAgainBtn").addEventListener("click", () => {
-      if (!latestOrderBundle) {
-        prepareAndDownloadOrder();
-        return;
-      }
-      downloadDataUrl(latestOrderBundle.dataUrl, latestOrderBundle.fileName);
-      waSheetStatus.textContent = `Downloaded ${latestOrderBundle.fileName} again.`;
-    });
-
-    document.getElementById("sendToWhatsappBtn").addEventListener("click", async () => {
-      if (!latestOrderBundle) {
-        prepareAndDownloadOrder();
-      }
-      const { dataUrl, fileName, waText } = latestOrderBundle;
-      const waUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(waText)}`;
-
-      try {
-        const orderFile = dataUrlToFile(dataUrl, fileName);
-        if (
-          typeof navigator !== "undefined" &&
-          typeof navigator.share === "function" &&
-          typeof navigator.canShare === "function" &&
-          navigator.canShare({ files: [orderFile] })
-        ) {
-          await navigator.share({
-            title: `${fileName}`,
-            text: waText,
-            files: [orderFile]
-          });
-          waSheetStatus.textContent = `Shared ${fileName} to +${whatsappNumber}.`;
-          return;
-        }
-      } catch (shareErr) {
-        if (shareErr && shareErr.name === "AbortError") {
-          waSheetStatus.textContent = `Share canceled. Tap Order by WhatsApp again or attach ${fileName} in WhatsApp (+${whatsappNumber}).`;
-          return;
-        }
-      }
-
-      waSheetStatus.textContent = `Opening WhatsApp for +${whatsappNumber}—attach ${fileName} from your downloaded files.`;
-      window.open(waUrl, "_blank", "noopener,noreferrer");
+      sendOrderImmediatelyToWhatsapp();
     });
 
     selectTier("base");
@@ -1684,14 +939,6 @@
         setText("ordSecTag", ord.secTag);
         setText("orderSectionHeadline", ord.orderSectionHeadline);
         setText("orderSideNote", ord.orderSideNote);
-
-        if (d.heroImage && /^(https?:\/\/|data:image\/)/i.test(d.heroImage.trim())) {
-          const heroImg = document.getElementById("heroCustomImg");
-          heroImg.src = d.heroImage.trim();
-          heroImg.style.display = "block";
-          document.getElementById("heroCustomOverlay").style.display = "block";
-          document.getElementById("defaultWorkstation").style.visibility = "hidden";
-        }
       }
     } catch (err) {
       console.warn("Firestore read skipped on Order page:", err);
