@@ -389,7 +389,7 @@
     }
   </style>
 </head>
-  <body>
+<body>
 
   <!-- Firebase Admin Login Gate -->
   <section class="login-gate" id="loginGate">
@@ -1221,6 +1221,91 @@
       return btoa(bin);
     }
 
+    function dataUrlToBase64(dataUrl) {
+      const commaIdx = String(dataUrl || "").indexOf(",");
+      return commaIdx >= 0 ? dataUrl.slice(commaIdx + 1) : "";
+    }
+
+    async function uploadGalleryImageToRepo(repoPath, dataUrl, token, feedback) {
+      const base64Content = dataUrlToBase64(dataUrl);
+      if (!base64Content) {
+        throw new Error("Invalid compressed image data.");
+      }
+
+      const apiUrl = `https://api.github.com/repos/${WORKFLOW_OWNER}/${WORKFLOW_REPO}/contents/${repoPath}`;
+      const headers = {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28"
+      };
+
+      let existingSha = "";
+      const checkRes = await fetch(`${apiUrl}?ref=main`, { headers, cache: "no-store" });
+      if (checkRes.ok) {
+        const existingData = await checkRes.json().catch(() => null);
+        if (existingData && existingData.sha) {
+          existingSha = existingData.sha;
+        }
+      }
+
+      if (feedback) feedback.textContent = `Saving ${repoPath} to repo...`;
+
+      const putBody = {
+        message: `chore(admin): upload gallery image ${repoPath}`,
+        content: base64Content,
+        branch: "main"
+      };
+      if (existingSha) {
+        putBody.sha = existingSha;
+      }
+
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
+        headers: {
+          ...headers,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(putBody)
+      });
+
+      if (!putRes.ok) {
+        const errText = await putRes.text().catch(() => "");
+        throw new Error(`Image upload failed (${putRes.status}): ${errText || putRes.statusText}`);
+      }
+
+      return `./${repoPath}`;
+    }
+
+    async function preparePublishState(rawState, token, feedback) {
+      const nextState = cloneState(rawState);
+
+      if (typeof nextState.heroImage === "string" && /^data:image\//i.test(nextState.heroImage.trim())) {
+        nextState.heroImage = await uploadGalleryImageToRepo(
+          "assets/gallery/hero.jpg",
+          nextState.heroImage.trim(),
+          token,
+          feedback
+        );
+      }
+
+      if (Array.isArray(nextState.slots)) {
+        for (let i = 0; i < nextState.slots.length; i++) {
+          const slot = nextState.slots[i];
+          if (slot && typeof slot.image === "string" && /^data:image\//i.test(slot.image.trim())) {
+            const slotPath = `assets/gallery/slot-${i + 1}.jpg`;
+            slot.image = await uploadGalleryImageToRepo(
+              slotPath,
+              slot.image.trim(),
+              token,
+              feedback
+            );
+          }
+        }
+      }
+
+      return nextState;
+    }
+
     document.getElementById("publishChangesBtn")?.addEventListener("click", async () => {
       const feedback = document.getElementById("saveFeedback");
       const tokenInput = document.getElementById("ghTokenInput");
@@ -1234,10 +1319,18 @@
 
       const btn = document.getElementById("publishChangesBtn");
       if (btn) btn.disabled = true;
-      if (feedback) feedback.textContent = "Publishing via GitHub Actions...";
+      if (feedback) feedback.textContent = "Preparing gallery images...";
 
       try {
-        const contentB64 = toBase64Utf8(JSON.stringify(state, null, 2));
+        const publishPayload = await preparePublishState(state, token, feedback);
+        const contentB64 = toBase64Utf8(JSON.stringify(publishPayload, null, 2));
+
+        if (contentB64.length > 65000) {
+          throw new Error(`Payload too large (${contentB64.length} chars).`);
+        }
+
+        if (feedback) feedback.textContent = "Publishing via GitHub Actions...";
+
         const url = `https://api.github.com/repos/${WORKFLOW_OWNER}/${WORKFLOW_REPO}/actions/workflows/${WORKFLOW_FILE}/dispatches`;
         const res = await fetch(url, {
           method: "POST",
@@ -1260,7 +1353,10 @@
           throw new Error(`GitHub dispatch failed (${res.status}): ${errText || res.statusText}`);
         }
 
-        if (feedback) feedback.textContent = "Published! GitHub Action is updating data/studio-content.json.";
+        state = cloneState(publishPayload);
+        renderSharedHero();
+        renderPageBody();
+        if (feedback) feedback.textContent = "Published! Images saved & GitHub Action updating data/studio-content.json.";
       } catch (err) {
         console.error(err);
         if (feedback) feedback.textContent = err.message || "Publish failed.";
