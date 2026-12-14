@@ -841,7 +841,8 @@
       </div>
     </div>
   </header>
-    <main class="editorial-container" id="configurator">
+
+  <main class="editorial-container" id="configurator">
     <div class="editorial-top-row">
       <div class="section-index-wrap">
         <span class="section-num" id="ordSecNum">01</span>
@@ -959,7 +960,8 @@
       <div class="wa-status-note" id="waSheetStatus"></div>
     </form>
   </main>
-    <footer class="studio-footer">
+
+  <footer class="studio-footer">
     <div>
       <strong id="footerBrand" style="color: var(--ink-dark); font-weight: 500;">Mortx Web Studio</strong>
       <span> — Base Web &amp; Pro Web Order</span>
@@ -970,21 +972,8 @@
       <a href="description.html">How It Works</a>
       <a href="about.html">About</a>
     </div>
-    </footer>
-      <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyBs1y10xce6o7zOwlVGe2GIAQbfhOUpEAI",
-      authDomain: "mortx-webstudio.firebaseapp.com",
-      projectId: "mortx-webstudio",
-      storageBucket: "mortx-webstudio.firebasestorage.app",
-      messagingSenderId: "1008069691087",
-      appId: "1:1008069691087:web:5bfd44667bf4d9916359ba",
-      measurementId: "G-78YGE7CVVX"
-    };
-
+  </footer>
+    <script type="module">
     const TIERS = {
       base: {
         key: "base",
@@ -1203,51 +1192,50 @@
     selectTier("base");
 
     try {
-      const app = initializeApp(firebaseConfig);
-      const db = getFirestore(app);
-      const snap = await getDoc(doc(db, "studio_content", "mortx-webstudio"));
+      const res = await fetch(`data/studio-content.json?t=${Date.now()}`, { cache: "no-store" });
+      if (res.ok) {
+        const d = await res.json();
+        if (d && typeof d === "object") {
+          const ord = d.orderPage || d.order || {};
 
-      if (snap.exists()) {
-        const d = snap.data();
-        const ord = d.orderPage || d.order || {};
-
-        if (typeof ord.whatsapp === "string" && ord.whatsapp.trim()) {
-          const digits = ord.whatsapp.replace(/\D/g, "");
-          if (digits.startsWith("0") && digits.length === 11) {
-            whatsappNumber = "92" + digits.slice(1);
-          } else if (digits.length >= 8) {
-            whatsappNumber = digits;
+          if (typeof ord.whatsapp === "string" && ord.whatsapp.trim()) {
+            const digits = ord.whatsapp.replace(/\D/g, "");
+            if (digits.startsWith("0") && digits.length === 11) {
+              whatsappNumber = "92" + digits.slice(1);
+            } else if (digits.length >= 8) {
+              whatsappNumber = digits;
+            }
           }
-        }
 
-        setText("navBrandName", d.brandName || ord.brandName);
-        setText("footerBrand", d.brandName || ord.brandName);
+          setText("navBrandName", d.brandName || ord.brandName);
+          setText("footerBrand", d.brandName || ord.brandName);
 
-        if (ord.orderHeroTitle) {
-          document.getElementById("orderHeroTitle").innerHTML = nl2br(ord.orderHeroTitle);
-        }
-        setText("orderHeroSub", ord.orderHeroSub);
-        setText("ordM1Val", ord.m1Val);
-        setText("ordM1Lbl", ord.m1Lbl);
-        setText("ordM2Val", ord.m2Val);
-        setText("ordM2Lbl", ord.m2Lbl);
-        setText("ordM3Val", ord.m3Val);
-        setText("ordM3Lbl", ord.m3Lbl);
-        setText("ordSecNum", ord.secNum);
-        setText("ordSecTag", ord.secTag);
-        setText("orderSectionHeadline", ord.orderSectionHeadline);
-        setText("orderSideNote", ord.orderSideNote);
+          if (ord.orderHeroTitle) {
+            document.getElementById("orderHeroTitle").innerHTML = nl2br(ord.orderHeroTitle);
+          }
+          setText("orderHeroSub", ord.orderHeroSub);
+          setText("ordM1Val", ord.m1Val);
+          setText("ordM1Lbl", ord.m1Lbl);
+          setText("ordM2Val", ord.m2Val);
+          setText("ordM2Lbl", ord.m2Lbl);
+          setText("ordM3Val", ord.m3Val);
+          setText("ordM3Lbl", ord.m3Lbl);
+          setText("ordSecNum", ord.secNum);
+          setText("ordSecTag", ord.secTag);
+          setText("orderSectionHeadline", ord.orderSectionHeadline);
+          setText("orderSideNote", ord.orderSideNote);
 
-        if (d.heroImage && /^(https?:\/\/|data:image\/)/i.test(d.heroImage.trim())) {
-          const heroImg = document.getElementById("heroCustomImg");
-          heroImg.src = d.heroImage.trim();
-          heroImg.style.display = "block";
-          document.getElementById("heroCustomOverlay").style.display = "block";
-          document.getElementById("defaultWorkstation").style.visibility = "hidden";
+          if (d.heroImage && /^(https?:\/\/|data:image\/)/i.test(d.heroImage.trim())) {
+            const heroImg = document.getElementById("heroCustomImg");
+            heroImg.src = d.heroImage.trim();
+            heroImg.style.display = "block";
+            document.getElementById("heroCustomOverlay").style.display = "block";
+            document.getElementById("defaultWorkstation").style.visibility = "hidden";
+          }
         }
       }
     } catch (err) {
-      console.warn("Firestore read skipped on Order page:", err);
+      console.warn("Studio JSON not loaded on Order page, using defaults:", err);
     }
   </script>
 </body>
