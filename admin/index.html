@@ -11,6 +11,7 @@
     :root {
       --bg-paper: #f7f6f2;
       --bg-card: #efede7;
+      --bg-sheet: #fbfaf7;
       --ink-dark: #181715;
       --ink-muted: #6e6a63;
       --ink-light: #f9f8f5;
@@ -126,482 +127,7 @@
     .admin-actions { display: flex; align-items: center; gap: 10px; }
 
     .btn-save { padding: 8px 15px; border-radius: 8px; border: none; background: #ffffff; color: #181715; font-size: 12.5px; font-weight: 600; cursor: pointer; }
-    .btn-logout { padding: 8px 13px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.24); background: transparent; color: #ffffff; font-size: 12.5px; cursor: pointer; }
-
-    /* Exact Website Hero & Sunlit Architectural Layout */
-    .hero-stage {
-      position: relative;
-      width: 100%;
-      min-height: 760px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      padding: 24px 24px 44px;
-      overflow: hidden;
-      background: linear-gradient(112deg, #746654 0%, #9b8b76 34%, #6a5a48 68%, #2e241b 100%);
-      color: var(--ink-light);
-    }
-
-    .sunlight-beams {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(122deg, rgba(255, 244, 224, 0.24) 0%, rgba(255, 244, 224, 0.08) 26%, transparent 44%),
-        linear-gradient(122deg, transparent 36%, rgba(255, 241, 218, 0.16) 46%, transparent 62%),
-        radial-gradient(circle at 36% 24%, rgba(255, 245, 228, 0.22), transparent 55%);
-      z-index: 1;
-    }
-
-    .wood-slats {
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 28%;
-      min-width: 180px;
-      height: 76%;
-      pointer-events: none;
-      z-index: 2;
-      background: repeating-linear-gradient(90deg, #1e160f 0px, #1e160f 12px, #5b432d 12px, #73563b 24px, #3a291b 28px);
-      box-shadow: -24px 0 48px rgba(18, 13, 9, 0.45);
-      opacity: 0.96;
-    }
-
-    .studio-floor {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 29%;
-      z-index: 2;
-      background:
-        linear-gradient(180deg, rgba(22, 16, 11, 0.55) 0%, rgba(36, 26, 18, 0.15) 28%, rgba(16, 11, 8, 0.72) 100%),
-        repeating-linear-gradient(0deg, #4b3726 0px, #58412d 18px, #3d2c1e 19px, #4f3a28 38px);
-      border-top: 1px solid rgba(255, 236, 210, 0.12);
-    }
-
-    .hero-custom-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; display: none; }
-    .hero-custom-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22, 18, 14, 0.48) 0%, rgba(22, 18, 14, 0.25) 50%, rgba(18, 14, 11, 0.78) 100%); z-index: 2; display: none; }
-
-    /* Floating Glass Navbar */
-    .floating-nav {
-      position: relative;
-      z-index: 10;
-      width: 100%;
-      max-width: 780px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 8px 10px 8px 22px;
-      background: var(--glass-nav);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      border-radius: 14px;
-      box-shadow: 0 16px 40px rgba(15, 11, 8, 0.25);
-    }
-
-    .brand-mark { display: inline-flex; align-items: center; gap: 10px; color: #ffffff; font-weight: 500; font-size: 14px; letter-spacing: -0.02em; }
-    .brand-icon { width: 24px; height: 18px; display: inline-block; }
-    .nav-links { display: flex; align-items: center; gap: 18px; }
-    .nav-page-btn {
-      background: none;
-      border: none;
-      color: rgba(255, 255, 255, 0.82);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 400;
-      cursor: pointer;
-      padding: 4px 8px;
-      border-radius: 7px;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .nav-page-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.1); }
-    .nav-page-btn.active { color: #ffffff; font-weight: 600; background: rgba(255, 255, 255, 0.16); }
-
-    .nav-cta { display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; background: #ffffff; color: var(--ink-dark); font-size: 13px; font-weight: 500; border-radius: 9px; white-space: nowrap; }
-
-    .hero-copy-wrap { position: relative; z-index: 8; text-align: center; max-width: 680px; margin-top: 32px; padding: 0 12px; }
-    .hero-title { font-size: clamp(2.35rem, 5vw, 4.15rem); font-weight: 400; line-height: 1.07; letter-spacing: -0.035em; color: #ffffff; text-shadow: 0 2px 24px rgba(15, 11, 7, 0.22); }
-    .hero-subtitle { margin: 14px auto 22px; max-width: 530px; font-size: 14.5px; line-height: 1.6; font-weight: 300; color: var(--ink-light-muted); }
-    .hero-primary-btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; background: #ffffff; color: var(--ink-dark); font-size: 13.5px; font-weight: 500; border-radius: 9px; box-shadow: 0 12px 28px rgba(15, 11, 7, 0.25); }
-
-    .workstation-stage { position: relative; z-index: 7; width: 100%; max-width: 560px; margin: 16px auto 8px; display: flex; justify-content: center; align-items: flex-end; }
-    .workstation-svg { width: 100%; max-width: 480px; height: auto; filter: drop-shadow(0 28px 34px rgba(14, 10, 6, 0.58)); }
-
-    .hero-metrics { position: relative; z-index: 9; width: 100%; max-width: 780px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: center; padding-top: 10px; }
-    .metric-item { display: flex; flex-direction: column; align-items: center; }
-    .metric-value { font-size: clamp(1.75rem, 2.8vw, 2.3rem); font-weight: 400; letter-spacing: -0.03em; color: #ffffff; line-height: 1.1; }
-    .metric-label { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.28); font-size: 12px; color: rgba(255, 255, 255, 0.85); min-width: 125px; }
-
-    /* Editorial Container & Grids */
-    .editorial-container { max-width: 1180px; margin: 0 auto; padding: 80px 40px 80px; }
-    .editorial-section { border-top: 1px solid var(--border-subtle); padding-top: 40px; margin-bottom: 76px; }
-    .editorial-section:last-child { margin-bottom: 0; }
-    .editorial-top-row { display: grid; grid-template-columns: 240px 1fr 290px; gap: 32px; align-items: start; }
-    .section-index-wrap { display: flex; align-items: flex-start; gap: 14px; }
-    .section-num { font-size: clamp(2.8rem, 4.5vw, 3.9rem); font-weight: 400; line-height: 0.92; letter-spacing: -0.04em; color: var(--ink-dark); }
-    .section-tag { font-size: 12px; font-weight: 500; color: var(--ink-dark); padding-top: 4px; }
-    .editorial-headline { font-size: clamp(2rem, 3.5vw, 3.1rem); font-weight: 400; line-height: 1.08; letter-spacing: -0.035em; color: var(--ink-dark); max-width: 500px; }
-    .editorial-side-note { font-size: 13px; line-height: 1.6; color: var(--ink-muted); padding-top: 6px; }
-    .editorial-bottom-cols { display: grid; grid-template-columns: 240px 1fr 1fr; gap: 32px; margin-top: 46px; }
-    .editorial-body-col p { font-size: 13.5px; line-height: 1.68; color: var(--ink-muted); max-width: 360px; }
-
-    .projects-grid, .cards-grid-3 { margin-top: 42px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .project-card, .info-card { background: var(--bg-card); border-radius: var(--radius-card); overflow: hidden; border: 1px solid rgba(24, 23, 21, 0.08); display: flex; flex-direction: column; justify-content: space-between; }
-    .info-card { padding: 26px; gap: 14px; }
-    .project-thumb { width: 100%; aspect-ratio: 16 / 10; background: linear-gradient(135deg, #d8d2c5 0%, #c4baa8 100%); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .project-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .project-thumb-placeholder { padding: 18px; font-size: 12px; color: #5b5449; text-align: center; }
-    .project-body { padding: 20px; }
-    .project-meta { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); margin-bottom: 6px; }
-    .project-title { font-size: 18px; font-weight: 500; color: var(--ink-dark); margin-bottom: 6px; }
-    .project-desc { font-size: 13px; line-height: 1.55; color: var(--ink-muted); margin-bottom: 14px; }
-    .project-link, .preview-btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px 14px; border-radius: 8px; background: var(--ink-dark); color: #ffffff; font-size: 12.5px; font-weight: 500; }
-
-    /* Order Configurator Mirror */
-    .config-grid { margin-top: 38px; display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 28px; align-items: start; }
-    .config-stack { display: flex; flex-direction: column; gap: 22px; }
-    .config-card, .summary-card { background: var(--bg-card); border-radius: var(--radius-card); padding: 24px; border: 1px solid rgba(24, 23, 21, 0.08); }
-    .config-card h3 { font-size: 18px; font-weight: 500; margin-bottom: 6px; color: var(--ink-dark); }
-    .config-sub { font-size: 13px; color: var(--ink-muted); margin-bottom: 16px; }
-    .form-row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
-    .mock-label { display: block; font-size: 12px; font-weight: 500; color: var(--ink-dark); margin-bottom: 6px; }
-    .mock-box { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(24, 23, 21, 0.16); background: var(--bg-paper); color: var(--ink-muted); font-size: 13px; }
-    .choice-group { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .choice-tile { padding: 12px 14px; border-radius: 11px; border: 1px solid rgba(24, 23, 21, 0.14); background: var(--bg-paper); color: var(--ink-dark); text-align: left; }
-    .choice-tile.active { background: var(--ink-dark); color: #ffffff; border-color: var(--ink-dark); }
-    .choice-title { display: block; font-size: 13.5px; font-weight: 500; }
-    .choice-meta { display: block; font-size: 11.5px; opacity: 0.78; margin-top: 2px; }
-    .toggle-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .toggle-tile { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 11px; border: 1px solid rgba(24, 23, 21, 0.14); background: var(--bg-paper); font-size: 13px; }
-
-    .summary-total { font-size: 40px; font-weight: 400; letter-spacing: -0.04em; color: var(--ink-dark); margin: 6px 0 4px; }
-    .summary-rows { border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); padding: 14px 0; margin: 16px 0; display: flex; flex-direction: column; gap: 9px; font-size: 13px; }
-    .summary-row { display: flex; justify-content: space-between; gap: 12px; color: var(--ink-muted); }
-    .summary-row strong { color: var(--ink-dark); font-weight: 500; text-align: right; }
-
-    /* Bottom Page Navigation Strip */
-    .bottom-page-strip {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 28px 40px 44px;
-      border-top: 1px solid var(--border-subtle);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .bottom-strip-links { display: flex; flex-wrap: wrap; gap: 10px; }
-    .bottom-strip-btn {
-      padding: 9px 15px;
-      border-radius: 9px;
-      border: 1px solid rgba(24, 23, 21, 0.16);
-      background: #ffffff;
-      color: var(--ink-dark);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-    .bottom-strip-btn.active { background: var(--ink-dark); color: #ffffff; border-color: var(--ink-dark); }
-
-    .slot-toolbar { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
-    .slot-toolbar-btn { padding: 9px 14px; border-radius: 9px; border: 1px solid rgba(24, 23, 21, 0.2); background: #ffffff; color: #181715; font-size: 12.5px; font-weight: 500; cursor: pointer; }
-    .slot-toolbar-btn.danger { color: #b42318; border-color: rgba(180, 35, 24, 0.3); }
-
-    /* In-Place Editable Highlighting & Bottom Inspector */
-    .editable-target { position: relative; cursor: pointer; outline: 1.5px dashed transparent; border-radius: 6px; transition: outline-color 0.15s ease, background-color 0.15s ease; }
-    .editable-target:hover { outline-color: rgba(214, 158, 72, 0.85); background-color: rgba(214, 158, 72, 0.08); }
-    .editable-target.selected-target { outline: 2px solid #e09f3e !important; background-color: rgba(224, 159, 62, 0.14) !important; }
-
-    .inspector-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; background: #181715; color: #f9f8f5; border-top: 1px solid rgba(255, 255, 255, 0.16); padding: 14px 22px 18px; box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.35); display: none; }
-    .inspector-bar.open { display: block; }
-    .inspector-head { max-width: 1180px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .inspector-tag { font-size: 12px; font-weight: 600; color: #f2c882; }
-    .inspector-close { padding: 5px 12px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.1); color: #ffffff; font-size: 12px; cursor: pointer; }
-    .inspector-fields { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; align-items: end; }
-    .insp-field label { display: block; font-size: 11px; color: rgba(249, 248, 245, 0.75); margin-bottom: 5px; }
-    .insp-field input, .insp-field textarea { width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.2); background: #262421; color: #ffffff; font-family: inherit; font-size: 13px; }
-    .insp-field textarea { min-height: 62px; resize: vertical; }
-    .insp-gallery-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .insp-gallery-btn { padding: 8px 13px; border-radius: 8px; border: none; background: #f2c882; color: #181715; font-size: 12px; font-weight: 600; cursor: pointer; }
-    .insp-note { font-size: 11.5px; color: rgba(249, 248, 245, 0.75); }
-
-    @media (max-width: 960px) {
-      .editorial-top-row, .config-grid, .projects-grid, .cards-grid-3 { grid-template-columns: 1fr; }
-      .editorial-bottom-cols { grid-template-columns: 1fr; gap: 18px; margin-top: 24px; }
-      .editorial-bottom-cols .spacer-col { display: none; }
-    }
-
-    @media (max-width: 680px) {
-      .hero-stage { min-height: 700px; padding: 18px 14px 36px; }
-      .nav-links { gap: 6px; flex-wrap: wrap; justify-content: center; }
-      .floating-nav { flex-wrap: wrap; justify-content: center; padding: 10px 12px; }
-      .form-row-2, .choice-group, .toggle-list { grid-template-columns: 1fr; }
-      .editorial-container { padding: 56px 18px 72px; }
-      .bottom-page-strip { padding: 22px 18px 36px; }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Firebase Admin Login Gate -->
-  <section class="login-gate" id="loginGate">
-    <form class="login-card" id="adminLoginForm" action="javascript:void(0)" novalidate>
-      <div class="login-eyebrow">Mortx Web Studio • Admin</div>
-      <h1>Sign in to edit</h1>
-      <p>Enter your Firebase email and password to open the visual mirror of your live website.</p>
-      <div class="login-field">
-        <label for="loginEmail">Email</label>
-        <input id="loginEmail" type="email" required autocomplete="email" placeholder="you@example.com" />
-      </div>
-      <div class="login-field">
-        <label for="loginPassword">Password</label>
-        <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••••••" />
-      </div>
-      <button type="submit" class="login-submit" id="loginBtn">Sign In</button>
-      <div class="login-error" id="loginError"></div>
-    </form>
-  </section>
-
-  <!-- Visual Mirror Workspace -->
-  <div id="editorWorkspace">
-    <div class="admin-topbar">
-      <div class="admin-status">
-        <span class="admin-pill">Admin Visual Mirror</span>
-        <span>Links &amp; buttons do not trigger actions—tap any item to edit it, then publish.</span>
-      </div>
-      <div class="admin-actions">
-        <span id="saveFeedback" style="font-size: 12px; color: #f2c882;"></span>
-        <button type="button" class="btn-save" id="publishChangesBtn">Publish Changes</button>
-        <button type="button" class="btn-logout" id="logoutBtn">Sign Out</button>
-      </div>
-    </div>
-
-    <header class="hero-stage">
-      <div class="sunlight-beams"></div>
-      <div class="wood-slats"></div>
-      <div class="studio-floor"></div>
-
-      <img id="heroCustomImg" class="hero-custom-bg" alt="Custom Studio Workstation" />
-      <div id="heroCustomOverlay" class="hero-custom-overlay"></div>
-
-      <nav class="floating-nav" aria-label="Website Page Switcher">
-        <div class="brand-mark editable-target" data-path="brandName" data-label="Brand Name (You can change this)">
-          <svg class="brand-icon" viewBox="0 0 32 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M2 20L9.5 3L16 15.5L22.5 3L30 20H24.5L22 13.5L16 20L10 13.5L7.5 20H2Z" fill="white"/>
-          </svg>
-          <span id="previewBrandName">Mortx Web Studio</span>
-        </div>
-
-        <div class="nav-links" id="topPageNav">
-          <button type="button" class="nav-page-btn active" data-page="home">Home</button>
-          <button type="button" class="nav-page-btn" data-page="order">Order Yours</button>
-          <button type="button" class="nav-page-btn" data-page="services">How It Works</button>
-          <button type="button" class="nav-page-btn" data-page="about">About</button>
-        </div>
-
-        <div class="nav-cta editable-target" id="previewNavCta" data-path="secondaryCtaLabel" data-href-path="secondaryCtaHref" data-label="Top Button (You can change this — doesn't navigate)">
-          Order Yours
-        </div>
-      </nav>
-
-      <div class="hero-copy-wrap" id="heroPageCopy"></div>
-
-      <div class="workstation-stage editable-target" id="previewWorkstation" data-image-path="heroImage" data-label="Hero Computer Workstation Image (You can change this)">
-        <svg id="defaultWorkstation" class="workstation-svg" viewBox="0 0 760 430" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Studio computer workstation">
-          <defs>
-            <linearGradient id="deskTopAdm" x1="0" y1="290" x2="760" y2="335" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#8b6645"/>
-              <stop offset="45%" stop-color="#a87e58"/>
-              <stop offset="100%" stop-color="#5d422b"/>
-            </linearGradient>
-            <linearGradient id="standAdm" x1="340" y1="220" x2="420" y2="296" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#a9a59e"/>
-              <stop offset="45%" stop-color="#e8e5df"/>
-              <stop offset="100%" stop-color="#8c877f"/>
-            </linearGradient>
-            <linearGradient id="screenAdm" x1="195" y1="34" x2="565" y2="232" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#27231f"/>
-              <stop offset="100%" stop-color="#110f0d"/>
-            </linearGradient>
-          </defs>
-          <rect x="135" y="332" width="16" height="92" rx="3" fill="#2c1e13"/>
-          <rect x="609" y="332" width="16" height="92" rx="3" fill="#23170e"/>
-          <polygon points="95,294 665,294 705,318 55,318" fill="url(#deskTopAdm)"/>
-          <rect x="55" y="318" width="650" height="16" rx="3" fill="#47311f"/>
-          <path d="M352 228 L408 228 L416 298 L344 298 Z" fill="url(#standAdm)"/>
-          <ellipse cx="380" cy="300" rx="68" ry="6" fill="#d7d3cb"/>
-          <rect x="182" y="22" width="396" height="222" rx="14" fill="#141312" stroke="#c9c4bc" stroke-width="3.5"/>
-          <rect x="193" y="33" width="374" height="196" rx="7" fill="url(#screenAdm)"/>
-          <rect x="212" y="48" width="336" height="16" rx="8" fill="#ffffff" fill-opacity="0.09"/>
-          <rect x="212" y="74" width="196" height="136" rx="8" fill="#2c251e"/>
-          <rect x="226" y="92" width="128" height="10" rx="3" fill="#f9f8f5"/>
-          <rect x="226" y="128" width="154" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.55"/>
-          <rect x="226" y="156" width="66" height="18" rx="5" fill="#f7f6f2"/>
-          <rect x="418" y="74" width="130" height="64" rx="8" fill="#3a3026"/>
-          <rect x="418" y="146" width="130" height="64" rx="8" fill="#25211d"/>
-          <polygon points="278,304 452,304 458,312 272,312" fill="#e8e5df"/>
-          <polygon points="472,304 516,304 520,312 468,312" fill="#dcd8d0"/>
-        </svg>
-      </div>
-
-      <div class="hero-metrics" id="heroPageMetrics"></div>
-    </header>
-
-    <main class="editorial-container" id="pageBodyContainer"></main>
-
-    <footer class="bottom-page-strip">
-      <div style="font-size: 13px; color: var(--ink-muted);" id="footerStatusLabel">Editing: Home Page (index.html)</div>
-      <div class="bottom-strip-links" id="bottomPageNav">
-        <button type="button" class="bottom-strip-btn active" data-page="home">Home (index.html)</button>
-        <button type="button" class="bottom-strip-btn" data-page="order">Order Yours (order.html)</button>
-        <button type="button" class="bottom-strip-btn" data-page="services">How It Works (description.html)</button>
-        <button type="button" class="bottom-strip-btn" data-page="about">About (about.html)</button>
-      </div>
-    </footer>
-
-    <aside class="inspector-bar" id="inspectorBar">
-      <div class="inspector-head">
-        <span class="inspector-tag" id="inspectorTitle">You can change this</span>
-        <button type="button" class="inspector-close" id="closeInspectorBtn">Done</button>
-      </div>
-      <div class="inspector-fields" id="inspectorFields"></div>
-    </aside>
-            </div>
-            <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mortx Web Studio — Visual Admin Mirror</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-paper: #f7f6f2;
-      --bg-card: #efede7;
-      --ink-dark: #181715;
-      --ink-muted: #6e6a63;
-      --ink-light: #f9f8f5;
-      --ink-light-muted: rgba(249, 248, 245, 0.78);
-      --border-subtle: rgba(24, 23, 21, 0.12);
-      --glass-nav: rgba(58, 49, 39, 0.56);
-      --glass-border: rgba(255, 255, 255, 0.16);
-      --radius-card: 16px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html {
-      scroll-behavior: smooth;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-paper);
-      color: var(--ink-dark);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    body {
-      background-color: var(--bg-paper);
-      color: var(--ink-dark);
-      overflow-x: hidden;
-      padding-bottom: 240px;
-    }
-
-    #editorWorkspace { display: none; }
-
-    /* Login Gate */
-    .login-gate {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 28px 20px;
-      background:
-        radial-gradient(circle at 22% 18%, rgba(214, 182, 138, 0.25), transparent 50%),
-        linear-gradient(145deg, #2d241c 0%, #191512 100%);
-    }
-
-    .login-card {
-      width: 100%;
-      max-width: 410px;
-      background: #f7f6f2;
-      color: #181715;
-      border-radius: 18px;
-      padding: 32px 28px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-
-    .login-eyebrow {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #6e6a63;
-      margin-bottom: 8px;
-    }
-
-    .login-card h1 { font-size: 26px; font-weight: 500; letter-spacing: -0.03em; margin-bottom: 8px; }
-    .login-card p { font-size: 13px; line-height: 1.55; color: #6e6a63; margin-bottom: 22px; }
-    .login-field { margin-bottom: 14px; }
-    .login-field label { display: block; font-size: 12px; font-weight: 500; margin-bottom: 6px; color: #181715; }
-
-    .login-field input {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid rgba(24, 23, 21, 0.18);
-      background: #ffffff;
-      color: #181715;
-      font-size: 14px;
-      font-family: inherit;
-    }
-
-    .login-submit {
-      width: 100%;
-      margin-top: 6px;
-      padding: 12px 16px;
-      border: none;
-      border-radius: 10px;
-      background: #181715;
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 500;
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    .login-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-    .login-error { margin-top: 12px; font-size: 12.5px; color: #b42318; min-height: 18px; }
-
-    /* Minimal Admin Bar */
-    .admin-topbar {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 20px;
-      background: #181715;
-      color: #f9f8f5;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .admin-status { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: rgba(249, 248, 245, 0.84); }
-    .admin-pill { background: rgba(255, 255, 255, 0.14); color: #ffffff; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 500; white-space: nowrap; }
-    .admin-actions { display: flex; align-items: center; gap: 10px; }
-
-    .btn-save { padding: 8px 15px; border-radius: 8px; border: none; background: #ffffff; color: #181715; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .btn-save:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-logout { padding: 8px 13px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.24); background: transparent; color: #ffffff; font-size: 12.5px; cursor: pointer; }
         /* Exact Website Hero & Sunlit Architectural Layout */
     .hero-stage {
@@ -726,37 +252,56 @@
 
     .projects-grid, .cards-grid-3 { margin-top: 42px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .project-card, .info-card { background: var(--bg-card); border-radius: var(--radius-card); overflow: hidden; border: 1px solid rgba(24, 23, 21, 0.08); display: flex; flex-direction: column; justify-content: space-between; }
-    .info-card { padding: 26px; gap: 14px; }
+    .info-card { padding: 28px; gap: 16px; }
+    .info-card h2 { font-size: 20px; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; color: var(--ink-dark); margin-top: 6px; }
+    .info-card p { font-size: 13.5px; line-height: 1.65; color: var(--ink-muted); margin-top: 10px; }
+    .guide-step { font-size: 11.5px; font-weight: 500; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
     .project-thumb { width: 100%; aspect-ratio: 16 / 10; background: linear-gradient(135deg, #d8d2c5 0%, #c4baa8 100%); display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .project-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .project-thumb-placeholder { padding: 18px; font-size: 12px; color: #5b5449; text-align: center; }
-    .project-body { padding: 20px; }
+    .project-body { padding: 22px; }
     .project-meta { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); margin-bottom: 6px; }
     .project-title { font-size: 18px; font-weight: 500; color: var(--ink-dark); margin-bottom: 6px; }
     .project-desc { font-size: 13px; line-height: 1.55; color: var(--ink-muted); margin-bottom: 14px; }
-    .project-link, .preview-btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px 14px; border-radius: 8px; background: var(--ink-dark); color: #ffffff; font-size: 12.5px; font-weight: 500; }
+    .project-link, .preview-btn { display: inline-flex; align-items: center; justify-content: center; padding: 9px 15px; border-radius: 8px; background: var(--ink-dark); color: #ffffff; font-size: 12.5px; font-weight: 500; width: fit-content; }
+    .project-link.disabled { background: rgba(24, 23, 21, 0.14); color: var(--ink-muted); }
 
-    /* Order Configurator Mirror */
-    .config-grid { margin-top: 38px; display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 28px; align-items: start; }
-    .config-stack { display: flex; flex-direction: column; gap: 22px; }
-    .config-card, .summary-card { background: var(--bg-card); border-radius: var(--radius-card); padding: 24px; border: 1px solid rgba(24, 23, 21, 0.08); }
-    .config-card h3 { font-size: 18px; font-weight: 500; margin-bottom: 6px; color: var(--ink-dark); }
-    .config-sub { font-size: 13px; color: var(--ink-muted); margin-bottom: 16px; }
-    .form-row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
-    .mock-label { display: block; font-size: 12px; font-weight: 500; color: var(--ink-dark); margin-bottom: 6px; }
-    .mock-box { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(24, 23, 21, 0.16); background: var(--bg-paper); color: var(--ink-muted); font-size: 13px; }
-    .choice-group { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .choice-tile { padding: 12px 14px; border-radius: 11px; border: 1px solid rgba(24, 23, 21, 0.14); background: var(--bg-paper); color: var(--ink-dark); text-align: left; }
-    .choice-tile.active { background: var(--ink-dark); color: #ffffff; border-color: var(--ink-dark); }
-    .choice-title { display: block; font-size: 13.5px; font-weight: 500; }
-    .choice-meta { display: block; font-size: 11.5px; opacity: 0.78; margin-top: 2px; }
-    .toggle-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .toggle-tile { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 11px; border: 1px solid rgba(24, 23, 21, 0.14); background: var(--bg-paper); font-size: 13px; }
+    /* Order Page Mirror (Matches order.html Base Web & Pro Web Layout) */
+    .tier-selector-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 28px; margin-top: 38px; }
+    .tier-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 26px;
+      border: 1.5px solid rgba(24, 23, 21, 0.12);
+      text-align: left;
+      color: var(--ink-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .tier-card.active { background: var(--ink-dark); color: var(--ink-light); border-color: var(--ink-dark); }
+    .tier-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .tier-name { font-size: 22px; font-weight: 500; letter-spacing: -0.025em; }
+    .tier-price { font-size: 28px; font-weight: 400; letter-spacing: -0.035em; }
+    .tier-desc { font-size: 13.5px; line-height: 1.6; opacity: 0.84; margin-top: 8px; }
+    .tier-meta { font-size: 12px; font-weight: 500; padding-top: 12px; border-top: 1px solid rgba(128, 124, 116, 0.25); display: flex; justify-content: space-between; gap: 8px; }
 
-    .summary-total { font-size: 40px; font-weight: 400; letter-spacing: -0.04em; color: var(--ink-dark); margin: 6px 0 4px; }
-    .summary-rows { border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); padding: 14px 0; margin: 16px 0; display: flex; flex-direction: column; gap: 9px; font-size: 13px; }
-    .summary-row { display: flex; justify-content: space-between; gap: 12px; color: var(--ink-muted); }
-    .summary-row strong { color: var(--ink-dark); font-weight: 500; text-align: right; }
+    .brief-panel { background: var(--bg-card); border-radius: var(--radius-card); padding: 30px; border: 1px solid rgba(24, 23, 21, 0.1); }
+    .brief-panel-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1px solid var(--border-subtle); }
+    .brief-panel-header h3 { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; }
+    .brief-panel-header p { font-size: 13px; color: var(--ink-muted); margin-top: 4px; }
+    .selected-tier-pill { padding: 8px 14px; border-radius: 999px; background: var(--bg-paper); border: 1px solid var(--border-subtle); font-size: 12.5px; font-weight: 500; color: var(--ink-dark); }
+    .bars-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .bar-field { display: flex; flex-direction: column; gap: 7px; }
+    .bar-field.full-width { grid-column: 1 / -1; }
+    .bar-field label { font-size: 12px; font-weight: 500; color: var(--ink-dark); }
+    .mock-bar { width: 100%; min-height: 46px; padding: 12px 14px; border-radius: 11px; border: 1px solid rgba(24, 23, 21, 0.16); background: var(--bg-paper); color: var(--ink-muted); font-size: 13.5px; }
+    .mock-area { min-height: 82px; }
+    .pages-builder-preview { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .pages-empty-hint { margin-top: 14px; padding: 15px 18px; border-radius: 12px; background: var(--bg-paper); border: 1px dashed rgba(24, 23, 21, 0.22); font-size: 13px; color: var(--ink-muted); }
+    .submit-row-preview { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
 
     /* Bottom Page Navigation Strip */
     .bottom-page-strip {
@@ -808,7 +353,7 @@
     .insp-note { font-size: 11.5px; color: rgba(249, 248, 245, 0.75); }
 
     @media (max-width: 960px) {
-      .editorial-top-row, .config-grid, .projects-grid, .cards-grid-3 { grid-template-columns: 1fr; }
+      .editorial-top-row, .tier-selector-grid, .bars-grid, .projects-grid, .cards-grid-3 { grid-template-columns: 1fr; }
       .editorial-bottom-cols { grid-template-columns: 1fr; gap: 18px; margin-top: 24px; }
       .editorial-bottom-cols .spacer-col { display: none; }
     }
@@ -817,13 +362,710 @@
       .hero-stage { min-height: 700px; padding: 18px 14px 36px; }
       .nav-links { gap: 6px; flex-wrap: wrap; justify-content: center; }
       .floating-nav { flex-wrap: wrap; justify-content: center; padding: 10px 12px; }
-      .form-row-2, .choice-group, .toggle-list { grid-template-columns: 1fr; }
       .editorial-container { padding: 56px 18px 72px; }
       .bottom-page-strip { padding: 22px 18px 36px; }
     }
   </style>
 </head>
-    function openInspectorFor(el) {
+<body>
+
+  <!-- Firebase Admin Login Gate -->
+  <section class="login-gate" id="loginGate">
+    <form class="login-card" id="adminLoginForm" action="javascript:void(0)" novalidate>
+      <div class="login-eyebrow">Mortx Web Studio • Admin</div>
+      <h1>Sign in to edit</h1>
+      <p>Enter your Firebase email and password to open the visual mirror of your live website.</p>
+      <div class="login-field">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" required autocomplete="email" placeholder="you@example.com" />
+      </div>
+      <div class="login-field">
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••••••" />
+      </div>
+      <button type="submit" class="login-submit" id="loginBtn">Sign In</button>
+      <div class="login-error" id="loginError"></div>
+    </form>
+  </section>
+
+  <!-- Visual Mirror Workspace -->
+  <div id="editorWorkspace">
+    <div class="admin-topbar">
+      <div class="admin-status">
+        <span class="admin-pill">Admin Visual Mirror</span>
+        <span>Links &amp; buttons do not trigger actions—tap any item to edit it, then publish.</span>
+      </div>
+      <div class="admin-actions">
+        <span id="saveFeedback" style="font-size: 12px; color: #f2c882;"></span>
+        <button type="button" class="btn-save" id="publishChangesBtn">Publish Changes</button>
+        <button type="button" class="btn-logout" id="logoutBtn">Sign Out</button>
+      </div>
+    </div>
+
+    <header class="hero-stage">
+      <div class="sunlight-beams"></div>
+      <div class="wood-slats"></div>
+      <div class="studio-floor"></div>
+
+      <img id="heroCustomImg" class="hero-custom-bg" alt="Custom Studio Workstation" />
+      <div id="heroCustomOverlay" class="hero-custom-overlay"></div>
+
+      <nav class="floating-nav" aria-label="Website Page Switcher">
+        <div class="brand-mark editable-target" data-path="brandName" data-label="Brand Name (You can change this)">
+          <svg class="brand-icon" viewBox="0 0 32 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M2 20L9.5 3L16 15.5L22.5 3L30 20H24.5L22 13.5L16 20L10 13.5L7.5 20H2Z" fill="white"/>
+          </svg>
+          <span id="previewBrandName">Mortx Web Studio</span>
+        </div>
+
+        <div class="nav-links" id="topPageNav">
+          <button type="button" class="nav-page-btn active" data-page="home">Home</button>
+          <button type="button" class="nav-page-btn" data-page="order">Order Yours</button>
+          <button type="button" class="nav-page-btn" data-page="services">How It Works</button>
+          <button type="button" class="nav-page-btn" data-page="about">About</button>
+        </div>
+
+        <div class="nav-cta editable-target" id="previewNavCta" data-path="secondaryCtaLabel" data-href-path="secondaryCtaHref" data-label="Top Button (You can change this — doesn't navigate)">
+          Order Yours
+        </div>
+      </nav>
+
+      <div class="hero-copy-wrap" id="heroPageCopy"></div>
+
+      <div class="workstation-stage editable-target" id="previewWorkstation" data-image-path="heroImage" data-label="Hero Computer Workstation Image (You can change this)">
+        <svg id="defaultWorkstation" class="workstation-svg" viewBox="0 0 760 430" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Studio computer workstation">
+          <defs>
+            <linearGradient id="deskTopAdm" x1="0" y1="290" x2="760" y2="335" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#8b6645"/>
+              <stop offset="45%" stop-color="#a87e58"/>
+              <stop offset="100%" stop-color="#5d422b"/>
+            </linearGradient>
+            <linearGradient id="standAdm" x1="340" y1="220" x2="420" y2="296" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#a9a59e"/>
+              <stop offset="45%" stop-color="#e8e5df"/>
+              <stop offset="100%" stop-color="#8c877f"/>
+            </linearGradient>
+            <linearGradient id="screenAdm" x1="195" y1="34" x2="565" y2="232" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#27231f"/>
+              <stop offset="100%" stop-color="#110f0d"/>
+            </linearGradient>
+          </defs>
+          <rect x="135" y="332" width="16" height="92" rx="3" fill="#2c1e13"/>
+          <rect x="609" y="332" width="16" height="92" rx="3" fill="#23170e"/>
+          <polygon points="95,294 665,294 705,318 55,318" fill="url(#deskTopAdm)"/>
+          <rect x="55" y="318" width="650" height="16" rx="3" fill="#47311f"/>
+          <path d="M352 228 L408 228 L416 298 L344 298 Z" fill="url(#standAdm)"/>
+          <ellipse cx="380" cy="300" rx="68" ry="6" fill="#d7d3cb"/>
+          <rect x="182" y="22" width="396" height="222" rx="14" fill="#141312" stroke="#c9c4bc" stroke-width="3.5"/>
+          <rect x="193" y="33" width="374" height="196" rx="7" fill="url(#screenAdm)"/>
+          <rect x="212" y="48" width="336" height="16" rx="8" fill="#ffffff" fill-opacity="0.09"/>
+          <rect x="212" y="74" width="196" height="136" rx="8" fill="#2c251e"/>
+          <rect x="226" y="92" width="128" height="10" rx="3" fill="#f9f8f5"/>
+          <rect x="226" y="128" width="154" height="5" rx="2.5" fill="#d4cdc2" fill-opacity="0.55"/>
+          <rect x="226" y="156" width="66" height="18" rx="5" fill="#f7f6f2"/>
+          <rect x="418" y="74" width="130" height="64" rx="8" fill="#3a3026"/>
+          <rect x="418" y="146" width="130" height="64" rx="8" fill="#25211d"/>
+          <polygon points="278,304 452,304 458,312 272,312" fill="#e8e5df"/>
+          <polygon points="472,304 516,304 520,312 468,312" fill="#dcd8d0"/>
+        </svg>
+      </div>
+
+      <div class="hero-metrics" id="heroPageMetrics"></div>
+    </header>
+        <main class="editorial-container" id="pageBodyContainer"></main>
+
+    <footer class="bottom-page-strip">
+      <div style="font-size: 13px; color: var(--ink-muted);" id="footerStatusLabel">Editing: Home Page (index.html)</div>
+      <div class="bottom-strip-links" id="bottomPageNav">
+        <button type="button" class="bottom-strip-btn active" data-page="home">Home (index.html)</button>
+        <button type="button" class="bottom-strip-btn" data-page="order">Order Yours (order.html)</button>
+        <button type="button" class="bottom-strip-btn" data-page="services">How It Works (description.html)</button>
+        <button type="button" class="bottom-strip-btn" data-page="about">About (about.html)</button>
+      </div>
+    </footer>
+
+    <aside class="inspector-bar" id="inspectorBar">
+      <div class="inspector-head">
+        <span class="inspector-tag" id="inspectorTitle">You can change this</span>
+        <button type="button" class="inspector-close" id="closeInspectorBtn">Done</button>
+      </div>
+      <div class="inspector-fields" id="inspectorFields"></div>
+    </aside>
+  </div>
+    <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      setPersistence,
+      browserLocalPersistence,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBs1y10xce6o7zOwlVGe2GIAQbfhOUpEAI",
+      authDomain: "mortx-webstudio.firebaseapp.com",
+      projectId: "mortx-webstudio",
+      storageBucket: "mortx-webstudio.firebasestorage.app",
+      messagingSenderId: "1008069691087",
+      appId: "1:1008069691087:web:5bfd44667bf4d9916359ba",
+      measurementId: "G-78YGE7CVVX"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const DOC_REF = doc(db, "studio_content", "mortx-webstudio");
+
+    const DEFAULT_STATE = {
+      brandName: "Mortx Web Studio",
+      heroTitle: "We are experts\nbuilding websites",
+      heroCopy: "Build your website with us and join the live internet—crafted with clean code, visual editing, and zero monthly hosting lock-in.",
+      secondaryCtaLabel: "Order Yours",
+      secondaryCtaHref: "order.html",
+      primaryCtaLabel: "Order Yours",
+      primaryCtaHref: "order.html",
+      heroImage: "",
+      stat1Value: "25+",
+      stat1Label: "Websites Launched",
+      stat2Value: "100%",
+      stat2Label: "Admin Ownership",
+      stat3Value: "$50",
+      stat3Label: "Starting Build Price",
+      homeLabels: {
+        sec01Num: "01",
+        sec02Num: "02"
+      },
+      overviewLabel: "About us",
+      overviewTitle: "Build with purpose. Design with heart.",
+      overviewSideNote: "Let's create a website that's not just clean—but built for your brand and editable anytime.",
+      overviewCopy: "At Mortx Web Studio, we believe a great website goes beyond templates—it should tell your story, showcase your work, and work seamlessly across every device.",
+      overviewCopySecondary: "Every site includes admin access so you can update text, swap gallery photos, and manage project links with no monthly hosting fees unless you choose a personal custom domain.",
+      sectionLabel: "Projects",
+      sectionTitle: "Selected studio builds.",
+      sectionSub: "Scroll through live project slots synced directly from Cloud Firestore.",
+      slots: [
+        { meta: "Slot 01", title: "Website Slot 01", desc: "Ready for your first published site link.", image: "", url: "" },
+        { meta: "Slot 02", title: "Website Slot 02", desc: "Open slot for an upcoming build or demo.", image: "", url: "" },
+        { meta: "Slot 03", title: "Website Slot 03", desc: "Update title, link, or gallery photo from admin.", image: "", url: "" }
+      ],
+      orderPage: {
+        whatsapp: "03313544552",
+        baseLabel: "Base Web",
+        basePrice: "$75",
+        proLabel: "Pro Web",
+        proPrice: "$150",
+        orderHeroTitle: "Base Web or\nPro Web",
+        orderHeroSub: "Fixed $75 Base Web up to 4 pages or $150 Pro Web up to 8 pages with elevated pro craft—fill out your brief and tap Order in WhatsApp to send your styled image.",
+        m1Val: "$75",
+        m1Lbl: "Base Web (4 Pages)",
+        m2Val: "$150",
+        m2Lbl: "Pro Web (8 Pages)",
+        m3Val: "WhatsApp",
+        m3Lbl: "Styled Image Handoff",
+        secNum: "01",
+        secTag: "Tier & Brief",
+        orderSectionHeadline: "Pick Base Web or Pro Web and write your vision freely.",
+        orderSideNote: "Fixed $75 Base Web or $150 Pro Web with open writing bars, on-demand page sections, and a styled image sent straight through WhatsApp."
+      },
+      descriptionPage: {
+        descHeroTitle: "How your site\nworks & stays live",
+        descHeroSub: "Every build gives you a dedicated website, self-service content editing through the admin panel, and zero monthly hosting or domain bills unless you pick a personal domain.",
+        m1Val: "100%",
+        m1Lbl: "Dedicated Website",
+        m2Val: "Admin",
+        m2Lbl: "Self-Service Edits",
+        m3Val: "$0",
+        m3Lbl: "Monthly Hosting Fee",
+        secNum: "01",
+        secTag: "How It Works",
+        descHeadline: "Built for you, editable by you, with no recurring lock-in.",
+        descSideNote: "Everything is structured so you can launch cleanly, update content whenever needed, and avoid monthly hosting or domain charges unless you request a personal custom domain.",
+        guide1Step: "01 • Dedicated Build",
+        guide1Title: "You get your own dedicated website",
+        guide1BodyA: "Your project is set up as its own dedicated website tailored to your brand, pages, and goals—whether you launch with a static site or add backend capabilities at +50% or 2x.",
+        guide1BodyB: "Layouts stay responsive, fast, and clear across desktop and mobile screens from day one.",
+        guide2Step: "02 • Admin Access",
+        guide2Title: "Log in to the admin panel and edit yourself",
+        guide2BodyA: "You can sign in to the admin panel to update text, headings, stats, project slots, and gallery photos directly—without editing raw HTML or code files every time something changes.",
+        guide2BodyB: "Changes save straight to your live content store so your website reflects updates right away.",
+        guide3Step: "03 • Hosting & Domains",
+        guide3Title: "No monthly hosting or domain charges unless chosen",
+        guide3BodyA: "Your website runs without monthly hosting or domain subscription fees required to stay live—there are no ongoing monthly hosting or domain charges unless you choose to purchase a personal custom domain.",
+        guide3BodyB: "If you ever decide you want your own custom domain name, you only pay for that personal domain choice."
+      },
+      aboutPage: {
+        aboutHeroTitle: "About Mortx\nWeb Studio",
+        aboutHeroLead: "We craft clean, functional websites and live digital showcases with clear pricing, easy content editing, and direct studio support.",
+        m1Val: "$50+",
+        m1Lbl: "Transparent Start",
+        m2Val: "Direct",
+        m2Lbl: "WhatsApp Support",
+        m3Val: "Live",
+        m3Lbl: "Admin Content Sync",
+        secNum: "01",
+        secTag: "Studio Story",
+        aboutHeadline: "What we do, how we build, and how to reach us.",
+        aboutSideNote: "Built around clarity, speed, and practical ownership so your website works for you every day.",
+        whatWeDoTitle: "What We Do",
+        whatWeDoBody: "Mortx Web Studio designs and builds modern websites, portfolio showcases, and custom web experiences tailored to what you want online—starting from a $50 base build with optional backend scale (+50% or 2x).",
+        howWeBuildTitle: "How We Build",
+        howWeBuildBody: "We keep structure clean, responsive, and easy to update—connecting your site to an admin editor and live data store so you can manage text, slots, and visuals without getting stuck behind complicated tools.",
+        contactTitle: "Contact Us",
+        contactBody: "Have a question, custom idea, or website order? Reach Mortx Web Studio directly on WhatsApp at 03313544552.",
+        whatsapp: "03313544552"
+      }
+    };
+          const cloneState = (obj) => JSON.parse(JSON.stringify(obj));
+    let state = cloneState(DEFAULT_STATE);
+    let activePage = "home";
+    let selectedElement = null;
+
+    const escapeHtml = (str) =>
+      String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+    const nl2br = (str) => escapeHtml(str).replace(/\n/g, "<br />");
+
+    function getByPath(obj, path) {
+      if (!path) return undefined;
+      return path.split(".").reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : undefined), obj);
+    }
+
+    function setByPath(obj, path, value) {
+      const parts = path.split(".");
+      let curr = obj;
+      for (let i = 0; i < parts.length - 1; i++) {
+        const key = parts[i];
+        if (curr[key] === undefined || curr[key] === null || typeof curr[key] !== "object") {
+          curr[key] = /^\d+$/.test(parts[i + 1]) ? [] : {};
+        }
+        curr = curr[key];
+      }
+      curr[parts[parts.length - 1]] = value;
+    }
+
+    function compressGalleryImage(file) {
+      return new Promise((resolve, reject) => {
+        if (!file.type || !file.type.startsWith("image/")) {
+          reject(new Error("Please select an image file."));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Could not read image."));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Invalid image file."));
+          img.onload = () => {
+            const maxW = 1100;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+
+            let quality = 0.82;
+            let dataUrl = canvas.toDataURL("image/jpeg", quality);
+            while (dataUrl.length > 900000 && quality > 0.35) {
+              quality -= 0.1;
+              dataUrl = canvas.toDataURL("image/jpeg", quality);
+            }
+            if (dataUrl.length > 950000) {
+              reject(new Error("Image is too large even after compression. Choose a smaller photo."));
+              return;
+            }
+            resolve(dataUrl);
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderSharedHero() {
+      const brandEl = document.getElementById("previewBrandName");
+      if (brandEl) brandEl.textContent = state.brandName || "Mortx Web Studio";
+
+      const navCtaEl = document.getElementById("previewNavCta");
+      if (navCtaEl) navCtaEl.textContent = state.secondaryCtaLabel || "Order Yours";
+
+      const heroImg = document.getElementById("heroCustomImg");
+      const heroOverlay = document.getElementById("heroCustomOverlay");
+      const defaultWs = document.getElementById("defaultWorkstation");
+      const rawImg = (state.heroImage || "").trim();
+
+      if (rawImg && /^(https?:\/\/|data:image\/)/i.test(rawImg)) {
+        heroImg.src = rawImg;
+        heroImg.style.display = "block";
+        heroOverlay.style.display = "block";
+        defaultWs.style.visibility = "hidden";
+      } else {
+        heroImg.style.display = "none";
+        heroOverlay.style.display = "none";
+        defaultWs.style.visibility = "visible";
+      }
+
+      const copyWrap = document.getElementById("heroPageCopy");
+      const metricsWrap = document.getElementById("heroPageMetrics");
+
+      if (activePage === "home") {
+        copyWrap.innerHTML = `
+          <h1 class="hero-title editable-target" data-path="heroTitle" data-multiline="1" data-label="Hero Title (You can change this)">${nl2br(state.heroTitle)}</h1>
+          <p class="hero-subtitle editable-target" data-path="heroCopy" data-multiline="1" data-label="Hero Subtitle (You can change this)">${escapeHtml(state.heroCopy)}</p>
+          <div class="hero-primary-btn editable-target" data-path="primaryCtaLabel" data-href-path="primaryCtaHref" data-label="Hero Primary Button (You can change this)">${escapeHtml(state.primaryCtaLabel)}</div>
+        `;
+        metricsWrap.innerHTML = `
+          <div class="metric-item">
+            <span class="metric-value editable-target" data-path="stat1Value" data-label="Stat 1 Value">${escapeHtml(state.stat1Value)}</span>
+            <span class="metric-label editable-target" data-path="stat1Label" data-label="Stat 1 Label">${escapeHtml(state.stat1Label)}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value editable-target" data-path="stat2Value" data-label="Stat 2 Value">${escapeHtml(state.stat2Value)}</span>
+            <span class="metric-label editable-target" data-path="stat2Label" data-label="Stat 2 Label">${escapeHtml(state.stat2Label)}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value editable-target" data-path="stat3Value" data-label="Stat 3 Value">${escapeHtml(state.stat3Value)}</span>
+            <span class="metric-label editable-target" data-path="stat3Label" data-label="Stat 3 Label">${escapeHtml(state.stat3Label)}</span>
+          </div>
+        `;
+      } else if (activePage === "order") {
+        const ord = state.orderPage;
+        copyWrap.innerHTML = `
+          <h1 class="hero-title editable-target" data-path="orderPage.orderHeroTitle" data-multiline="1" data-label="Order Hero Title">${nl2br(ord.orderHeroTitle)}</h1>
+          <p class="hero-subtitle editable-target" data-path="orderPage.orderHeroSub" data-multiline="1" data-label="Order Hero Subtitle">${escapeHtml(ord.orderHeroSub)}</p>
+        `;
+        metricsWrap.innerHTML = `
+          <div class="metric-item">
+            <span class="metric-value editable-target" data-path="orderPage.m1Val" data-label="Order Metric 1 Value">${escapeHtml(ord.m1Val)}</span>
+            <span class="metric-label editable-target" data-path="orderPage.m1Lbl" data-label="Order Metric 1 Label">${escapeHtml(ord.m1Lbl)}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value editable-target" data-path="orderPage.m2Val" data-label="Order Metric 2 Value">${escapeHtml(ord.m2Val)}</span>
+            <span class="metric-label editable-target" data-path="orderPage.m2Lbl" data-label="Order Metric 2 Label">${escapeHtml(ord.m2Lbl)}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value editable-target" data-path="orderPage.m3Val" data-label="Order Metric 3 Value">${escapeHtml(ord.m3Val)}</span>
+            <span class="metric-label editable-target" data-path="orderPage.m3Lbl" data-label="Order Metric 3 Label">${escapeHtml(ord.m3Lbl)}</span>
+          </div>
+        `;
+      } else if (activePage === "services") {
+        const desc = state.descriptionPage;
+        copyWrap.innerHTML = `
+          <h1 class="hero-title editable-target" data-path="descriptionPage.descHeroTitle" data-multiline="1" data-label="How It Works Hero Title">${nl2br(desc.descHeroTitle)}</h1>
+          <p class="hero-subtitle editable-target" data-path="descriptionPage.descHeroSub" data-multiline="1" data-label="How It Works Hero Subtitle">${escapeHtml(desc.descHeroSub)}</p>
+        `;
+        metricsWrap.innerHTML = `
+          <div class="metric-item">
+            <span class="metric-value editable-target" data-path="descriptionPage.m1Val" data-label="How It Works Metric 1 Value">${escapeHtml(desc.m1Val)}</span>
+            <span class="metric-label editable-target" data-path="descriptionPage.m1Lbl" data-label="How It Works Metric 1 Label">${escapeHtml(desc.m1Lbl)}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value editable-target" data-path="descriptionPage.m2Val" data-label="How It Works Metric 2 Value">${escapeHtml(desc.m2Val)}</span>
+            <span class="metric-label editable-target" data-path="descriptionPage.m2Lbl" data-label="How It Works Metric 2 Label">${escapeHtml(desc.m2Lbl)}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value editable-target" data-path="descriptionPage.m3Val" data-label="How It Works Metric 3 Value">${escapeHtml(desc.m3Val)}</span>
+            <span class="metric-label editable-target" data-path="descriptionPage.m3Lbl" data-label="How It Works Metric 3 Label">${escapeHtml(desc.m3Lbl)}</span>
+          </div>
+        `;
+      } else if (activePage === "about") {
+        const abt = state.aboutPage;
+        copyWrap.innerHTML = `
+          <h1 class="hero-title editable-target" data-path="aboutPage.aboutHeroTitle" data-multiline="1" data-label="About Hero Title">${nl2br(abt.aboutHeroTitle)}</h1>
+          <p class="hero-subtitle editable-target" data-path="aboutPage.aboutHeroLead" data-multiline="1" data-label="About Hero Lead">${escapeHtml(abt.aboutHeroLead)}</p>
+        `;
+        metricsWrap.innerHTML = `
+          <div class="metric-item">
+            <span class="metric-value editable-target" data-path="aboutPage.m1Val" data-label="About Metric 1 Value">${escapeHtml(abt.m1Val)}</span>
+            <span class="metric-label editable-target" data-path="aboutPage.m1Lbl" data-label="About Metric 1 Label">${escapeHtml(abt.m1Lbl)}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value editable-target" data-path="aboutPage.m2Val" data-label="About Metric 2 Value">${escapeHtml(abt.m2Val)}</span>
+            <span class="metric-label editable-target" data-path="aboutPage.m2Lbl" data-label="About Metric 2 Label">${escapeHtml(abt.m2Lbl)}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value editable-target" data-path="aboutPage.m3Val" data-label="About Metric 3 Value">${escapeHtml(abt.m3Val)}</span>
+            <span class="metric-label editable-target" data-path="aboutPage.m3Lbl" data-label="About Metric 3 Label">${escapeHtml(abt.m3Lbl)}</span>
+          </div>
+        `;
+      }
+
+      bindEditableTargets();
+          }
+          function renderPageBody() {
+      const container = document.getElementById("pageBodyContainer");
+      if (!container) return;
+
+      if (activePage === "home") {
+        const slots = Array.isArray(state.slots) ? state.slots : [];
+        const slotsHtml = slots.map((slot, idx) => {
+          const safeImg = slot?.image && /^(https?:\/\/|data:image\/)/i.test(slot.image.trim())
+            ? escapeHtml(slot.image.trim())
+            : "";
+          const thumbHtml = safeImg
+            ? `<img src="${safeImg}" alt="${escapeHtml(slot.title || `Slot ${idx + 1}`)}" />`
+            : `<div class="project-thumb-placeholder">Slot ${String(idx + 1).padStart(2, "0")} • Tap image area to upload or paste URL</div>`;
+
+          const btnLabel = slot?.url && slot.url.trim() ? "Open Website" : "Coming Soon";
+          const btnClass = slot?.url && slot.url.trim() ? "project-link" : "project-link disabled";
+
+          return `
+            <article class="project-card">
+              <div class="project-thumb editable-target" data-image-path="slots.${idx}.image" data-label="Slot ${idx + 1} Thumbnail Image">
+                ${thumbHtml}
+              </div>
+              <div class="project-body">
+                <div class="project-meta editable-target" data-path="slots.${idx}.meta" data-label="Slot ${idx + 1} Tag / Meta">${escapeHtml(slot?.meta || `Slot ${idx + 1}`)}</div>
+                <h3 class="project-title editable-target" data-path="slots.${idx}.title" data-label="Slot ${idx + 1} Title">${escapeHtml(slot?.title || `Website Slot ${idx + 1}`)}</h3>
+                <p class="project-desc editable-target" data-path="slots.${idx}.desc" data-multiline="1" data-label="Slot ${idx + 1} Description">${escapeHtml(slot?.desc || "")}</p>
+                <div class="${btnClass} editable-target" data-path="slots.${idx}.url" data-label="Slot ${idx + 1} Live Website URL (https://...)">${btnLabel}</div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        container.innerHTML = `
+          <section class="editorial-section">
+            <div class="editorial-top-row">
+              <div class="section-index-wrap">
+                <span class="section-num editable-target" data-path="homeLabels.sec01Num" data-label="Section 01 Number">${escapeHtml(state.homeLabels.sec01Num)}</span>
+                <span class="section-tag editable-target" data-path="overviewLabel" data-label="Section 01 Tag">${escapeHtml(state.overviewLabel)}</span>
+              </div>
+              <h2 class="editorial-headline editable-target" data-path="overviewTitle" data-multiline="1" data-label="Overview Headline">${escapeHtml(state.overviewTitle)}</h2>
+              <p class="editorial-side-note editable-target" data-path="overviewSideNote" data-multiline="1" data-label="Overview Side Note">${escapeHtml(state.overviewSideNote)}</p>
+            </div>
+
+            <div class="editorial-bottom-cols">
+              <div class="spacer-col"></div>
+              <div class="editorial-body-col">
+                <p class="editable-target" data-path="overviewCopy" data-multiline="1" data-label="Overview Left Column Copy">${escapeHtml(state.overviewCopy)}</p>
+              </div>
+              <div class="editorial-body-col">
+                <p class="editable-target" data-path="overviewCopySecondary" data-multiline="1" data-label="Overview Right Column Copy">${escapeHtml(state.overviewCopySecondary)}</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="editorial-section">
+            <div class="editorial-top-row">
+              <div class="section-index-wrap">
+                <span class="section-num editable-target" data-path="homeLabels.sec02Num" data-label="Section 02 Number">${escapeHtml(state.homeLabels.sec02Num)}</span>
+                <span class="section-tag editable-target" data-path="sectionLabel" data-label="Projects Section Tag">${escapeHtml(state.sectionLabel)}</span>
+              </div>
+              <h2 class="editorial-headline editable-target" data-path="sectionTitle" data-multiline="1" data-label="Projects Section Headline">${escapeHtml(state.sectionTitle)}</h2>
+              <p class="editorial-side-note editable-target" data-path="sectionSub" data-multiline="1" data-label="Projects Section Side Note">${escapeHtml(state.sectionSub)}</p>
+            </div>
+
+            <div class="projects-grid">${slotsHtml}</div>
+
+            <div class="slot-toolbar">
+              <button type="button" class="slot-toolbar-btn" id="addSlotBtn">+ Add Project Slot</button>
+              <button type="button" class="slot-toolbar-btn danger" id="removeLastSlotBtn">Remove Last Slot</button>
+            </div>
+          </section>
+        `;
+        bindSlotButtons();
+      } else if (activePage === "order") {
+        const ord = state.orderPage;
+        container.innerHTML = `
+          <section class="editorial-section">
+            <div class="editorial-top-row">
+              <div class="section-index-wrap">
+                <span class="section-num editable-target" data-path="orderPage.secNum" data-label="Order Section Number">${escapeHtml(ord.secNum)}</span>
+                <span class="section-tag editable-target" data-path="orderPage.secTag" data-label="Order Section Tag">${escapeHtml(ord.secTag)}</span>
+              </div>
+              <h2 class="editorial-headline editable-target" data-path="orderPage.orderSectionHeadline" data-multiline="1" data-label="Order Section Headline">${escapeHtml(ord.orderSectionHeadline)}</h2>
+              <p class="editorial-side-note editable-target" data-path="orderPage.orderSideNote" data-multiline="1" data-label="Order Section Side Note">${escapeHtml(ord.orderSideNote)}</p>
+            </div>
+
+            <div class="tier-selector-grid">
+              <div class="tier-card active">
+                <div>
+                  <div class="tier-top">
+                    <span class="tier-name editable-target" data-path="orderPage.baseLabel" data-label="Base Tier Name">${escapeHtml(ord.baseLabel)}</span>
+                    <span class="tier-price editable-target" data-path="orderPage.basePrice" data-label="Base Tier Price">${escapeHtml(ord.basePrice)}</span>
+                  </div>
+                  <p class="tier-desc">Clean, responsive website build with open writing bars for your details, style, design, and special notes.</p>
+                </div>
+                <div class="tier-meta">
+                  <span>Fixed Price: ${escapeHtml(ord.basePrice)}</span>
+                  <span>Up to 4 Pages</span>
+                </div>
+              </div>
+
+              <div class="tier-card">
+                <div>
+                  <div class="tier-top">
+                    <span class="tier-name editable-target" data-path="orderPage.proLabel" data-label="Pro Tier Name">${escapeHtml(ord.proLabel)}</span>
+                    <span class="tier-price editable-target" data-path="orderPage.proPrice" data-label="Pro Tier Price">${escapeHtml(ord.proPrice)}</span>
+                  </div>
+                  <p class="tier-desc">Everything built at a pro level and elevated across layout, motion, polish, and detail—with open writing bars for every section.</p>
+                </div>
+                <div class="tier-meta">
+                  <span>Fixed Price: ${escapeHtml(ord.proPrice)}</span>
+                  <span>Up to 8 Pages • Pro Level</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="brief-panel">
+              <div class="brief-panel-header">
+                <div>
+                  <h3>${escapeHtml(ord.baseLabel)} Brief — ${escapeHtml(ord.basePrice)} Fixed</h3>
+                  <p>Order form controls are locked in the admin mirror; only the WhatsApp number and selected order elements are editable.</p>
+                </div>
+                <div class="selected-tier-pill editable-target" data-path="orderPage.whatsapp" data-label="WhatsApp Number">
+                  WhatsApp: ${escapeHtml(ord.whatsapp)}
+                </div>
+              </div>
+
+              <div class="bars-grid">
+                <div class="bar-field">
+                  <label>Name</label>
+                  <div class="mock-bar">Write your name...</div>
+                </div>
+                <div class="bar-field">
+                  <label>Website Name</label>
+                  <div class="mock-bar">Write the website or brand name...</div>
+                </div>
+                <div class="bar-field full-width">
+                  <label>Description</label>
+                  <div class="mock-bar mock-area">Write a general description of what you want built...</div>
+                </div>
+                <div class="bar-field">
+                  <label>Style</label>
+                  <div class="mock-bar mock-area">Describe the style, mood, colors, or tone you want...</div>
+                </div>
+                <div class="bar-field">
+                  <label>Design</label>
+                  <div class="mock-bar mock-area">Describe the layout, visual structure, or design direction...</div>
+                </div>
+                <div class="bar-field">
+                  <label>Pages</label>
+                  <div class="mock-bar mock-area">Write any notes about how your pages connect or flow...</div>
+                </div>
+                <div class="bar-field">
+                  <label>Anything Special</label>
+                  <div class="mock-bar mock-area">Write any special effects, animations, features, or details...</div>
+                </div>
+                <div class="bar-field full-width">
+                  <label>About Website</label>
+                  <div class="mock-bar mock-area">Write what the website is about, who it serves, or its purpose...</div>
+                </div>
+              </div>
+
+              <div class="pages-builder-preview">
+                <div>
+                  <strong style="font-size: 15px; font-weight: 500;">Page Breakdown (0 of 4 Added)</strong>
+                  <div style="font-size: 12.5px; color: var(--ink-muted); margin-top: 2px;">Tap Add a Page to bring up a new page section (up to 4 pages in Base Web).</div>
+                </div>
+                <span class="preview-btn">+ Add a Page</span>
+              </div>
+              <div class="pages-empty-hint">No page sections added yet. Tap '+ Add a Page' above to bring up a new page section.</div>
+
+              <div class="submit-row-preview">
+                <div style="font-size: 13.5px; color: var(--ink-muted);">Selected: <strong style="color: var(--ink-dark);">${escapeHtml(ord.baseLabel)} (${escapeHtml(ord.basePrice)})</strong> • WhatsApp: <strong class="editable-target" style="color: var(--ink-dark);" data-path="orderPage.whatsapp" data-label="WhatsApp Number">${escapeHtml(ord.whatsapp)}</strong></div>
+                <span class="preview-btn">Order in WhatsApp</span>
+              </div>
+            </div>
+          </section>
+        `;
+      } else if (activePage === "services") {
+        const desc = state.descriptionPage;
+        container.innerHTML = `
+          <section class="editorial-section">
+            <div class="editorial-top-row">
+              <div class="section-index-wrap">
+                <span class="section-num editable-target" data-path="descriptionPage.secNum" data-label="How It Works Section Number">${escapeHtml(desc.secNum)}</span>
+                <span class="section-tag editable-target" data-path="descriptionPage.secTag" data-label="How It Works Section Tag">${escapeHtml(desc.secTag)}</span>
+              </div>
+              <h2 class="editorial-headline editable-target" data-path="descriptionPage.descHeadline" data-multiline="1" data-label="How It Works Headline">${escapeHtml(desc.descHeadline)}</h2>
+              <p class="editorial-side-note editable-target" data-path="descriptionPage.descSideNote" data-multiline="1" data-label="How It Works Side Note">${escapeHtml(desc.descSideNote)}</p>
+            </div>
+
+            <div class="cards-grid-3">
+              <article class="info-card">
+                <div>
+                  <span class="guide-step editable-target" data-path="descriptionPage.guide1Step" data-label="Card 01 Step Tag">${escapeHtml(desc.guide1Step)}</span>
+                  <h2 class="editable-target" data-path="descriptionPage.guide1Title" data-label="Card 01 Title">${escapeHtml(desc.guide1Title)}</h2>
+                  <p class="editable-target" data-path="descriptionPage.guide1BodyA" data-multiline="1" data-label="Card 01 Paragraph A">${escapeHtml(desc.guide1BodyA)}</p>
+                  <p class="editable-target" data-path="descriptionPage.guide1BodyB" data-multiline="1" data-label="Card 01 Paragraph B">${escapeHtml(desc.guide1BodyB)}</p>
+                </div>
+              </article>
+
+              <article class="info-card">
+                <div>
+                  <span class="guide-step editable-target" data-path="descriptionPage.guide2Step" data-label="Card 02 Step Tag">${escapeHtml(desc.guide2Step)}</span>
+                  <h2 class="editable-target" data-path="descriptionPage.guide2Title" data-label="Card 02 Title">${escapeHtml(desc.guide2Title)}</h2>
+                  <p class="editable-target" data-path="descriptionPage.guide2BodyA" data-multiline="1" data-label="Card 02 Paragraph A">${escapeHtml(desc.guide2BodyA)}</p>
+                  <p class="editable-target" data-path="descriptionPage.guide2BodyB" data-multiline="1" data-label="Card 02 Paragraph B">${escapeHtml(desc.guide2BodyB)}</p>
+                </div>
+              </article>
+
+              <article class="info-card">
+                <div>
+                  <span class="guide-step editable-target" data-path="descriptionPage.guide3Step" data-label="Card 03 Step Tag">${escapeHtml(desc.guide3Step)}</span>
+                  <h2 class="editable-target" data-path="descriptionPage.guide3Title" data-label="Card 03 Title">${escapeHtml(desc.guide3Title)}</h2>
+                  <p class="editable-target" data-path="descriptionPage.guide3BodyA" data-multiline="1" data-label="Card 03 Paragraph A">${escapeHtml(desc.guide3BodyA)}</p>
+                  <p class="editable-target" data-path="descriptionPage.guide3BodyB" data-multiline="1" data-label="Card 03 Paragraph B">${escapeHtml(desc.guide3BodyB)}</p>
+                </div>
+              </article>
+            </div>
+          </section>
+        `;
+      } else if (activePage === "about") {
+        const abt = state.aboutPage;
+        container.innerHTML = `
+          <section class="editorial-section">
+            <div class="editorial-top-row">
+              <div class="section-index-wrap">
+                <span class="section-num editable-target" data-path="aboutPage.secNum" data-label="About Section Number">${escapeHtml(abt.secNum)}</span>
+                <span class="section-tag editable-target" data-path="aboutPage.secTag" data-label="About Section Tag">${escapeHtml(abt.secTag)}</span>
+              </div>
+              <h2 class="editorial-headline editable-target" data-path="aboutPage.aboutHeadline" data-multiline="1" data-label="About Headline">${escapeHtml(abt.aboutHeadline)}</h2>
+              <p class="editorial-side-note editable-target" data-path="aboutPage.aboutSideNote" data-multiline="1" data-label="About Side Note">${escapeHtml(abt.aboutSideNote)}</p>
+            </div>
+
+            <div class="cards-grid-3">
+              <article class="info-card">
+                <div>
+                  <h2 class="editable-target" data-path="aboutPage.whatWeDoTitle" data-label="What We Do Title">${escapeHtml(abt.whatWeDoTitle)}</h2>
+                  <p class="editable-target" data-path="aboutPage.whatWeDoBody" data-multiline="1" data-label="What We Do Body">${escapeHtml(abt.whatWeDoBody)}</p>
+                </div>
+              </article>
+
+              <article class="info-card">
+                <div>
+                  <h2 class="editable-target" data-path="aboutPage.howWeBuildTitle" data-label="How We Build Title">${escapeHtml(abt.howWeBuildTitle)}</h2>
+                  <p class="editable-target" data-path="aboutPage.howWeBuildBody" data-multiline="1" data-label="How We Build Body">${escapeHtml(abt.howWeBuildBody)}</p>
+                </div>
+              </article>
+
+              <article class="info-card">
+                <div>
+                  <h2 class="editable-target" data-path="aboutPage.contactTitle" data-label="Contact Card Title">${escapeHtml(abt.contactTitle)}</h2>
+                  <p class="editable-target" data-path="aboutPage.contactBody" data-multiline="1" data-label="Contact Card Body">${escapeHtml(abt.contactBody)}</p>
+                </div>
+                <div class="preview-btn editable-target" data-path="aboutPage.whatsapp" data-label="About WhatsApp Contact Number">
+                  Chat on WhatsApp (${escapeHtml(abt.whatsapp)})
+                </div>
+              </article>
+            </div>
+          </section>
+        `;
+      }
+
+      bindEditableTargets();
+          }
+          function openInspectorFor(el) {
       const bar = document.getElementById("inspectorBar");
       const titleEl = document.getElementById("inspectorTitle");
       const fieldsEl = document.getElementById("inspectorFields");
@@ -949,9 +1191,8 @@
       }
 
       bar.classList.add("open");
-    }
-
-    function reselectByPath(path, imagePath) {
+          }
+          function reselectByPath(path, imagePath) {
       const selector = imagePath
         ? `.editable-target[data-image-path="${imagePath}"]`
         : path
@@ -970,6 +1211,8 @@
 
     function bindEditableTargets() {
       document.querySelectorAll(".editable-target").forEach((el) => {
+        if (el.dataset.bound === "1") return;
+        el.dataset.bound = "1";
         el.addEventListener("click", (e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -1054,9 +1297,9 @@
             ...data,
             homeLabels: { ...cloneState(DEFAULT_STATE.homeLabels), ...(data.homeLabels || {}) },
             slots: Array.isArray(data.slots) && data.slots.length ? data.slots : cloneState(DEFAULT_STATE.slots),
-            orderPage: { ...cloneState(DEFAULT_STATE.orderPage), ...(data.orderPage || {}) },
-            descriptionPage: { ...cloneState(DEFAULT_STATE.descriptionPage), ...(data.descriptionPage || {}) },
-            aboutPage: { ...cloneState(DEFAULT_STATE.aboutPage), ...(data.aboutPage || {}) }
+            orderPage: { ...cloneState(DEFAULT_STATE.orderPage), ...(data.orderPage || data.order || {}) },
+            descriptionPage: { ...cloneState(DEFAULT_STATE.descriptionPage), ...(data.descriptionPage || data.description || {}) },
+            aboutPage: { ...cloneState(DEFAULT_STATE.aboutPage), ...(data.aboutPage || data.about || {}) }
           };
           if (feedback) feedback.textContent = "Loaded published content.";
         } else {
@@ -1126,7 +1369,8 @@
       if (user) {
         if (gate) gate.style.display = "none";
         if (workspace) workspace.style.display = "block";
-        bindEditableTargets();
+        renderSharedHero();
+        renderPageBody();
         await loadStudioContent();
       } else {
         if (workspace) workspace.style.display = "none";
