@@ -1111,8 +1111,8 @@
       <a href="description.html">How It Works</a>
       <a href="about.html">About</a>
     </div>
-          </footer>
-            <script type="module">
+  </footer>
+    <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -1525,7 +1525,7 @@
 
       return canvas.toDataURL("image/png");
     }
-                  function dataUrlToFile(dataUrl, fileName) {
+          function dataUrlToFile(dataUrl, fileName) {
       const [header, base64] = dataUrl.split(",");
       const mimeMatch = header.match(/data:(.*?);base64/);
       const mime = mimeMatch ? mimeMatch[1] : "image/png";
@@ -1549,6 +1549,7 @@
     function buildWhatsappMessage(data, fileName) {
       return [
         "Mortx Web Studio — New Website Order",
+        "To WhatsApp: 03313544552 (+923313544552)",
         `Image File: ${fileName}`,
         `Tier: ${data.tier} (${data.price})`,
         `Name: ${data.name}`,
@@ -1577,10 +1578,15 @@
       };
 
       generatedOrderPreviewImg.src = dataUrl;
-      orderSendCaption.textContent = `Downloaded ${fileName} • Target WhatsApp: ${whatsappNumber} • Pages added: ${data.pages.length}`;
+      orderSendCaption.textContent = `Downloaded ${fileName} • Sending to WhatsApp: +${whatsappNumber} (03313544552) • Pages added: ${data.pages.length}`;
       orderSendSection.classList.add("is-visible");
-      waSheetStatus.textContent = `Downloaded ${fileName}. Check the preview section below and tap Send to WhatsApp.`;
+      waSheetStatus.textContent = `Downloaded ${fileName}. View your order image below and tap Order by WhatsApp to send to +${whatsappNumber}.`;
       orderSendSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    const sendBtnEl = document.getElementById("sendToWhatsappBtn");
+    if (sendBtnEl) {
+      sendBtnEl.textContent = "Order by WhatsApp";
     }
 
     document.querySelectorAll(".tier-card").forEach((card) => {
@@ -1627,17 +1633,17 @@
             text: waText,
             files: [orderFile]
           });
-          waSheetStatus.textContent = `Shared ${fileName} via your device share menu.`;
+          waSheetStatus.textContent = `Shared ${fileName} to +${whatsappNumber}.`;
           return;
         }
       } catch (shareErr) {
         if (shareErr && shareErr.name === "AbortError") {
-          waSheetStatus.textContent = "Share canceled. You can tap Send to WhatsApp again or attach the downloaded image manually.";
+          waSheetStatus.textContent = `Share canceled. Tap Order by WhatsApp again or attach ${fileName} in WhatsApp (+${whatsappNumber}).`;
           return;
         }
       }
 
-      waSheetStatus.textContent = `Opening WhatsApp (${whatsappNumber})—attach ${fileName} from your downloaded files.`;
+      waSheetStatus.textContent = `Opening WhatsApp for +${whatsappNumber}—attach ${fileName} from your downloaded files.`;
       window.open(waUrl, "_blank", "noopener,noreferrer");
     });
 
