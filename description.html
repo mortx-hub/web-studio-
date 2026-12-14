@@ -49,7 +49,7 @@
     .hero-stage {
       position: relative;
       width: 100%;
-      min-height: 680px;
+      min-height: 640px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -199,7 +199,7 @@
       z-index: 8;
       text-align: center;
       max-width: 680px;
-      margin-top: 28px;
+      margin-top: 24px;
       padding: 0 12px;
     }
 
@@ -214,7 +214,7 @@
 
     .hero-subtitle {
       margin: 14px auto 0;
-      max-width: 550px;
+      max-width: 540px;
       font-size: 14.5px;
       line-height: 1.6;
       font-weight: 300;
@@ -226,7 +226,7 @@
       z-index: 7;
       width: 100%;
       max-width: 540px;
-      margin: 16px auto 6px;
+      margin: 14px auto 6px;
       display: flex;
       justify-content: center;
       align-items: flex-end;
@@ -234,7 +234,7 @@
 
     .workstation-svg {
       width: 100%;
-      max-width: 460px;
+      max-width: 440px;
       height: auto;
       filter: drop-shadow(0 26px 32px rgba(14, 10, 6, 0.56));
     }
@@ -277,7 +277,7 @@
     .editorial-container {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 84px 40px 92px;
+      padding: 80px 40px 88px;
     }
 
     .editorial-top-row {
@@ -338,34 +338,28 @@
       border-radius: var(--radius-card);
       padding: 28px;
       border: 1px solid rgba(24, 23, 21, 0.08);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
     }
 
     .guide-step {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 500;
       color: var(--ink-muted);
-      text-transform: uppercase;
+      margin-bottom: 12px;
       letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
-    .guide-card h2 {
+    .guide-card h3 {
       font-size: 20px;
       font-weight: 500;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
+      margin-bottom: 10px;
       color: var(--ink-dark);
-      margin-top: 6px;
     }
 
     .guide-card p {
       font-size: 13.5px;
       line-height: 1.65;
       color: var(--ink-muted);
-      margin-top: 10px;
     }
 
     .studio-footer {
@@ -397,7 +391,7 @@
 
     @media (max-width: 680px) {
       .hero-stage {
-        min-height: 600px;
+        min-height: 580px;
         padding: 16px 14px 32px;
       }
 
@@ -424,13 +418,8 @@
         line-height: 1.55;
       }
 
-      .workstation-stage {
-        max-width: 100%;
-        margin: 14px auto 4px;
-      }
-
       .workstation-svg {
-        max-width: 310px;
+        max-width: 300px;
       }
 
       .hero-metrics {
@@ -509,7 +498,7 @@
     <div class="hero-copy-wrap">
       <h1 class="hero-title" id="descHeroTitle">How your site<br />works &amp; stays live</h1>
       <p class="hero-subtitle" id="descHeroSub">
-        Every build gives you a dedicated website, self-service content editing through the admin panel, and zero monthly hosting or domain bills unless you pick a personal domain.
+        Understand admin editing, hosting structure, and zero recurring monthly fees unless you choose a personal custom domain.
       </p>
     </div>
 
@@ -553,69 +542,49 @@
 
     <div class="hero-metrics">
       <div class="metric-item">
-        <span class="metric-value" id="descM1Val">100%</span>
-        <span class="metric-label" id="descM1Lbl">Dedicated Website</span>
+        <span class="metric-value" id="descM1Val">$0/mo</span>
+        <span class="metric-label" id="descM1Lbl">Default Hosting Fee</span>
       </div>
       <div class="metric-item">
-        <span class="metric-value" id="descM2Val">Admin</span>
-        <span class="metric-label" id="descM2Lbl">Self-Service Edits</span>
+        <span class="metric-value" id="descM2Val">Live</span>
+        <span class="metric-label" id="descM2Lbl">Admin Panel Editing</span>
       </div>
       <div class="metric-item">
-        <span class="metric-value" id="descM3Val">$0</span>
-        <span class="metric-label" id="descM3Lbl">Monthly Hosting Fee</span>
+        <span class="metric-value" id="descM3Val">You</span>
+        <span class="metric-label" id="descM3Lbl">Full Content Control</span>
       </div>
     </div>
   </header>
-      <main class="editorial-container">
+
+  <main class="editorial-container">
     <div class="editorial-top-row">
       <div class="section-index-wrap">
         <span class="section-num" id="descSecNum">01</span>
-        <span class="section-tag" id="descSecTag">How It Works</span>
+        <span class="section-tag" id="descSecTag">Guide</span>
       </div>
-      <h2 class="editorial-headline" id="descHeadline">Built for you, editable by you, with no recurring lock-in.</h2>
+      <h2 class="editorial-headline" id="descSectionHeadline">Built to be edited easily without monthly lock-in.</h2>
       <p class="editorial-side-note" id="descSideNote">
-        Everything is structured so you can launch cleanly, update content whenever needed, and avoid monthly hosting or domain charges unless you request a personal custom domain.
+        Everything is structured so you can update text, swap photos, and keep your site online cleanly.
       </p>
     </div>
 
     <div class="guide-grid">
       <article class="guide-card">
-        <div>
-          <span class="guide-step" id="guide1Step">01 • Dedicated Build</span>
-          <h2 id="guide1Title">You get your own dedicated website</h2>
-          <p id="guide1BodyA">
-            Your project is set up as its own dedicated website tailored to your brand, pages, and goals—whether you launch with a static site or add backend capabilities at +50% or 2x.
-          </p>
-          <p id="guide1BodyB">
-            Layouts stay responsive, fast, and clear across desktop and mobile screens from day one.
-          </p>
-        </div>
+        <div class="guide-step" id="g1Step">01 • Admin Panel</div>
+        <h3 id="g1Title">Update Content Anytime</h3>
+        <p id="g1Text">Sign in to your admin panel to edit headlines, descriptions, project links, and uploaded gallery photos without touching raw code.</p>
       </article>
 
       <article class="guide-card">
-        <div>
-          <span class="guide-step" id="guide2Step">02 • Admin Access</span>
-          <h2 id="guide2Title">Log in to the admin panel and edit yourself</h2>
-          <p id="guide2BodyA">
-            You can sign in to the admin panel to update text, headings, stats, project slots, and gallery photos directly—without editing raw HTML or code files every time something changes.
-          </p>
-          <p id="guide2BodyB">
-            Changes save straight to your live content store so your website reflects updates right away.
-          </p>
-        </div>
+        <div class="guide-step" id="g2Step">02 • Hosting &amp; Domains</div>
+        <h3 id="g2Title">No Monthly Hosting Fees</h3>
+        <p id="g2Text">Your site runs on standard web hosting with zero recurring monthly hosting bill unless you choose to buy a personal custom domain name.</p>
       </article>
 
       <article class="guide-card">
-        <div>
-          <span class="guide-step" id="guide3Step">03 • Hosting &amp; Domains</span>
-          <h2 id="guide3Title">No monthly hosting or domain charges unless chosen</h2>
-          <p id="guide3BodyA">
-            Your website runs without monthly hosting or domain subscription fees required to stay live—there are no ongoing monthly hosting or domain charges unless you choose to purchase a personal custom domain.
-          </p>
-          <p id="guide3BodyB">
-            If you ever decide you want your own custom domain name, you only pay for that personal domain choice.
-          </p>
-        </div>
+        <div class="guide-step" id="g3Step">03 • Ownership</div>
+        <h3 id="g3Title">Your Brand, Your Pace</h3>
+        <p id="g3Text">Add new showcase items as your work grows, refine copy whenever your offer evolves, and keep full control of your online presence.</p>
       </article>
     </div>
   </main>
@@ -632,20 +601,15 @@
       <a href="about.html">About</a>
     </div>
   </footer>
+    <script type="module">
+    const escapeHtml = (str) =>
+      String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyBs1y10xce6o7zOwlVGe2GIAQbfhOUpEAI",
-      authDomain: "mortx-webstudio.firebaseapp.com",
-      projectId: "mortx-webstudio",
-      storageBucket: "mortx-webstudio.firebasestorage.app",
-      messagingSenderId: "1008069691087",
-      appId: "1:1008069691087:web:5bfd44667bf4d9916359ba",
-      measurementId: "G-78YGE7CVVX"
-    };
+    const nl2br = (str) => escapeHtml(str).replace(/\n/g, "<br />");
 
     const setText = (id, val) => {
       const el = document.getElementById(id);
@@ -654,66 +618,51 @@
       }
     };
 
-    const nl2br = (str) =>
-      String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/\n/g, "<br />");
-
     try {
-      const app = initializeApp(firebaseConfig);
-      const db = getFirestore(app);
-      const snap = await getDoc(doc(db, "studio_content", "mortx-webstudio"));
+      const res = await fetch(`data/studio-content.json?t=${Date.now()}`, { cache: "no-store" });
+      if (res.ok) {
+        const d = await res.json();
+        if (d && typeof d === "object") {
+          const desc = d.descriptionPage || d.description || {};
 
-      if (snap.exists()) {
-        const d = snap.data();
-        const desc = d.descriptionPage || d.description || {};
+          setText("navBrandName", d.brandName || desc.brandName);
+          setText("footerBrand", d.brandName || desc.brandName);
 
-        setText("navBrandName", d.brandName || desc.brandName);
-        setText("footerBrand", d.brandName || desc.brandName);
+          if (desc.descHeroTitle) {
+            document.getElementById("descHeroTitle").innerHTML = nl2br(desc.descHeroTitle);
+          }
+          setText("descHeroSub", desc.descHeroSub);
+          setText("descM1Val", desc.m1Val);
+          setText("descM1Lbl", desc.m1Lbl);
+          setText("descM2Val", desc.m2Val);
+          setText("descM2Lbl", desc.m2Lbl);
+          setText("descM3Val", desc.m3Val);
+          setText("descM3Lbl", desc.m3Lbl);
+          setText("descSecNum", desc.secNum);
+          setText("descSecTag", desc.secTag);
+          setText("descSectionHeadline", desc.descSectionHeadline);
+          setText("descSideNote", desc.descSideNote);
+          setText("g1Step", desc.g1Step);
+          setText("g1Title", desc.g1Title);
+          setText("g1Text", desc.g1Text);
+          setText("g2Step", desc.g2Step);
+          setText("g2Title", desc.g2Title);
+          setText("g2Text", desc.g2Text);
+          setText("g3Step", desc.g3Step);
+          setText("g3Title", desc.g3Title);
+          setText("g3Text", desc.g3Text);
 
-        if (desc.descHeroTitle) {
-          document.getElementById("descHeroTitle").innerHTML = nl2br(desc.descHeroTitle);
-        }
-        setText("descHeroSub", desc.descHeroSub);
-        setText("descM1Val", desc.m1Val);
-        setText("descM1Lbl", desc.m1Lbl);
-        setText("descM2Val", desc.m2Val);
-        setText("descM2Lbl", desc.m2Lbl);
-        setText("descM3Val", desc.m3Val);
-        setText("descM3Lbl", desc.m3Lbl);
-        setText("descSecNum", desc.secNum);
-        setText("descSecTag", desc.secTag);
-        setText("descHeadline", desc.descHeadline || desc.descTitle);
-        setText("descSideNote", desc.descSideNote || desc.descLead);
-
-        setText("guide1Step", desc.guide1Step);
-        setText("guide1Title", desc.guide1Title || desc.part1Title);
-        setText("guide1BodyA", desc.guide1BodyA || desc.part1BodyA);
-        setText("guide1BodyB", desc.guide1BodyB || desc.part1BodyB);
-
-        setText("guide2Step", desc.guide2Step);
-        setText("guide2Title", desc.guide2Title || desc.part2Title);
-        setText("guide2BodyA", desc.guide2BodyA || desc.part2BodyA);
-        setText("guide2BodyB", desc.guide2BodyB || desc.part2BodyB);
-
-        setText("guide3Step", desc.guide3Step);
-        setText("guide3Title", desc.guide3Title || desc.part3Title);
-        setText("guide3BodyA", desc.guide3BodyA || desc.part3BodyA);
-        setText("guide3BodyB", desc.guide3BodyB || desc.part3BodyB);
-
-        if (d.heroImage && /^(https?:\/\/|data:image\/)/i.test(d.heroImage.trim())) {
-          const heroImg = document.getElementById("heroCustomImg");
-          heroImg.src = d.heroImage.trim();
-          heroImg.style.display = "block";
-          document.getElementById("heroCustomOverlay").style.display = "block";
-          document.getElementById("defaultWorkstation").style.visibility = "hidden";
+          if (d.heroImage && /^(https?:\/\/|data:image\/)/i.test(d.heroImage.trim())) {
+            const heroImg = document.getElementById("heroCustomImg");
+            heroImg.src = d.heroImage.trim();
+            heroImg.style.display = "block";
+            document.getElementById("heroCustomOverlay").style.display = "block";
+            document.getElementById("defaultWorkstation").style.visibility = "hidden";
+          }
         }
       }
     } catch (err) {
-      console.warn("Firestore read skipped on Description page:", err);
+      console.warn("Studio JSON not loaded on Description page, using defaults:", err);
     }
   </script>
 </body>
