@@ -49,7 +49,7 @@
     .hero-stage {
       position: relative;
       width: 100%;
-      min-height: 680px;
+      min-height: 640px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -199,7 +199,7 @@
       z-index: 8;
       text-align: center;
       max-width: 680px;
-      margin-top: 28px;
+      margin-top: 24px;
       padding: 0 12px;
     }
 
@@ -214,7 +214,7 @@
 
     .hero-subtitle {
       margin: 14px auto 0;
-      max-width: 550px;
+      max-width: 540px;
       font-size: 14.5px;
       line-height: 1.6;
       font-weight: 300;
@@ -226,7 +226,7 @@
       z-index: 7;
       width: 100%;
       max-width: 540px;
-      margin: 16px auto 6px;
+      margin: 14px auto 6px;
       display: flex;
       justify-content: center;
       align-items: flex-end;
@@ -234,7 +234,7 @@
 
     .workstation-svg {
       width: 100%;
-      max-width: 460px;
+      max-width: 440px;
       height: auto;
       filter: drop-shadow(0 26px 32px rgba(14, 10, 6, 0.56));
     }
@@ -277,7 +277,7 @@
     .editorial-container {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 84px 40px 92px;
+      padding: 80px 40px 88px;
     }
 
     .editorial-top-row {
@@ -338,37 +338,31 @@
       border-radius: var(--radius-card);
       padding: 28px;
       border: 1px solid rgba(24, 23, 21, 0.08);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
     }
 
-    .about-card h2 {
+    .about-card h3 {
       font-size: 20px;
       font-weight: 500;
-      letter-spacing: -0.02em;
-      color: var(--ink-dark);
       margin-bottom: 10px;
+      color: var(--ink-dark);
     }
 
     .about-card p {
       font-size: 13.5px;
       line-height: 1.65;
       color: var(--ink-muted);
+      margin-bottom: 16px;
     }
 
     .contact-btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: 9px;
       background: var(--ink-dark);
       color: #ffffff;
       font-size: 13px;
       font-weight: 500;
-      width: fit-content;
     }
 
     .studio-footer {
@@ -400,7 +394,7 @@
 
     @media (max-width: 680px) {
       .hero-stage {
-        min-height: 600px;
+        min-height: 580px;
         padding: 16px 14px 32px;
       }
 
@@ -427,13 +421,8 @@
         line-height: 1.55;
       }
 
-      .workstation-stage {
-        max-width: 100%;
-        margin: 14px auto 4px;
-      }
-
       .workstation-svg {
-        max-width: 310px;
+        max-width: 300px;
       }
 
       .hero-metrics {
@@ -470,6 +459,7 @@
 
       .contact-btn {
         width: 100%;
+        justify-content: center;
         min-height: 44px;
       }
 
@@ -516,8 +506,8 @@
 
     <div class="hero-copy-wrap">
       <h1 class="hero-title" id="aboutHeroTitle">About Mortx<br />Web Studio</h1>
-      <p class="hero-subtitle" id="aboutHeroLead">
-        We craft clean, functional websites and live digital showcases with clear pricing, easy content editing, and direct studio support.
+      <p class="hero-subtitle" id="aboutHeroSub">
+        Clean web design, practical builds, and direct communication so your website feels clear, fast, and genuinely yours.
       </p>
     </div>
 
@@ -561,60 +551,47 @@
 
     <div class="hero-metrics">
       <div class="metric-item">
-        <span class="metric-value" id="abtM1Val">$50+</span>
-        <span class="metric-label" id="abtM1Lbl">Transparent Start</span>
+        <span class="metric-value" id="abtM1Val">Direct</span>
+        <span class="metric-label" id="abtM1Lbl">Studio Communication</span>
       </div>
       <div class="metric-item">
-        <span class="metric-value" id="abtM2Val">Direct</span>
-        <span class="metric-label" id="abtM2Lbl">WhatsApp Support</span>
+        <span class="metric-value" id="abtM2Val">Custom</span>
+        <span class="metric-label" id="abtM2Lbl">Tailored Page Builds</span>
       </div>
       <div class="metric-item">
-        <span class="metric-value" id="abtM3Val">Live</span>
-        <span class="metric-label" id="abtM3Lbl">Admin Content Sync</span>
+        <span class="metric-value" id="abtM3Val">Editable</span>
+        <span class="metric-label" id="abtM3Lbl">Live Admin Updates</span>
       </div>
     </div>
   </header>
-      <main class="editorial-container">
+
+  <main class="editorial-container">
     <div class="editorial-top-row">
       <div class="section-index-wrap">
         <span class="section-num" id="abtSecNum">01</span>
-        <span class="section-tag" id="abtSecTag">Studio Story</span>
+        <span class="section-tag" id="abtSecTag">Studio</span>
       </div>
-      <h2 class="editorial-headline" id="aboutHeadline">What we do, how we build, and how to reach us.</h2>
+      <h2 class="editorial-headline" id="aboutSectionHeadline">Simple, focused websites made to grow with you.</h2>
       <p class="editorial-side-note" id="aboutSideNote">
-        Built around clarity, speed, and practical ownership so your website works for you every day.
+        Built around clarity, responsiveness, and easy updates whenever your project evolves.
       </p>
     </div>
 
     <div class="about-grid">
       <article class="about-card">
-        <div>
-          <h2 id="whatWeDoTitle">What We Do</h2>
-          <p id="whatWeDoBody">
-            Mortx Web Studio designs and builds modern websites, portfolio showcases, and custom web experiences tailored to what you want online—starting from a $50 base build with optional backend scale (+50% or 2x).
-          </p>
-        </div>
+        <h3 id="a1Title">What We Do</h3>
+        <p id="a1Text">We design and build clean websites for creators, businesses, and personal projects—focused on clear structure and everyday usability.</p>
       </article>
 
       <article class="about-card">
-        <div>
-          <h2 id="howWeBuildTitle">How We Build</h2>
-          <p id="howWeBuildBody">
-            We keep structure clean, responsive, and easy to update—connecting your site to an admin editor and live data store so you can manage text, slots, and visuals without getting stuck behind complicated tools.
-          </p>
-        </div>
+        <h3 id="a2Title">How We Build</h3>
+        <p id="a2Text">Every build starts with your goals and pages, pairs responsive layout with admin controls, and stays easy to maintain over time.</p>
       </article>
 
       <article class="about-card">
-        <div>
-          <h2 id="contactTitle">Contact Us</h2>
-          <p id="contactBody">
-            Have a question, custom idea, or website order? Reach Mortx Web Studio directly on WhatsApp at <strong>03313544552</strong>.
-          </p>
-        </div>
-        <a id="whatsappContactLink" class="contact-btn" href="https://wa.me/923313544552" target="_blank" rel="noopener noreferrer">
-          Chat on WhatsApp (03313544552)
-        </a>
+        <h3 id="a3Title">Talk on WhatsApp</h3>
+        <p id="a3Text">Have a question before ordering or want to discuss a custom idea? Reach out directly on WhatsApp (03313544552).</p>
+        <a class="contact-btn" id="whatsappContactLink" href="https://wa.me/923313544552" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
       </article>
     </div>
   </main>
@@ -622,7 +599,7 @@
   <footer class="studio-footer">
     <div>
       <strong id="footerBrand" style="color: var(--ink-dark); font-weight: 500;">Mortx Web Studio</strong>
-      <span> — About &amp; Contact</span>
+      <span> — About</span>
     </div>
     <div class="footer-links">
       <a href="index.html">Home</a>
@@ -631,20 +608,15 @@
       <a href="about.html">About</a>
     </div>
   </footer>
+    <script type="module">
+    const escapeHtml = (str) =>
+      String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyBs1y10xce6o7zOwlVGe2GIAQbfhOUpEAI",
-      authDomain: "mortx-webstudio.firebaseapp.com",
-      projectId: "mortx-webstudio",
-      storageBucket: "mortx-webstudio.firebasestorage.app",
-      messagingSenderId: "1008069691087",
-      appId: "1:1008069691087:web:5bfd44667bf4d9916359ba",
-      measurementId: "G-78YGE7CVVX"
-    };
+    const nl2br = (str) => escapeHtml(str).replace(/\n/g, "<br />");
 
     const setText = (id, val) => {
       const el = document.getElementById(id);
@@ -653,71 +625,64 @@
       }
     };
 
-    const nl2br = (str) =>
-      String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/\n/g, "<br />");
-
     try {
-      const app = initializeApp(firebaseConfig);
-      const db = getFirestore(app);
-      const snap = await getDoc(doc(db, "studio_content", "mortx-webstudio"));
+      const res = await fetch(`data/studio-content.json?t=${Date.now()}`, { cache: "no-store" });
+      if (res.ok) {
+        const d = await res.json();
+        if (d && typeof d === "object") {
+          const abt = d.aboutPage || d.about || {};
+          const ord = d.orderPage || d.order || {};
 
-      if (snap.exists()) {
-        const d = snap.data();
-        const abt = d.aboutPage || d.about || {};
+          setText("navBrandName", d.brandName || abt.brandName);
+          setText("footerBrand", d.brandName || abt.brandName);
 
-        setText("navBrandName", d.brandName || abt.brandName);
-        setText("footerBrand", d.brandName || abt.brandName);
-
-        if (abt.aboutHeroTitle) {
-          document.getElementById("aboutHeroTitle").innerHTML = nl2br(abt.aboutHeroTitle);
-        }
-        setText("aboutHeroLead", abt.aboutHeroLead);
-        setText("abtM1Val", abt.m1Val);
-        setText("abtM1Lbl", abt.m1Lbl);
-        setText("abtM2Val", abt.m2Val);
-        setText("abtM2Lbl", abt.m2Lbl);
-        setText("abtM3Val", abt.m3Val);
-        setText("abtM3Lbl", abt.m3Lbl);
-        setText("abtSecNum", abt.secNum);
-        setText("abtSecTag", abt.secTag);
-        setText("aboutHeadline", abt.aboutHeadline);
-        setText("aboutSideNote", abt.aboutSideNote);
-
-        setText("whatWeDoTitle", abt.whatWeDoTitle);
-        setText("whatWeDoBody", abt.whatWeDoBody || abt.whatWeDoText);
-        setText("howWeBuildTitle", abt.howWeBuildTitle || abt.howWeDoTitle);
-        setText("howWeBuildBody", abt.howWeBuildBody || abt.howWeDoText);
-        setText("contactTitle", abt.contactTitle);
-        if (abt.contactBody || abt.contactText) {
-          document.getElementById("contactBody").textContent = abt.contactBody || abt.contactText;
-        }
-
-        const rawWa = abt.whatsapp || d.whatsapp || "";
-        if (rawWa.trim()) {
-          const digits = rawWa.replace(/\D/g, "");
-          const waIntl = digits.startsWith("0") && digits.length === 11 ? "92" + digits.slice(1) : digits;
-          if (waIntl.length >= 8) {
-            const linkEl = document.getElementById("whatsappContactLink");
-            linkEl.href = `https://wa.me/${waIntl}`;
-            linkEl.textContent = `Chat on WhatsApp (${rawWa.trim()})`;
+          if (abt.aboutHeroTitle) {
+            document.getElementById("aboutHeroTitle").innerHTML = nl2br(abt.aboutHeroTitle);
           }
-        }
+          setText("aboutHeroSub", abt.aboutHeroSub);
+          setText("abtM1Val", abt.m1Val);
+          setText("abtM1Lbl", abt.m1Lbl);
+          setText("abtM2Val", abt.m2Val);
+          setText("abtM2Lbl", abt.m2Lbl);
+          setText("abtM3Val", abt.m3Val);
+          setText("abtM3Lbl", abt.m3Lbl);
+          setText("abtSecNum", abt.secNum);
+          setText("abtSecTag", abt.secTag);
+          setText("aboutSectionHeadline", abt.aboutSectionHeadline);
+          setText("aboutSideNote", abt.aboutSideNote);
+          setText("a1Title", abt.a1Title);
+          setText("a1Text", abt.a1Text);
+          setText("a2Title", abt.a2Title);
+          setText("a2Text", abt.a2Text);
+          setText("a3Title", abt.a3Title);
+          setText("a3Text", abt.a3Text);
 
-        if (d.heroImage && /^(https?:\/\/|data:image\/)/i.test(d.heroImage.trim())) {
-          const heroImg = document.getElementById("heroCustomImg");
-          heroImg.src = d.heroImage.trim();
-          heroImg.style.display = "block";
-          document.getElementById("heroCustomOverlay").style.display = "block";
-          document.getElementById("defaultWorkstation").style.visibility = "hidden";
+          const rawWa = abt.whatsapp || ord.whatsapp || d.whatsapp || "";
+          if (typeof rawWa === "string" && rawWa.trim()) {
+            const digits = rawWa.replace(/\D/g, "");
+            let normalized = digits;
+            if (digits.startsWith("0") && digits.length === 11) {
+              normalized = "92" + digits.slice(1);
+            }
+            if (normalized.length >= 8) {
+              const linkEl = document.getElementById("whatsappContactLink");
+              if (linkEl) {
+                linkEl.href = `https://wa.me/${normalized}`;
+              }
+            }
+          }
+
+          if (d.heroImage && /^(https?:\/\/|data:image\/)/i.test(d.heroImage.trim())) {
+            const heroImg = document.getElementById("heroCustomImg");
+            heroImg.src = d.heroImage.trim();
+            heroImg.style.display = "block";
+            document.getElementById("heroCustomOverlay").style.display = "block";
+            document.getElementById("defaultWorkstation").style.visibility = "hidden";
+          }
         }
       }
     } catch (err) {
-      console.warn("Firestore read skipped on About page:", err);
+      console.warn("Studio JSON not loaded on About page, using defaults:", err);
     }
   </script>
 </body>
