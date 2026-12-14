@@ -1,0 +1,45 @@
+name: Publish Admin Updates
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload_json:
+        description: "Updated studio content JSON"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.ADMIN_COMMIT_TOKEN }}
+
+      - name: Write updated content file
+        env:
+          PAYLOAD_JSON: ${{ inputs.payload_json }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const data = JSON.parse(process.env.PAYLOAD_JSON || "{}");
+            fs.mkdirSync("data", { recursive: true });
+            fs.writeFileSync("data/studio-content.json", JSON.stringify(data, null, 2) + "\n", "utf8");
+          '
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "mortx-admin-bot"
+          git config user.email "mortx-admin-bot@users.noreply.github.com"
+          git add data/studio-content.json
+          if git diff --staged --quiet; then
+            echo "No content changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(admin): publish studio content update"
+          git push
+          
