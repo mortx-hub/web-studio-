@@ -1211,17 +1211,8 @@
       }
       renderSharedHero();
       renderPageBody();
-    }
-          function toBase64Utf8(str) {
-      const bytes = new TextEncoder().encode(str);
-      let bin = "";
-      for (let i = 0; i < bytes.length; i++) {
-        bin += String.fromCharCode(bytes[i]);
       }
-      return btoa(bin);
-    }
-
-    function dataUrlToBase64(dataUrl) {
+          function dataUrlToBase64(dataUrl) {
       const commaIdx = String(dataUrl || "").indexOf(",");
       return commaIdx >= 0 ? dataUrl.slice(commaIdx + 1) : "";
     }
@@ -1311,6 +1302,11 @@
       const tokenInput = document.getElementById("ghTokenInput");
       const token = (tokenInput?.value || "").trim();
 
+      if (!auth.currentUser) {
+        if (feedback) feedback.textContent = "Please sign in first.";
+        return;
+      }
+
       if (!token) {
         if (feedback) feedback.textContent = "Enter your GitHub Actions token first.";
         tokenInput?.focus();
@@ -1323,10 +1319,10 @@
 
       try {
         const publishPayload = await preparePublishState(state, token, feedback);
-        const contentB64 = toBase64Utf8(JSON.stringify(publishPayload, null, 2));
+        const payloadJson = JSON.stringify(publishPayload);
 
-        if (contentB64.length > 65000) {
-          throw new Error(`Payload too large (${contentB64.length} chars).`);
+        if (payloadJson.length > 65000) {
+          throw new Error(`Payload too large (${payloadJson.length} chars).`);
         }
 
         if (feedback) feedback.textContent = "Publishing via GitHub Actions...";
@@ -1343,7 +1339,7 @@
           body: JSON.stringify({
             ref: "main",
             inputs: {
-              content_json_b64: contentB64
+              payload_json: payloadJson
             }
           })
         });
