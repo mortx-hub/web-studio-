@@ -676,6 +676,16 @@
 
     const nl2br = (str) => escapeHtml(str).replace(/\n/g, "<br />");
 
+    const resolveAdminImgSrc = (val) => {
+      if (typeof val !== "string") return "";
+      const trimmed = val.trim();
+      if (!trimmed) return "";
+      if (/^(https?:\/\/|data:image\/|\.\.\/|\/)/i.test(trimmed)) return trimmed;
+      if (/^\.\/assets\//i.test(trimmed)) return `../${trimmed.slice(2)}`;
+      if (/^assets\//i.test(trimmed)) return `../${trimmed}`;
+      return trimmed;
+    };
+
     function compressGalleryImage(file, maxDim = 900, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -712,10 +722,11 @@
       const heroImg = document.getElementById("heroCustomImg");
       const heroOverlay = document.getElementById("heroCustomOverlay");
       const defaultWs = document.getElementById("defaultWorkstation");
+      const resolvedHero = resolveAdminImgSrc(state.heroImage);
 
-      if (state.heroImage && /^(https?:\/\/|\.?\/|data:image\/)/i.test(state.heroImage.trim())) {
+      if (resolvedHero) {
         if (heroImg) {
-          heroImg.src = state.heroImage.trim();
+          heroImg.src = resolvedHero;
           heroImg.style.display = "block";
         }
         if (heroOverlay) heroOverlay.style.display = "block";
@@ -785,7 +796,7 @@
 
       if (activePage === "home") {
         const slotsHtml = (state.slots || []).map((slot, idx) => {
-          const safeImg = slot?.image && /^(https?:\/\/|\.?\/|data:image\/)/i.test(slot.image.trim()) ? escapeHtml(slot.image.trim()) : "";
+          const safeImg = escapeHtml(resolveAdminImgSrc(slot?.image));
           const thumbHtml = safeImg
             ? `<img src="${safeImg}" alt="${escapeHtml(slot.title || `Slot ${idx + 1}`)}" />`
             : `<div class="project-thumb-placeholder">Slot ${String(idx + 1).padStart(2, "0")} • Tap to edit or pick from gallery</div>`;
