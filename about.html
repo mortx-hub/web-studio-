@@ -365,6 +365,77 @@
       font-weight: 500;
     }
 
+    .legal-stack {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .legal-accordion {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      border: 1px solid rgba(24, 23, 21, 0.08);
+      overflow: hidden;
+    }
+
+    .legal-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 22px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--ink-dark);
+      cursor: pointer;
+    }
+
+    .legal-trigger-icon {
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .legal-panel {
+      display: none;
+      padding: 0 28px 24px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--ink-muted);
+    }
+
+    .legal-accordion.is-open .legal-panel {
+      display: block;
+      padding-top: 18px;
+    }
+
+    .legal-panel p + p {
+      margin-top: 12px;
+    }
+
+    .legal-meta {
+      font-size: 12.5px;
+      color: var(--ink-dark);
+      font-weight: 500;
+    }
+
+    .legal-list {
+      margin: 10px 0 12px 18px;
+    }
+
+    .legal-list li + li {
+      margin-top: 8px;
+    }
+
     .studio-footer {
       max-width: 1180px;
       margin: 0 auto;
@@ -455,6 +526,20 @@
       .about-card {
         padding: 20px;
         border-radius: 14px;
+      }
+
+      .legal-trigger {
+        padding: 18px 20px;
+        font-size: 15.5px;
+        min-height: 44px;
+      }
+
+      .legal-panel {
+        padding: 0 20px 20px;
+      }
+
+      .legal-accordion.is-open .legal-panel {
+        padding-top: 16px;
       }
 
       .contact-btn {
@@ -594,9 +679,65 @@
         <a class="contact-btn" id="whatsappContactLink" href="https://wa.me/923313544552" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
       </article>
     </div>
-  </main>
 
-  <footer class="studio-footer">
+    <section class="legal-stack" aria-label="Legal policies">
+      <div class="legal-accordion" id="policyPrivacy">
+        <button type="button" class="legal-trigger" aria-expanded="false" aria-controls="panelPrivacy">
+          <span>Privacy Policy</span>
+          <span class="legal-trigger-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="legal-panel" id="panelPrivacy">
+          <p class="legal-meta">Effective Date: December 16, 2026</p>
+          <p>Mortx Web Studio respects your privacy and is committed to protecting information connected with your use of this website.</p>
+          <ul class="legal-list">
+            <li><strong>Information We Collect:</strong> Visitors can browse our site without creating an account. Standard technical details (such as IP address, browser type, and page requests) may be processed automatically as part of normal web traffic, and if you contact us directly on WhatsApp (03313544552 / +923313544552), we receive the information you choose to share.</li>
+            <li><strong>How Information Is Used:</strong> We use information only to operate and maintain the website, respond to inquiries or orders you initiate, and keep site access and content management secure. We do not sell your personal information.</li>
+            <li><strong>Third-Party Services:</strong> Connected platforms and services—such as hosting, content/database tools, typography services, and messaging apps you choose to open—operate under their own privacy policies and technical safeguards.</li>
+            <li><strong>Security &amp; Updates:</strong> We take reasonable steps to protect site access and data, though no online system is completely immune to security risks. Please do not share sensitive personal or confidential information in public areas of the site, and contact us on WhatsApp at 03313544552 (+923313544552) with privacy questions. Updates take effect when posted with a revised effective date.</li>
+          </ul>
+          <p class="legal-meta">This policy is provided for general informational purposes and is not formal legal advice.</p>
+        </div>
+      </div>
+
+      <div class="legal-accordion" id="policyTerms">
+        <button type="button" class="legal-trigger" aria-expanded="false" aria-controls="panelTerms">
+          <span>Terms and Conditions</span>
+          <span class="legal-trigger-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="legal-panel" id="panelTerms">
+          <p class="legal-meta">Effective Date: December 16, 2026</p>
+          <p>By accessing or using the Mortx Web Studio website, configurator, or services, you agree to these Terms and Conditions.</p>
+          <ul class="legal-list">
+            <li><strong>Using the Site:</strong> Use the website lawfully and respectfully. Do not disrupt the site, interfere with normal operation, attempt unauthorized access to restricted areas, or use automated tools in a harmful way.</li>
+            <li><strong>Orders, Estimates &amp; Pricing:</strong> Prices, tiers, options, and estimates shown on the website are for planning and inquiry purposes and do not create a binding contract until confirmed directly with Mortx Web Studio on WhatsApp (03313544552 / +923313544552). Project scope, timelines, add-ons, revisions, and any optional custom domain or third-party costs are subject to agreement at the time of order.</li>
+            <li><strong>Ownership &amp; Client Materials:</strong> Studio designs, layouts, code, and site materials belong to Mortx Web Studio unless agreed otherwise in writing, and published client work may be featured in studio showcases unless agreed otherwise. Any text, images, logos, or other materials you supply must be lawful and properly owned or licensed by you without infringing third-party rights.</li>
+            <li><strong>Third-Party Services &amp; Liability:</strong> We are not responsible for third-party platforms, external links, or messaging tools outside our control. The website is provided "as is" and "as available" without warranties of any kind, and Mortx Web Studio is not liable for indirect, incidental, special, or consequential damages, or for data or business losses arising from use of the site.</li>
+            <li><strong>Updates:</strong> We may update these Terms and Conditions from time to time by posting a revised version on the site.</li>
+          </ul>
+          <p class="legal-meta">These terms are provided for general informational purposes and are not formal legal advice.</p>
+        </div>
+      </div>
+
+      <div class="legal-accordion" id="policyCookies">
+        <button type="button" class="legal-trigger" aria-expanded="false" aria-controls="panelCookies">
+          <span>Cookie Policy</span>
+          <span class="legal-trigger-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="legal-panel" id="panelCookies">
+          <p class="legal-meta">Effective Date: December 16, 2026</p>
+          <p>This Cookie Policy explains how cookies and similar browser storage technologies are used on the Mortx Web Studio website.</p>
+          <ul class="legal-list">
+            <li><strong>How Cookies &amp; Browser Storage Are Used:</strong> We do not run custom advertising networks on the website. However, your browser or connected services may use cookies, local storage, session data, or caching to support normal page loading, file downloads, or session persistence.</li>
+            <li><strong>Third-Party Services:</strong> Third-party resources or services loaded by your browser may set or read their own cookies or technical storage under their own policies.</li>
+            <li><strong>Your Choices:</strong> Most browsers let you view, block, or delete cookies and site storage in browser settings. Blocking certain storage or cookies may affect how some features or sessions work.</li>
+            <li><strong>Contact &amp; Updates:</strong> Reach out on WhatsApp at 03313544552 (+923313544552) with questions about this policy. Updates take effect when posted with a revised effective date.</li>
+          </ul>
+          <p class="legal-meta">This policy is provided for general informational purposes and is not formal legal advice.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+    <footer class="studio-footer">
     <div>
       <strong id="footerBrand" style="color: var(--ink-dark); font-weight: 500;">Mortx Web Studio</strong>
       <span> — About</span>
@@ -608,7 +749,23 @@
       <a href="about.html">About</a>
     </div>
   </footer>
-    <script type="module">
+
+  <script>
+    document.querySelectorAll(".legal-trigger").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".legal-accordion");
+        if (!card) return;
+        const isOpen = card.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", String(isOpen));
+        const icon = btn.querySelector(".legal-trigger-icon");
+        if (icon) {
+          icon.textContent = isOpen ? "−" : "+";
+        }
+      });
+    });
+  </script>
+
+  <script type="module">
     const escapeHtml = (str) =>
       String(str ?? "")
         .replace(/&/g, "&amp;")
