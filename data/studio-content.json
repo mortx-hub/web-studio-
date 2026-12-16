@@ -46,6 +46,13 @@
       "desc": "Update title, link, or gallery photo from admin.",
       "image": "./assets/gallery/slot-3.jpg",
       "url": ""
+    },
+    {
+      "meta": "Slot 04",
+      "title": "Website Slot 04",
+      "desc": "New project slot ready for your title, link, or photo.",
+      "image": "./assets/gallery/slot-4.jpg",
+      "url": ""
     }
   ],
   "orderPage": {
