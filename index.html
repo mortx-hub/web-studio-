@@ -696,8 +696,8 @@
         </div>
       </div>
     </section>
-          </main>
-            <script type="module">
+  </main>
+    <script type="module">
     const fallbackSlots = [
       { meta: "Slot 01", title: "Website Slot 01", desc: "Ready for your first published site link.", image: "", url: "" },
       { meta: "Slot 02", title: "Website Slot 02", desc: "Open slot for an upcoming build or demo.", image: "", url: "" },
@@ -713,6 +713,9 @@
 
     const nl2br = (str) => escapeHtml(str).replace(/\n/g, "<br />");
 
+    const isValidImgSrc = (val) =>
+      typeof val === "string" && /^(https?:\/\/|\.?\/|data:image\/)/i.test(val.trim());
+
     const setText = (id, val) => {
       const el = document.getElementById(id);
       if (el && typeof val === "string" && val.trim() !== "") {
@@ -725,7 +728,7 @@
       const list = Array.isArray(slots) && slots.length ? slots : fallbackSlots;
 
       grid.innerHTML = list.map((slot, idx) => {
-        const safeImg = slot?.image && /^(https?:\/\/|data:image\/)/i.test(slot.image.trim())
+        const safeImg = isValidImgSrc(slot?.image)
           ? escapeHtml(slot.image.trim())
           : "";
         const safeUrl = slot?.url && /^https?:\/\//i.test(slot.url.trim())
@@ -796,7 +799,7 @@
           setText("sectionTitle", d.sectionTitle);
           setText("sectionSub", d.sectionSub);
 
-          if (d.heroImage && /^(https?:\/\/|data:image\/)/i.test(d.heroImage.trim())) {
+          if (isValidImgSrc(d.heroImage)) {
             const heroImg = document.getElementById("heroCustomImg");
             heroImg.src = d.heroImage.trim();
             heroImg.style.display = "block";
