@@ -150,7 +150,7 @@
 
     .btn-save { padding: 8px 14px; border-radius: 8px; border: none; background: #ffffff; color: #181715; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
     .btn-logout { padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.24); background: transparent; color: #ffffff; font-size: 12.5px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
-        /* Exact Website Hero & Sunlit Architectural Layout */
+            /* Exact Website Hero & Sunlit Architectural Layout */
     .hero-stage {
       position: relative;
       width: 100%;
@@ -409,8 +409,7 @@
       <div class="login-error" id="loginError"></div>
     </form>
   </section>
-
-  <!-- Visual Mirror Workspace -->
+    <!-- Visual Mirror Workspace -->
   <div id="editorWorkspace">
     <div class="admin-topbar">
       <div class="admin-status">
@@ -516,7 +515,7 @@
       <div class="inspector-fields" id="inspectorFields"></div>
     </aside>
   </div>
-    <script type="module">
+      <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getAuth,
@@ -543,7 +542,7 @@
     const WORKFLOW_OWNER = "mortx-hub";
     const WORKFLOW_REPO = "web-studio-";
     const WORKFLOW_FILE = "admin-publish.yml";
-    const CONTENT_JSON_URL = "data/studio-content.json";
+    const CONTENT_JSON_URL = "../data/studio-content.json";
 
     const DEFAULT_STATE = {
       brandName: "Mortx Web Studio",
@@ -780,7 +779,7 @@
         `;
       }
     }
-          function renderPageBody() {
+                  function renderPageBody() {
       const bodyEl = document.getElementById("pageBodyContainer");
       if (!bodyEl) return;
 
@@ -959,8 +958,8 @@
 
       bindSlotButtons();
       bindEditableTargets();
-          }
-          let selectedElement = null;
+                  }
+                  let selectedElement = null;
 
     function openInspectorFor(el) {
       const bar = document.getElementById("inspectorBar");
